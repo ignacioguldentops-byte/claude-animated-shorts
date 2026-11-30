@@ -1,6 +1,6 @@
 # La jaula (UFC 1, 1993) — work in progress
 
-Hook: "¿Por qué la jaula de la UFC no tiene cocodrilos?" Realistic 3D world rendered in Blender Cycles (CPU, 6 spp + OIDN,
+Hook (user rule 2026-11-30: name the absurd cause, keep the why for later): "La jaula de la UFC existe por una peli de Chuck Norris."
 Khronos PBR Neutral) with the doodle cards of the toon engine composited as alpha planes (cast real shadows).
 
 Pipeline: `src/u` (story, staging, cards) -> esbuild -> `blender/export.cjs` (per-frame JSON + card PNGs via Playwright)

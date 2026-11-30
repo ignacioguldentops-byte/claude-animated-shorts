@@ -1,7 +1,7 @@
 # "La jaula": the same tarantella theme as the Maradona-hair reel (A minor, 6/8, one catchy loop) + SFX, ducked under the voice.
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR = 48000; FR = 1526; TOTAL = FR / 30; N = int(TOTAL * SR)
+SR = 48000; D0 = 18; D8 = 24; FR = 1526 + D0 + D8; TOTAL = FR / 30; N = int(TOTAL * SR)   # final length; cue frames below are story ("old") frames, mapped by F()
 rng = np.random.default_rng(7)
 import sys
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "/home/user/maradona/voice_u/voice.wav"; TAG = sys.argv[2] if len(sys.argv) > 2 else ""
@@ -15,7 +15,7 @@ def env(n, a, d): t = np.arange(n) / SR; return np.minimum(1, t / max(a, 1e-4)) 
 def at(buf, sig, t, g=1.0):
     i = int(t * SR); j = min(N, i + len(sig))
     if 0 <= i < N: buf[i:j] += g * sig[:j - i]
-F = lambda f: f / 30
+F = lambda f: (f if f < 82 else f + D0 if f < 976 else 976 + D0 + (f - 976) * (140 + D8) / 140 if f < 1116 else f + D0 + D8) / 30   # hook cues (< 82) are final frames
 tt = np.arange(N) / SR
 semi = lambda k: 220.0 * 2 ** (k / 12)
 # ---------- instruments ----------
@@ -61,7 +61,7 @@ for b in range(nbars):
 # sections: (frame a, b, music gain, percussion gain)
 SEC = [(0, 82, 1.0, 1.0), (82, 264, 0.85, 0.7), (264, 396, 0.85, 0.6), (396, 582, 0.95, 0.85), (582, 700, 0.8, 0.6), (700, 756, 0.7, 0.4),
        (756, 922, 0.95, 0.85), (922, 976, 0.0, 0.0), (976, 1116, 0.55, 0.25), (1116, 1226, 0.9, 0.8), (1226, 1398, 1.0, 1.0), (1398, 1447, 0.55, 0.25),
-       (1447, 1470, 1.0, 1.0), (1470, FR, 0.0, 0.0)]
+       (1447, 1470, 1.0, 1.0), (1470, 1526, 0.0, 0.0)]
 gm = np.zeros(N); gp = np.zeros(N)
 for a, b, g1, g2 in SEC: m_ = (tt >= F(a)) & (tt < F(b)); gm[m_] = g1; gp[m_] = g2
 mus = mus * lp(gm, 6) + perc * lp(gp, 6) * 0.5
@@ -98,7 +98,7 @@ def slide(d): n = int(d * SR); t = np.arange(n) / SR; return bp(rng.standard_nor
 def match(): n = int(0.35 * SR); t = np.arange(n) / SR; return hp(rng.standard_normal(n), 3000) * (np.exp(-t / 0.03) + 0.35 * np.exp(-((t - 0.12) / 0.08) ** 2)) * 0.3
 def zipp(): n = int(0.25 * SR); t = np.arange(n) / SR; return np.sign(np.sin(2 * np.pi * (60 + 240 * t / 0.25) * t * 8)) * bp(rng.standard_normal(n), 1500, 5000) * 0.25
 def murmur(a, b, g):
-    n = int((b - a) / 30 * SR); x = bp(rng.standard_normal(n), 250, 1100) * (0.6 + 0.4 * lp(np.abs(rng.standard_normal(n)), 3) * 4)
+    n = int((F(b) - F(a)) * SR); x = bp(rng.standard_normal(n), 250, 1100) * (0.6 + 0.4 * lp(np.abs(rng.standard_normal(n)), 3) * 4)
     x += bp(rng.standard_normal(n), 1100, 2600) * 0.3; t = np.arange(n) / SR; d = n / SR
     at(sfx, x * np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.4) * 0.06, F(a), g)
 def scratch(d):
@@ -128,10 +128,10 @@ def gull(): n = int(0.45 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi *
 def laugh(d=1.6):
     n = int(d * SR); t = np.arange(n) / SR; x = bp(rng.standard_normal(n), 300, 2200) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 5.5 * t))) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.3)
     return x * 0.3
-for f in (82, 172, 264, 396, 478, 582, 700, 756, 840, 922, 976, 1116, 1226, 1298, 1398): at(sfx, whoosh(), F(f - 5), 0.45)
+for f in (82, 172, 264, 396, 478, 582, 700, 756, 840, 922, 976, 1116, 1226, 1298, 1398): at(sfx, whoosh(), F(f) - 5 / 30, 0.45)
 # crowd beds in the arena
-murmur(0, 82, 1.0); murmur(396, 582, 1.2); murmur(582, 700, 0.6); murmur(756, 922, 0.7); murmur(1226, 1398, 2.2); murmur(1398, FR, 0.8)
-at(sfx, boing(), F(8), 0.6); at(sfx, pop(), F(54), 0.8)
+murmur(0, 82, 1.0); murmur(396, 582, 1.2); murmur(582, 700, 0.6); murmur(756, 922, 0.7); murmur(1226, 1398, 2.2); murmur(1398, 1526, 0.8)
+at(sfx, boing(), F(8), 0.6); at(sfx, pop(), F(55), 0.9); at(sfx, sparkle(), F(58), 0.7); at(sfx, pop(), F(78), 0.6)
 at(sfx, chirp(), F(120), 0.6); at(sfx, chirp(), F(132), 0.6)                         # phone
 at(sfx, sparkle(), F(228), 0.8); at(sfx, pop(), F(190), 0.6)
 for f in range(276, 334, 14): at(sfx, thud(220, 0.06), F(f), 0.25)                    # footsteps

@@ -2,7 +2,7 @@
 // Blender applies (variant, crowd state, props, flicker lights). Pure function of (id, f).
 import { Pen, figure, Char, Pose, fxPuff, fxStars } from "./toon";
 import { fxQ, fxFlash, fxThink, fxBulb } from "./props";
-import { fxCroc, fxCrocFan, fxBolt, fxSparks, fxSketch, fxKarate, fxDust, fxBang, fxZzz } from "./fx2";
+import { fxCroc, fxCrocFan, fxBolt, fxSparks, fxSketch, fxKarate, fxDust, fxBang, fxZzz, fxVHS } from "./fx2";
 import { DAVIE, GRACIE, CUSSON, FIGHTER, REF, folk } from "./cast";
 import { V3, W, MATZ as M, ramp, lerp, smooth, clamp01, camAt, Cam } from "./story";
 
@@ -20,7 +20,8 @@ const q = (v: number, n = 120) => Math.round(v * n) / n;
 const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
 const CKEY = new WeakMap<Char, string>();
 const LID = [0.5, 1, 1, 0.5];
-const lidAt = (f: number, seed: number) => {
+const lidAt = (f0: number, seed: number) => {
+  const f = Math.floor(f0);
   let s = Math.round(-60 * hs(seed, 9));
   for (let n = 0; s <= f && n < 400; n++) { const k = f - s; if (k >= 0 && k < 4) return LID[k]; s += Math.round(15 + 54 * hs(seed * 31 + n, 13)); }
   return 0;
@@ -75,8 +76,11 @@ export const stage = (id: number, f: number): Frame => {
       if (hitA) S.stars([0.85, 0.7, M + 2.1], W.salvaje - 2, 0.9);
       G(REF, 23, [0.2, 2.1, M], { expr: id === 15 && hitA ? "shock" : "neutral", armL: "hip", armR: "hip" });
       if (id === 1) {
-        S.figDraw(`crocfan|${lidAt(f, 5) > 0.4 ? 1 : 0}`, (p) => fxCrocFan(p, 0, lidAt(f, 5) > 0.4 ? 1 : 0, false), [1.25, -5.8, 0], 0.62, { emit: 0.85, lit: 0.4 });
-        S.q([1.65, -5.75, 1.95], W.cocodrilos, 0.4);
+        const s1 = pop(f, W.peli, 8);
+        if (s1 > 0) { const wob = 0.06 * Math.sin(f / 5);
+          S.fx("vhs", 640, 400, fxVHS, [1.3, -5.9, 1.38], 1.0 * s1, 0.625 * s1, { roll: -0.08 + wob, emit: 1 });
+          S.sparkle([1.3, -5.95, 1.4], 0.55, 5, 0.13); }
+        S.q([1.58, -5.95, 1.8], W.hookQ, 0.32);
       }
       if (id === 14) S.flashes(40, 0.3);
       if (id === 15) S.flashes(24, 0.18);

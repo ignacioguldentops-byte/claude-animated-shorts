@@ -2,7 +2,13 @@
 // Each set lives in its own .blend at the origin: arena (cage centre, mat top z = MATZ), office, warehouse.
 import { TOTAL as T_ } from "./timing";
 export const FPS = 30;
-export const TOTAL = T_;
+/** The story below is written in the frames of the first voice take ("old" frames). The final hook line is D0 frames
+ *  longer and line 8 (the Chuck Norris film) D8 frames longer: shot 1 is staged in final frames (0..HOOK_END), shot 12
+ *  is stretched, everything else is shifted. toOld() maps a final frame to the story frame. */
+export const D0 = 18, D8 = 24, OLD_TOTAL = 1526, HOOK_END = 82 + D0;
+export const TOTAL = OLD_TOTAL + D0 + D8;
+if (T_ !== TOTAL) throw new Error(`timing.ts TOTAL ${T_} != ${TOTAL}`);
+export const toOld = (fn: number) => fn < 976 + D0 ? fn - D0 : fn < 1116 + D0 + D8 ? 976 + (fn - 976 - D0) * 140 / (140 + D8) : fn - D0 - D8;
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * u * (u * (u * 6 - 15) + 10); };
@@ -30,14 +36,14 @@ export const SHOTS: ShotDef[] = [
   { id: 13, a: 1116, b: 1226, set: "warehouse", v: "none" },// builds an eight-sided chain-link cage in a warehouse
   { id: 14, a: 1226, b: 1298, set: "arena", v: "octagon" }, // 12 November, Denver
   { id: 15, a: 1298, b: 1398, set: "arena", v: "octagon" }, // the cage that looks like the wildest thing in sport
-  { id: 16, a: 1398, b: TOTAL, set: "arena", v: "octagon" },// was the calmest idea of the meeting
+  { id: 16, a: 1398, b: OLD_TOTAL, set: "arena", v: "octagon" },// was the calmest idea of the meeting
 ];
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export const shotById = (id: number) => SHOTS.find((s) => s.id === id)!;
 
 // ---------------- beats (frames, from the narration) ----------------
 export const W = {
-  cocodrilos: 54, davie: 137, publicista: 158, bestia: 228, gracie: 273, jiujitsu: 313, sienta: 334, pelear: 378,
+  peli: 55, hookQ: 78, davie: 137, publicista: 158, bestia: 228, gracie: 273, jiujitsu: 313, sienta: 334, pelear: 378,
   ring: 406, no: 432, volando: 483, cuerdas: 514, publico: 541, foso: 624, crocs: 668, demasiado: 704, vale: 728, valla: 748,
   alambre: 797, jaulaM: 851, bajando: 880, techo: 904, espera: 927, hicieron: 952, veras: 980, cusson: 1026, chuck: 1092,
   construye: 1119, ocho: 1174, tela: 1198, doce: 1235, denver: 1278, salvaje: 1364, tranquila: 1447, reunion: 1472,
@@ -62,8 +68,8 @@ const path = (keys: Key[], f: number, creep = 0.0016): Cam => {
   pos = lerp3(look, pos, z);
   return { pos, look, fov, roll };
 };
-export const KICKS: number[] = [W.cocodrilos, W.no, W.publico, W.crocs, W.alambre + 6, W.techo + 4, W.hicieron, W.ocho, W.denver, W.tranquila];
-const kick = (f: number) => { for (const k of KICKS) { const d = f - k; if (d >= 0 && d < 7) return (d % 2 ? -1 : 1) * 0.04 * (1 - d / 7); } return 0; };
+export const KICKS: number[] = [W.no, W.publico, W.crocs, W.alambre + 6, W.techo + 4, W.hicieron, W.ocho, W.denver, W.tranquila];
+const kick = (f: number, id: number) => { for (const k of id === 1 ? [W.peli] : KICKS) { const d = f - k; if (d >= 0 && d < 7) return (d % 2 ? -1 : 1) * 0.04 * (1 - d / 7); } return 0; };
 const M = MATZ;
 
 export const camAt = (id: number, f: number): Cam => {
@@ -72,7 +78,7 @@ export const camAt = (id: number, f: number): Cam => {
     case 1: cam = path([ // low behind the crocodile at ringside, rising to the cage; crash in on "cocodrilos"
       { f: 0, pos: [2.1, -8.05, 0.5], look: [0.8, -2.5, 1.7], fov: 52, roll: 0.03 },
       { f: 46, d: 44, e: "s", pos: [1.9, -7.95, 0.95], look: [0.7, -2.5, 1.8], fov: 48, roll: -0.01 },
-      { f: W.cocodrilos + 4, d: 7, pos: [1.6, -7.8, 1.05], look: [1.3, -5.8, 1.2], fov: 52, roll: 0.02 },
+      { f: W.peli + 4, d: 7, pos: [1.55, -7.9, 1.3], look: [1.3, -5.9, 1.38], fov: 52, roll: 0.02 },
     ], f); break;
     case 2: cam = path([ // the office: Davie at his desk on the phone
       { f: 82, pos: [1.9, -3.4, 1.55], look: [0.0, 1.0, 1.15], fov: 52 },
@@ -137,6 +143,6 @@ export const camAt = (id: number, f: number): Cam => {
       { f: W.tranquila + 4, d: 50, e: "s", pos: [0.5, -8.0, 2.1], look: [1.0, -10.5, 1.8], fov: 46 },
     ], f); break;
   }
-  return { ...cam, roll: cam.roll + kick(f) };
+  return { ...cam, roll: cam.roll + kick(f, id) };
 };
 void M;

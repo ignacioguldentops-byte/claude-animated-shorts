@@ -118,3 +118,17 @@ export const fxDust = (p: Pen, t: number) => {
 export const fxBang = (p: Pen) => { p.poly([[30, 10], [95, 10], [78, 170], [47, 170]], "#ffd75a", 10); p.ell(62, 220, 26, 26, "#ffd75a", 10); };
 /** yawn "z" trio, 260 x 200 */
 export const fxZzz = (p: Pen) => { for (const [x, y, s] of [[40, 160, 0.6], [110, 100, 0.85], [190, 40, 1.1]] as [number, number, number][]) p.line([[x, y], [x + 50 * s, y], [x, y + 50 * s], [x + 50 * s, y + 50 * s]], "#ffffff", 10 * s); };
+/** a VHS cassette with a karate kick on the label, 640 x 400 */
+export const fxVHS = (p: Pen) => {
+  p.poly([[20, 40], [620, 40], [620, 360], [20, 360]], "#1d1c22", 14);
+  p.poly([[50, 66], [590, 66], [590, 200], [50, 200]], "#fbf6e6", 8);                // label
+  p.poly([[50, 66], [590, 66], [590, 92], [50, 92]], "#d9373a", 0); p.poly([[50, 66], [590, 66], [590, 200], [50, 200]], null, 8);
+  const col = "#1d1c22";
+  p.ell(230, 118, 15, 15, col, 0); p.stroke([[230, 133], [236, 172]], 13, col); p.stroke([[236, 172], [222, 196]], 9, col);
+  p.stroke([[236, 172], [300, 140]], 9, col); p.stroke([[232, 146], [200, 132]], 8, col); p.stroke([[232, 146], [262, 128]], 8, col);
+  for (let i = 0; i < 5; i++) { const a = -0.6 + i * 0.3; p.stroke([[318 + 14 * Math.cos(a), 136 + 14 * Math.sin(a)], [318 + 36 * Math.cos(a), 136 + 36 * Math.sin(a)]], 5, "#d9373a"); }
+  for (const y of [120, 146, 172]) p.stroke([[380, y], [560, y]], 6, "#b9b2a0");
+  p.poly([[150, 226], [490, 226], [490, 330], [150, 330]], "#3a3a44", 8);              // window with the two reels
+  for (const x of [220, 420]) { p.ell(x, 278, 40, 40, "#fbf6e6", 7); p.ell(x, 278, 14, 14, "#1d1c22", 0); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; p.stroke([[x + 18 * Math.cos(a), 278 + 18 * Math.sin(a)], [x + 30 * Math.cos(a), 278 + 30 * Math.sin(a)]], 5, "#1d1c22"); } }
+  p.poly([[262, 250], [378, 250], [378, 306], [262, 306]], "#5a4a3a", 5);
+};

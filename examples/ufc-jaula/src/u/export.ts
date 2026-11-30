@@ -1,7 +1,7 @@
 // Browser entry: window.exportFrame(f) -> the frame's camera, set controls and cards (+ PNG data for unseen cards).
 import { Pen } from "./toon";
 import { stage, Card } from "./stage";
-import { SHOTS, shotAt, TOTAL } from "./story";
+import { SHOTS, shotAt, TOTAL, HOOK_END, toOld } from "./story";
 const seen = new Set<string>();
 const STEPS = [0.25, 0.35, 0.5, 0.7, 1, 1.4, 2, 2.8, 3.6];
 const fnv = (s: string) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0") + s.length.toString(16); };
@@ -27,5 +27,8 @@ const out = (id: number, f: number) => {
   });
   return { id, cam, cards, crowd: fr.crowd, props: fr.props, lights: fr.lights, hide: fr.hide ?? null, imgs };
 };
-(window as any).exportFrame = (f: number) => { const s = shotAt(f); return { f, set: s.set, v: s.v, ...out(s.id, f) }; };
+(window as any).exportFrame = (f: number) => {
+  if (f < HOOK_END) { const s = SHOTS[0]; return { f, set: s.set, v: s.v, ...out(1, f) }; }
+  const fo = toOld(f), s = shotAt(Math.floor(fo)); return { f, set: s.set, v: s.v, ...out(s.id, fo) };
+};
 (window as any).TOTAL = TOTAL; (window as any).SHOTS = SHOTS;
