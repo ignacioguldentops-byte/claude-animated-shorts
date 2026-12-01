@@ -191,9 +191,10 @@ def build(sc):
             a = k * 2 * math.pi / 3; bk.move(bk.cyl("leg", (cx + 0.4 * math.cos(a), cy + 0.4 * math.sin(a), 0), (cx, cy, 1.5), 0.02, m["dsteel"], 6), Cside)
         o = bk.box("tvbody", -0.35, -0.15, 1.5, 0.35, 0.15, 1.85, cam_m, bevel=0.03); o.location.x += cx; o.location.y += cy; o.rotation_euler = (0, 0, ang + math.pi / 2); bk.move(o, Cside)
     # ------------- stands
-    crowd_stands(CC, m_conc, m_seatA, m_seatB)
+    cmesh, cmats, crowd = crowd_stands(CC, m_conc, m_seatA, m_seatB)
+    upper_bowl(CC, m, m_conc, m_seatA, m_seatB, cmesh, cmats, crowd)
     # ------------- roof, truss, scoreboard, lights
-    bk.move(bk.plane("roof", 120, 120, (0, 0, 26), mat=bk.pbr("roofm", "#08080a", rough=0.9)), CC)
+    bk.move(bk.plane("roof", 120, 120, (0, 0, 26), mat=bk.pbr("roofm", "#232a36", rough=0.8, noise=0.25, nscale=1.5, bump=0.2, bscale=6, detail=3)), CC)
     tz = 9.5; ts = 4.2
     for (ax, ay, bx, by) in [(-ts, -ts, ts, -ts), (ts, -ts, ts, ts), (ts, ts, -ts, ts), (-ts, ts, -ts, -ts)]:
         for dz in (0, 0.45):
@@ -206,7 +207,7 @@ def build(sc):
     for (x, y) in [(ts, ts), (-ts, ts), (ts, -ts), (-ts, -ts)]: bk.move(bk.cyl("hang", (x, y, tz + 0.45), (x, y, 26), 0.02, m["dsteel"], 6), CC)
     sb = bk.box("scoreboard", -1.6, -1.6, 13.0, 1.6, 1.6, 15.2, bk.pbr("sbm", "#141418", rough=0.4), bevel=0.04); bk.move(sb, CC)
     for i, ang in enumerate((0, math.pi / 2, math.pi, 3 * math.pi / 2)):
-        bk.move(bk.plane("sbscreen", 2.6, 1.5, (1.62 * math.cos(ang), 1.62 * math.sin(ang), 14.1), (math.pi / 2, 0, ang + math.pi / 2), bk.emit(f"sbglow{i}", "#24365a", 1.2)), CC)
+        bk.move(bk.plane("sbscreen", 2.6, 1.5, (1.62 * math.cos(ang), 1.62 * math.sin(ang), 14.1), (math.pi / 2, 0, ang + math.pi / 2), bk.emit(f"sbglow{i}", "#3a5c9c", 2.2)), CC)
     L = bk.collection("lights")
     for i in range(8):
         a = i * math.pi / 4 + math.pi / 8; x, y = ts * math.cos(a) * 1.1, ts * math.sin(a) * 1.1
@@ -272,7 +273,92 @@ def crowd_stands(CC, m_conc, m_seatA, m_seatB):
                 ob.location = (sx - 0.05 * math.cos(t), sy - 0.05 * math.sin(t), z + 0.02)
                 ob.rotation_euler = (0, 0, t + math.pi / 2 + random.uniform(-0.25, 0.25)); ob.scale = (0.9, 0.9, 0.9)
                 ob.material_slots[0].link = "OBJECT"; ob.material_slots[0].material = random.choice(cmats)
-    # ringside standing fans behind the barrier on the camera side are cards from the stage; nothing here
+    return cmesh, cmats, crowd
+
+def ribbon_png():
+    """LED ribbon board: colour blocks and chevrons, no text"""
+    h, w = 64, 4096; a = np.zeros((h, w, 3)); yy, xx = np.mgrid[0:h, 0:w]
+    cols = [(0.9, 0.08, 0.1), (0.95, 0.95, 1.0), (0.1, 0.25, 0.95), (0.95, 0.95, 1.0)]
+    seg = w // 16
+    for k in range(16):
+        c = cols[k % 4]; m_ = (xx >= k * seg) & (xx < (k + 1) * seg)
+        chev = (((xx - k * seg) + np.abs(yy - h / 2) * 1.2) % 48) < 26
+        for j in range(3): a[..., j] = np.where(m_, c[j] * np.where(chev, 1.0, 0.25), a[..., j])
+    a[:3] *= 0.1; a[-3:] *= 0.1
+    return bk.save_png(a, "ribbon")
+
+def suites_png():
+    """strip of lit hospitality boxes: warm windows with mullions, a few dark ones"""
+    h, w = 64, 4096; a = np.zeros((h, w, 3)) + 0.01; rs = np.random.RandomState(7)
+    n = 96; cw = w / n
+    for k in range(n):
+        x0 = int(k * cw + 4); x1 = int((k + 1) * cw - 4); b = rs.choice([0.0, 0.5, 0.8, 1.0, 1.0]); warm = rs.rand() < 0.75
+        c = np.array([1.0, 0.78, 0.5]) if warm else np.array([0.55, 0.75, 1.0])
+        a[10:54, x0:x1] = c * b
+        if b > 0: a[34:54, x0 + 6:x1 - 6:9] *= 0.25   # heads of people in the box
+    return bk.save_png(a, "suites")
+
+def ring_strip(name, r0, z0, r1, z1, mat, reps=1.0, n=96):
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new(); ts_ = np.linspace(0, 2 * math.pi, n + 1)
+    for i in range(n):
+        t0, t1 = ts_[i], ts_[i + 1]
+        vs = [bm.verts.new((r0 * math.cos(t0), r0 * math.sin(t0), z0)), bm.verts.new((r0 * math.cos(t1), r0 * math.sin(t1), z0)),
+              bm.verts.new((r1 * math.cos(t1), r1 * math.sin(t1), z1)), bm.verts.new((r1 * math.cos(t0), r1 * math.sin(t0), z1))]
+        f = bm.faces.new(vs)
+        for l, (u, v) in zip(f.loops, [(i / n * reps, 0), ((i + 1) / n * reps, 0), ((i + 1) / n * reps, 1), (i / n * reps, 1)]): l[uv].uv = (u, v)
+    return bk.obj_from_bm(name, bm, mat)
+
+def upper_bowl(CC, m, m_conc, m_seatA, m_seatB, cmesh, cmats, crowd):
+    """everything above the lower bowl: concourse wall with lit vomitories, LED ribbon, upper tier with fans, suites, roof steel and lamps"""
+    rw = 23.7; zt = 6.9
+    m_cw = bk.pbr("concwall", "#2a3140", rough=0.6, noise=0.2, nscale=1.0, bump=0.1, bscale=8, detail=3)
+    m_dark = bk.pbr("fascia", "#12151c", rough=0.4, noise=0.1, detail=3)
+    bk.move(ring_strip("walk", rw - 0.1, zt, rw + 0.05, zt, m_conc), CC)
+    bk.move(ring_strip("concwall", rw, zt, rw, 9.5, m_cw), CC)
+    bk.move(ring_strip("ribbon", rw - 0.04, 9.5, rw - 0.04, 10.3, bk.imgmat("ribbonglow", ribbon_png(), emis_s=2.6, rough=0.3), reps=2), CC)
+    bk.move(ring_strip("fascia", rw - 0.02, 10.3, rw - 0.02, 10.75, m_dark), CC)
+    bk.move(ring_strip("fasciatop", rw - 0.02, 10.75, 24.1, 10.75, m_dark), CC)
+    for k in range(8):      # vomitories: warm lit doorways in the concourse wall, a green exit lamp over each
+        t = k * math.pi / 4 + math.pi / 8; c, s_ = math.cos(t), math.sin(t)
+        bk.move(bk.plane("vomglow", 2.2, 2.1, ((rw - 0.03) * c, (rw - 0.03) * s_, zt + 1.05), (math.pi / 2, 0, t + math.pi / 2), bk.emit("vomglow", "#ffc98a", 3.0)), CC)
+        bk.move(bk.plane("exitglow", 0.7, 0.22, ((rw - 0.05) * c, (rw - 0.05) * s_, zt + 2.35), (math.pi / 2, 0, t + math.pi / 2), bk.emit("exitglow", "#35ff7a", 6.0)), CC)
+    seat = bk.join([bk.box("useat", -0.22, -0.2, 0, 0.22, 0.2, 0.45, m_seatA, bevel=0.03), bk.box("useatback", -0.22, 0.14, 0.45, 0.22, 0.2, 0.85, m_seatA, bevel=0.03)], "useat0")
+    meA = seat.data; meB = meA.copy(); meB.materials[0] = m_seatB; bpy.data.objects.remove(seat)
+    rows = 9
+    for r in range(rows):
+        rad = 24.1 + r * 0.82; z = 10.75 + (r + 1) * 0.56
+        bk.move(ring_strip(f"utread{r}", rad, z, rad + 0.82, z, m_conc), CC)
+        bk.move(ring_strip(f"uriser{r}", rad, z - 0.56, rad, z, m_conc), CC)
+        nseat = int(2 * math.pi * (rad + 0.4) / 0.6)
+        for s in range(nseat):
+            t = s / nseat * 2 * math.pi + (r % 2) * 0.012
+            if abs(((t + math.pi / 4) % (math.pi / 2)) - math.pi / 4) < 0.035: continue
+            sx, sy = (rad + 0.45) * math.cos(t), (rad + 0.45) * math.sin(t)
+            st = bpy.data.objects.new("useat", meA if (r // 3) % 2 else meB); CC.objects.link(st); st.location = (sx, sy, z); st.rotation_euler = (0, 0, t + math.pi / 2)
+            if random.random() < 0.86:
+                ob = bpy.data.objects.new("fan", cmesh); crowd.objects.link(ob)
+                ob.location = (sx - 0.05 * math.cos(t), sy - 0.05 * math.sin(t), z + 0.02)
+                ob.rotation_euler = (0, 0, t + math.pi / 2 + random.uniform(-0.25, 0.25)); ob.scale = (0.9, 0.9, 0.9)
+                ob.material_slots[0].link = "OBJECT"; ob.material_slots[0].material = random.choice(cmats)
+    rb = 24.1 + rows * 0.82; zb = 10.75 + rows * 0.56
+    bk.move(ring_strip("backwall0", rb, zb, rb, zb + 2.2, m_cw), CC)
+    bk.move(ring_strip("suites", rb - 0.03, zb + 2.2, rb - 0.03, zb + 3.5, bk.imgmat("suiteglow", suites_png(), emis_s=2.2, rough=0.2), reps=1), CC)
+    bk.move(ring_strip("backwall1", rb, zb + 3.5, rb, 26.0, m_dark), CC)
+    # roof steel: radial beams, ring beams, lamps
+    zr = 24.7; m_beam = bk.pbr("roofsteel", "#3b424e", rough=0.5, metal=0.6, noise=0.2, detail=3)
+    lamp = bk.emit("lampglow", "#fff6e6", 30.0)
+    for k in range(16):
+        t = k * math.pi / 8; c, s_ = math.cos(t), math.sin(t)
+        b = bk.box(f"rbeam{k}", 5.0, -0.14, zr, rb + 0.5, 0.14, zr + 0.7, m_beam); cx = (5.0 + rb + 0.5) / 2; b.location = (cx * c, cx * s_, zr + 0.35); b.rotation_euler = (0, 0, t); bk.move(b, CC)
+        for rr in (8.5, 13.5, 18.5, 23.5, 28.5):
+            bk.move(bk.cyl("lamp", (rr * c, rr * s_, zr - 0.22), (rr * c, rr * s_, zr - 0.02), 0.3, m["dsteel"], 12), CC)
+            bk.move(bk.cyl("lampl", (rr * c, rr * s_, zr - 0.25), (rr * c, rr * s_, zr - 0.22), 0.24, lamp, 12), CC)
+    for rr in (5.0, 11.0, 16.0, 21.0, 26.0, 31.0):
+        bk.move(ring_strip(f"rring{rr}", rr, zr + 0.1, rr, zr + 0.6, m_beam, n=64), CC)
+        bk.move(ring_strip(f"rringb{rr}", rr - 0.12, zr + 0.1, rr + 0.12, zr + 0.1, m_beam, n=64), CC)
+    L = bpy.data.collections.get("lights") or bk.collection("lights")
+    ld = bpy.data.lights.new("roofup", "AREA"); ld.energy = 26000; ld.size = 46; ld.color = (0.6, 0.72, 1.0)
+    ob = bpy.data.objects.new("roofup", ld); L.objects.link(ob); ob.location = (0, 0, 18.5); ob.rotation_euler = (math.pi, 0, 0); ob.visible_camera = False
 
 VARIANTS = {"octagon": ["a_cage", "a_ringside"], "ring": ["a_ring", "a_ringside"], "moat": ["a_ring", "a_moat"],
             "electric": ["a_cage", "a_barbed", "a_ringside"], "descend": ["a_deathcage", "a_ringside"]}
