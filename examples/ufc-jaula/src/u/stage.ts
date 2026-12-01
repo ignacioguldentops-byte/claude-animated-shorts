@@ -78,9 +78,9 @@ export const stage = (id: number, f: number): Frame => {
       if (id === 1) {
         const s1 = pop(f, W.peli, 8);
         if (s1 > 0) { const wob = 0.06 * Math.sin(f / 5);
-          S.fx("vhs", 640, 400, fxVHS, [1.3, -5.9, 1.38], 1.0 * s1, 0.625 * s1, { roll: -0.08 + wob, emit: 1 });
-          S.sparkle([1.3, -5.95, 1.4], 0.55, 5, 0.13); }
-        S.q([1.58, -5.95, 1.8], W.hookQ, 0.32);
+          S.fx("vhs", 640, 400, fxVHS, [1.0, -5.2, 3.7], 1.0 * s1, 0.625 * s1, { roll: -0.08 + wob, emit: 1 });
+          S.sparkle([1.0, -5.25, 3.72], 0.55, 5, 0.13); }
+        S.q([1.28, -5.25, 4.12], W.hookQ, 0.32);
       }
       if (id === 14) S.flashes(40, 0.3);
       if (id === 15) S.flashes(24, 0.18);

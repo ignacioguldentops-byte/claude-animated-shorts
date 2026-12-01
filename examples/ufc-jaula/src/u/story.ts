@@ -75,10 +75,10 @@ const M = MATZ;
 export const camAt = (id: number, f: number): Cam => {
   let cam: Cam;
   switch (id) {
-    case 1: cam = path([ // low behind the crocodile at ringside, rising to the cage; crash in on "cocodrilos"
-      { f: 0, pos: [2.1, -8.05, 0.5], look: [0.8, -2.5, 1.7], fov: 52, roll: 0.03 },
-      { f: 46, d: 44, e: "s", pos: [1.9, -7.95, 0.95], look: [0.7, -2.5, 1.8], fov: 48, roll: -0.01 },
-      { f: W.peli + 4, d: 7, pos: [1.55, -7.9, 1.3], look: [1.3, -5.9, 1.38], fov: 52, roll: 0.02 },
+    case 1: cam = path([ // crane over the fence down into the octagon; crash in on the VHS tape at "peli"
+      { f: 0, pos: [3.0, -9.7, 5.9], look: [0.0, 0.5, 1.6], fov: 44, roll: 0.03 },
+      { f: 46, d: 44, e: "s", pos: [2.0, -7.7, 4.9], look: [0.0, 0.5, 1.75], fov: 44, roll: -0.01 },
+      { f: W.peli + 4, d: 7, pos: [1.45, -7.3, 4.2], look: [1.0, -5.2, 3.92], fov: 52, roll: 0.02 },
     ], f); break;
     case 2: cam = path([ // the office: Davie at his desk on the phone
       { f: 82, pos: [1.9, -3.4, 1.55], look: [0.0, 1.0, 1.15], fov: 52 },

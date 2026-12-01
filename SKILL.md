@@ -5,6 +5,15 @@ description: Make a ~55-70 s vertical cartoon story short in the "2D characters 
 
 # Cartoon 3D story short (three.js + Remotion)
 
+## NEWEST ORDERS — 2026-11-30 (override the CURRENT STYLE section below)
+
+- Look: realistic, detailed, lit 3D sets like the user's reference short (https://youtube.com/shorts/M-5gpEuGf0k) with
+  the doodle characters as cards on top. Reference build: `examples/ufc-jaula/` (Blender `bpy` + Cycles on CPU, 6 spp +
+  OpenImageDenoise, about 20-25 s per 1080x1920 frame on 4 cores, so plan about 10 h of render for 50 s). No texture
+  sites are reachable from the cloud session: all textures are procedural.
+- Hook: name the absurd cause, never the why ("X existe por Y"); the why comes at "Verás:".
+- Check the very first shot at full brightness: a dark or half-empty first second kills the reel.
+
 ## CURRENT STYLE — user's order 2026-11-25 (overrides the QUALITY STANDARD below)
 "Vuelve de verdad al que hiciste de pelo de Maradona. Hazme otro exactamente con ese mismo estilo, cópialo todo."
 Every new reel copies the Maradona-hair reel (`examples/maradona-hair/`): painted-toon 3D world with ink lines, bean-head

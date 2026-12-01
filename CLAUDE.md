@@ -2,13 +2,18 @@
 
 The user makes viral vertical story reels with the skill in `SKILL.md`.
 
-**Style (user's order 2026-11-25, overrides everything older):** copy the Maradona-hair reel
-(`examples/maradona-hair/maradona_hair_reel_es_28mb.mp4`, the user's most successful reel) EXACTLY: the painted-toon
-3D world with ink lines, flat bean-head cards, ~15-20 short shots with cuts/crossfades, crash zooms, sparkles and gag
-cards, the paradox hook -> named everyman -> escalation -> "Espera..." -> "Verás:" -> ironic payoff formula, and its
-tarantella music theme. The reference build of this style is `examples/servilleta-messi/src/n/` (a copy of the hair
-engine `examples/maradona-hair/src/h/` with a new story); start from it. The realistic/PBR look of the marathon and
-Ronaldo reels is no longer wanted ("la calidad es mala").
+**Style (user's order 2026-11-30, overrides everything older):** the look of the user's reference short
+(https://youtube.com/shorts/M-5gpEuGf0k): a realistic, detailed, well-lit 3D world (rich backgrounds, real materials,
+light and shadow, moving cameras) with the simple doodle bean-head characters and gag cards on top. The painted-toon
+Maradona-hair look is no longer enough ("están perdiendo calidad"). The reference build is `examples/ufc-jaula/`:
+Blender (`bpy`) Cycles sets in `blender/`, doodle cards and staging in `src/u/` exported per frame; start from it.
+Keep from the Maradona-hair reel: ~15-20 short shots, crash zooms, sparkles and gag cards, the
+hook -> named everyman -> escalation -> "Espera..." -> "Verás:" -> ironic payoff formula, and its tarantella theme.
+
+**Hook (user's order 2026-11-30):** the first line names an absurd cause and NOT the why: "X fue/existe por Y"
+("El mejor penalti del mundo fue por una chocolatina", "La jaula de la UFC existe por una peli de Chuck Norris").
+Never give cause and reason together (bad: "la Juventus viste así porque su camiseta se destiñó"); the why is revealed
+along the reel, at "Verás:". Pick stories that are really striking (the Atlético "colchón" story was judged bad).
 
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
