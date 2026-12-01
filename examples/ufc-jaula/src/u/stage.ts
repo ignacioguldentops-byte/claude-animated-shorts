@@ -190,9 +190,9 @@ export const stage = (id: number, f: number): Frame => {
       const idea = f > W.chuck + 4;
       G(CUSSON, 13, [-7.0, -5.1, 0.6 - 0.29], { legs: "sit", expr: idea ? "laugh" : f > 1040 ? "grin" : "neutral", armL: idea ? "up" : "hip", armR: idea ? "point" : "front", look: idea ? 0 : -1, facing: idea ? 0 : -1 });
       const kk = 0.5 + 0.5 * Math.sin(f / 6);
-      S.fx(`tv|${q(kk, 8)}`, 640, 480, (p) => fxKarate(p, kk), [-8.297, -3.204, 1.3], 0.54, 0.4, { mode: "wall", yaw: 0.625, emit: 2.2 }); S.props.posts = 0; S.props.panels = 0;
+      S.fx(`tv|${q(kk, 8)}`, 640, 480, (p) => fxKarate(p, kk), [-8.293, -3.2097, 1.3], 0.54, 0.4, { mode: "wall", yaw: 0.625, emit: 2.2 }); S.props.posts = 0; S.props.panels = 0;
       S.lights.push({ p: [-8.05, -3.55, 1.3], c: "#ffb070", e: 30 + 12 * kk });
-      if (idea) { const s = pop(f, W.chuck + 4); S.fx("bulb|1", 200, 240, (p) => fxBulb(p, true), [-6.95, -5.15, 2.3], 0.42 * s, 0.5 * s, { emit: 2 }); S.sparkle([-6.95, -5.15, 2.25], 0.35, 4, 0.12); }
+      if (idea) { const s = pop(f, W.chuck + 4); S.fx("bulb|1", 200, 240, (p) => fxBulb(p, true), [-6.95, -5.15, 2.1], 0.42 * s, 0.5 * s, { emit: 2 }); S.sparkle([-6.95, -5.15, 2.05], 0.35, 4, 0.12); }
       break;
     }
     case 13: {

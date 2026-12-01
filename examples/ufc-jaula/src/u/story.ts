@@ -121,10 +121,10 @@ export const camAt = (id: number, f: number): Cam => {
       { f: 922, pos: [-0.7, -3.5, 1.5], look: [0.5, 0.45, 1.25], fov: 52 },
       { f: W.hicieron, d: 6, pos: [-0.55, -3.1, 1.45], look: [0.5, 0.45, 1.3], fov: 50 },
     ], f); break;
-    case 12: cam = path([ // the warehouse: Cusson and the TV
-      { f: 976, pos: [-2.6, -7.0, 2.0], look: [-7.6, -4.2, 1.3], fov: 50 },
-      { f: 1060, d: 70, e: "s", pos: [-3.5, -6.0, 1.7], look: [-7.6, -4.3, 1.35], fov: 48 },
-      { f: W.chuck + 6, d: 8, pos: [-4.4, -5.8, 1.65], look: [-7.3, -4.6, 1.5], fov: 48 },
+    case 12: cam = path([ // the warehouse: Cusson and the TV, side by side
+      { f: 976, pos: [-3.8, -6.6, 1.5], look: [-7.6, -4.4, 1.3], fov: 48 },
+      { f: 1060, d: 70, e: "s", pos: [-4.3, -6.2, 1.45], look: [-7.6, -4.3, 1.3], fov: 48 },
+      { f: W.chuck + 6, d: 8, pos: [-4.7, -6.0, 1.5], look: [-7.34, -4.57, 1.55], fov: 50 },
     ], f); break;
     case 13: cam = path([ // building the octagon: posts, chain-link, sparks
       { f: 1116, pos: [4.6, -9.6, 2.1], look: [1.4, -3.6, 1.3], fov: 50 },
