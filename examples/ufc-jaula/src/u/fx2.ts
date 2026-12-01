@@ -81,7 +81,7 @@ export const fxSparks = (p: Pen, seed: number, col = "#ffd75a") => {
  *  t 0..1 draws the strokes progressively; cross = red cross over it */
 export const fxSketch = (p: Pen, k: number, t = 1, cross = 0) => {
   const g = p.g; g.save(); g.lineCap = "round"; g.lineJoin = "round";
-  const pen = (pts: P2[], col = "#1d2a6a", w = 9) => { const n = Math.max(2, Math.ceil(pts.length * Math.min(1, t))); p.stroke(pts.slice(0, n), w, col); };
+  const pen = (pts: P2[], col = "#1d2a6a", w = 9) => { const n = Math.max(2, Math.ceil(pts.length * Math.min(1, t))); p.stroke(pts.slice(0, n), w * 1.7, col); };
   const oct = (cx: number, cy: number, r: number): P2[] => { const o: P2[] = []; for (let i = 0; i <= 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; o.push([cx + r * Math.cos(a), cy + 0.55 * r * Math.sin(a)]); } return o; };
   if (k === 0) { pen(oct(500, 320, 260)); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; pen([[500 + 260 * Math.cos(a), 320 + 143 * Math.sin(a)], [500 + 260 * Math.cos(a), 320 + 143 * Math.sin(a) - 130]]); } }
   if (k === 1) { pen(oct(500, 300, 200)); const w: P2[] = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2; w.push([500 + 360 * Math.cos(a), 300 + 190 * Math.sin(a) + 8 * Math.sin(a * 9)]); } pen(w, "#2a7a9a");

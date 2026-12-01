@@ -158,7 +158,7 @@ export const stage = (id: number, f: number): Frame => {
       const talk = (k: number) => (Math.floor(f / 5 + k) % 3 ? "grin" : "laugh") as Pose["expr"];
       if (id === 8) {
         // Davie at the whiteboard with a marker
-        G(DAVIE, 11, [-0.35, 2.0, 0], { expr: f > W.vale ? "grin" : "nervous", armR: f > W.vale ? "reach" : "front", holdR: "pen", facing: -1, look: -1 });
+        G(DAVIE, 11, [-0.5, 2.0, 0], { expr: f > W.vale ? "grin" : "nervous", armR: f > W.vale ? "reach" : "front", holdR: "pen", facing: -1, look: -1 });
         G(GRACIE, 12, [0.95, -0.15, SIT], { legs: "sit", expr: f < W.vale ? "stern" : "neutral", armL: "hip", armR: f < W.vale ? "point" : "hip", facing: -1, look: -1 });
       } else {
         const sitting = id !== 4 || f > W.sienta;
@@ -180,9 +180,9 @@ export const stage = (id: number, f: number): Frame => {
       // whiteboard sketches (on the back wall, left of the window)
       const wb: V3 = [-1.3, 2.455, 1.5];
       const crossT = id === 8 ? ramp(f, W.demasiado + 6, W.vale - 2) * 2 : 0;
-      if (id === 8 || id === 11) S.fx(`sk|1|${q(crossT, 10)}`, 1000, 600, (p) => fxSketch(p, 1, 1, crossT), [-1.45, wb[1], wb[2]], 0.64, 0.38, { mode: "wall", yaw: 0, emit: 0, lit: 1 });
+      if (id === 8 || id === 11) S.fx(`skb|1|${q(crossT, 10)}`, 1000, 600, (p) => fxSketch(p, 1, 1, crossT), [-1.04, wb[1], 1.76], 0.68, 0.408, { mode: "wall", yaw: 0, emit: 0, lit: 1 });
       const t2 = id === 8 ? ramp(f, W.vale + 6, 754) : id === 11 ? 1 : 0;
-      if (t2 > 0) S.fx(`sk|2|${q(t2, 30)}`, 1000, 600, (p) => fxSketch(p, 2, t2), [-0.8, wb[1], wb[2]], 0.64, 0.38, { mode: "wall", yaw: 0, emit: 0, lit: 1 });
+      if (t2 > 0) S.fx(`skb|2|${q(t2, 30)}`, 1000, 600, (p) => fxSketch(p, 2, t2), [-1.04, wb[1], 1.26], 0.68, 0.408, { mode: "wall", yaw: 0, emit: 0, lit: 1 });
       break;
     }
     // ------------------------------------------------ warehouse

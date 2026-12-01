@@ -106,8 +106,8 @@ export const camAt = (id: number, f: number): Cam => {
       { f: 698, d: 24, e: "s", pos: [-0.8, -8.1, 2.3], look: [0.3, -5.4, 1.15], fov: 56 },
     ], f); break;
     case 8: cam = path([ // the whiteboard: crocodiles crossed out, a fence drawn
-      { f: 700, pos: [-0.9, -0.6, 1.75], look: [-1.05, 2.45, 1.5], fov: 56 },
-      { f: 754, d: 50, e: "s", pos: [-0.95, -0.3, 1.75], look: [-1.05, 2.45, 1.5], fov: 56 },
+      { f: 700, pos: [-0.75, -0.1, 1.6], look: [-0.75, 2.45, 1.5], fov: 50 },
+      { f: 754, d: 50, e: "s", pos: [-0.77, 0.15, 1.58], look: [-0.77, 2.45, 1.5], fov: 50 },
     ], f); break;
     case 9: cam = path([ // electric fence with barbed wire: zap
       { f: 756, pos: [2.5, -9.6, 1.6], look: [0.4, -4.2, 2.3], fov: 46 },
