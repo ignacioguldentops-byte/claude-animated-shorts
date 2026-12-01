@@ -1,6 +1,6 @@
 # La jaula (UFC 1, 1993)
 
-`jaula_reel_es.mp4` — 1080x1920, 30 fps, 52.3 s (1568 frames), under 30 MB, -14 LUFS, voice `es-ES-AlvaroNeural` +12 %.
+`jaula_reel_es.mp4` — 1080x1920, 30 fps, 52.3 s (1568 frames), 29.1 MB, -14 LUFS, voice `es-ES-AlvaroNeural` +12 %.
 
 Hook (user rule 2026-11-30: name the absurd cause, keep the why for later): "La jaula de la UFC existe por una peli de Chuck Norris."
 
