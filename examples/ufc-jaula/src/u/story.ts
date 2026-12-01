@@ -85,8 +85,8 @@ export const camAt = (id: number, f: number): Cam => {
       { f: 168, d: 80, e: "s", pos: [1.0, -2.6, 1.45], look: [0.0, 1.0, 1.2], fov: 48 },
     ], f); break;
     case 3: cam = path([ // close on Davie, the wild idea in a bubble
-      { f: 172, pos: [-0.7, -1.2, 1.35], look: [0.0, 1.1, 1.45], fov: 46 },
-      { f: W.bestia, d: 8, pos: [-0.5, -0.7, 1.4], look: [0.0, 1.1, 1.6], fov: 44 },
+      { f: 172, pos: [-0.7, -1.2, 1.35], look: [0.0, 1.1, 1.52], fov: 50 },
+      { f: W.bestia, d: 8, pos: [-0.55, -0.85, 1.4], look: [0.05, 1.1, 1.58], fov: 48 },
     ], f); break;
     case 4: cam = path([ // Gracie comes in and sits; both at the desk
       { f: 264, pos: [0.3, -3.7, 1.7], look: [1.2, 0.3, 1.1], fov: 52 },

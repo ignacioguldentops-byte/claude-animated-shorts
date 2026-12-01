@@ -173,7 +173,7 @@ export const stage = (id: number, f: number): Frame => {
         if (id === 3) {
           const s = pop(f, 190, 9);
           if (s > 0) S.fx("think|fight", 600, 460, (p) => fxThink(p, (pp) => { pp.g.save(); pp.g.translate(150, 40); pp.g.scale(0.32, 0.32); figure(pp, FIGHTER(0, true), { expr: "stern", armL: "up", armR: "reach", seed: 2 }); pp.g.restore();
-            pp.g.save(); pp.g.translate(310, 40); pp.g.scale(0.32, 0.32); figure(pp, FIGHTER(1, true), { expr: "shock", armL: "up", armR: "up", seed: 4 }); pp.g.restore(); }), [0.2, 1.0, 2.3], 0.8 * s, 0.61 * s);
+            pp.g.save(); pp.g.translate(310, 40); pp.g.scale(0.32, 0.32); figure(pp, FIGHTER(1, true), { expr: "shock", armL: "up", armR: "up", seed: 4 }); pp.g.restore(); }), [0.2, 1.0, 1.98], 0.8 * s, 0.61 * s);
           if (f > W.bestia) S.sparkle([0.0, 1.0, 1.75], 0.5, 5, 0.14);
         }
       }
