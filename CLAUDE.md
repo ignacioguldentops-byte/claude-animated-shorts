@@ -19,6 +19,7 @@ along the reel, at "Verás:". Pick stories that are really striking (the Atléti
 judged bad. The user asked for the kind of story of the bar reel (`examples/servilleta-messi/`: an everyday place, a named
 everyman, a famous football name, a humble object) told with the UFC quality, and suggested Barça's "trapos sucios".
 `examples/cochinillo-figo/` (the 2002 Clásico pig's head, told from Manolo's bar) is the first one made this way.
+The user's verdict on it (2026-12-02): "Me encanta" and asked for a new one - this is the model to repeat.
 (My reading, not the user's words: the stories that worked - chocolate bar, napkin, hair - pair a big football name with
 a silly everyday object.)
 
