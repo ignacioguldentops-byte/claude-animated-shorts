@@ -4,7 +4,7 @@ import subprocess, sys, os
 mix, out, br = sys.argv[1], sys.argv[2], sys.argv[3]
 os.chdir("/home/user/cesto/out")
 src = ["-framerate", "30"] + (["-start_number", sys.argv[4]] if len(sys.argv) > 4 else []) + ["-i", "/home/user/cesto/out/full/%04d.png"] + (["-frames:v", str(int(sys.argv[5]) - int(sys.argv[4]) + 1)] if len(sys.argv) > 5 else [])
-vf = "eq=saturation=1.14:contrast=1.04,unsharp=5:5:0.55:5:5:0.0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+vf = "eq=saturation=1.06:contrast=1.02,unsharp=5:5:0.55:5:5:0.0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 kb = int(br.rstrip("k"))
 common = ["-c:v", "libx264", "-preset", "slow", "-b:v", br, "-maxrate", f"{int(kb * 1.6)}k", "-bufsize", f"{kb * 3}k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-tune", "animation",
           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
