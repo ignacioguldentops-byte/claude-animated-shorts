@@ -15,6 +15,12 @@ hook -> named everyman -> escalation -> "Espera..." -> "Verás:" -> ironic payof
 Never give cause and reason together (bad: "la Juventus viste así porque su camiseta se destiñó"); the why is revealed
 along the reel, at "Verás:". Pick stories that are really striking (the Atlético "colchón" story was judged bad).
 
+**Hook variant (user's order 2026-12-02, after the Mourinho basket reel, asking for "otro ... mismo deporte, misma calidad y
+mismo todo"):** the reel must "empezar con algo tipo: si haces esto, te pasa esto". So the first line is a conditional:
+"Si [absurd everyday action], [serious consequence]" ("Si te comes una empanada en el banquillo, te quedas sin trabajo").
+(My reading, not the user's words: it still hides the why until "Verás:", as in the 2026-11-30 hook rule; I do not know
+whether the user wants this form for every reel from now on or only for this one.)
+
 **Story type (user's order 2026-12-01):** the UFC reel's picture quality was liked ("gusta la calidad") but its story was
 judged bad. The user asked for the kind of story of the bar reel (`examples/servilleta-messi/`: an everyday place, a named
 everyman, a famous football name, a humble object) told with the UFC quality, and suggested Barça's "trapos sucios".
