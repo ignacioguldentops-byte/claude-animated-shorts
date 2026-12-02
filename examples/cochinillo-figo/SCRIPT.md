@@ -1,4 +1,7 @@
-# El cochinillo (Clásico of 23 November 2002) — work in progress (rendering)
+# El cochinillo (Clásico of 23 November 2002)
+
+`cochinillo_reel_es.mp4` — 1080x1920, 30 fps, 50.0 s (1501 frames), 29.3 MB, -14 LUFS, voice `es-ES-AlvaroNeural` +12 %.
+Still: `preview.jpg` (frame 900).
 
 Hook (user rule 2026-11-30: name the absurd cause, keep the why for later): "Al Barça casi le cierran el Camp Nou por una
 cabeza de cochinillo."
@@ -39,7 +42,8 @@ Crowd cards: `src/y/cardtest.ts` + `blender/crowdcards.cjs`. Audio: `audio/mix_y
 `voice/` (Alvaro +12 %). `blender/anim.sh` renders every 10th frame at 25 % (a 10-minute animatic: do it before the
 long render).
 
-Render cost on 4 CPU cores: about 22 s per 1080x1920 frame in every set.
+Render cost on 4 CPU cores: about 22 s per 1080x1920 frame in every set (whole reel: 8 h 50 min). Encoded with 2-pass
+x264 at 4500k (`assemble_y.py`), the highest rate that stays under 30 MB with margin.
 
 Lessons:
 - Never rotate a tileable texture with PIL to make streaks: the rotation leaves black corners that show up as a dark
