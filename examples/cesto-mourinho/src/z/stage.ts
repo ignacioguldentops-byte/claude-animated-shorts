@@ -57,7 +57,7 @@ export class Stager {
     const full: Pose = { blink: lidAt(this.f, seed), ...pose, seed }; const c = Math.round(cut / 4) * 4;
     if (c < 150) return;
     this.cards.push({ key: `B|${c}|${ck}|${fkey(full)}`, draw: (p) => { p.g.save(); p.g.beginPath(); p.g.rect(0, 0, 600, c); p.g.clip(); figure(p, ch, full); p.g.restore(); }, cw: 600, ch: c, kind: "fx",
-      x: pos[0], y: pos[1], z: pos[2] + (975 - c / 2) * SU, w: 600 * SU, h: c * SU, mode: "bill", emit: 0.3, lit: 0.8, shadow: true });
+      x: pos[0], y: pos[1], z: pos[2] + (975 - c / 2) * SU, w: 600 * SU, h: c * SU, mode: "bill", emit: 0.55, lit: 0.62, shadow: true });
   }
   fx(key: string, cw: number, ch: number, draw: (p: Pen) => void, pos: V3, w: number, h: number, o: Partial<Card> = {}) {
     this.cards.push({ key, draw, cw, ch, kind: "fx", x: pos[0], y: pos[1], z: pos[2], w, h, mode: "bill", emit: 1, shadow: false, ...o });
@@ -90,14 +90,15 @@ export class Stager {
 const SIT = 0.46 - 0.29;
 // players in the dressing room: [x, y, seated?, seed]
 const SQUAD: [number, number, boolean, number][] = [[-0.77, 2.12, true, 1], [0.01, 2.12, true, 2], [0.79, 2.12, true, 3], [2.35, 2.12, true, 4], [-1.15, 0.45, false, 5], [-3.1, 0.6, true, 6], [2.6, 0.0, false, 7], [-2.45, -0.2, false, 8]];
-const CONF = ["#e23a3a", "#2f8fe2", "#e9c21c", "#fbfaf4", "#1f47a8"];
+const PARTY: [number, number, boolean, number][] = [[-0.66, 0.72, false, 1], [-0.31, 0.5, false, 5], [0.04, 0.72, false, 2], [0.39, 0.5, false, 7], [0.74, 0.72, false, 3]];
+const CONF = ["#e23a3a", "#2f8fe2", "#e9c21c", "#fbfaf4", "#1c5cf0"];
 const MOU_G: Char = { ...MOU, skin: "#c9dba6" }, MOU_B: Char = { ...MOU, skin: "#b4b4e2" }, MOU_OLD: Char = { ...MOU, hair: { k: "side", c: "#b9b6bd" } };
 
 export const stage = (id: number, f: number): Frame => {
   const S = new Stager(); S.f = f; const cam = camAt(id, f);
   const G = (ch: Char, seed: number, pos: V3, pose: Pose = {}, o: Parameters<Stager["fig"]>[4] = {}) => S.fig(ch, seed, pos, pose, o);
   const bob = (k: number, a = 0.02, sp = 5) => a * Math.abs(Math.sin(f / sp + k));
-  const squad = (pose: (i: number, seated: boolean) => Pose, jump = 0) => SQUAD.forEach(([x, y, st, seed], i) => {
+  const squad = (pose: (i: number, seated: boolean) => Pose, jump = 0, list = SQUAD) => list.forEach(([x, y, st, seed], i) => {
     const po = pose(i, st); if (st && !po.legs) po.legs = "sit";
     G(PLAYER(seed), 40 + i, [x, y, (po.legs === "sit" ? SIT : 0) + (jump ? bob(i * 1.7, jump, 3.2) : 0)], po); });
   switch (id) {
@@ -110,8 +111,8 @@ export const stage = (id: number, f: number): Frame => {
       G(STU, 3, STU_LAV, { expr: "whistle", armL: "front", armR: "front", holdR: "rag", look: -1, facing: 0 });
       if (!quiet) { for (const [t0, dx] of [[6, -0.5], [20, 0.5], [34, -0.4]] as [number, number][]) S.puffs([B[0] + dx, B[1] - 0.4, 0.25], t0, 0.5); }
       const s = pop(f, W.mata, 7);
-      if (s > 0) S.fx("skull", 300, 320, fxSkull, [B[0] + 0.02, B[1], 1.62 + 0.03 * Math.sin(f / 4)], 0.5 * s, 0.53 * s, { roll: 0.08 * Math.sin(f / 5), emit: 1 });
-      if (quiet) { S.stink([B[0] - 0.42, B[1] - 0.2, 1.25], 0.34, 0); S.stink([B[0] + 0.45, B[1] - 0.2, 1.22], 0.3, 1); S.q([B[0] + 0.5, B[1] - 0.3, 1.5], W.ropa0 + 4, 0.26); }
+      if (s > 0) S.fx("skull", 300, 320, fxSkull, [B[0] - 0.3, B[1], 1.64 + 0.03 * Math.sin(f / 4)], 0.5 * s, 0.53 * s, { roll: 0.08 * Math.sin(f / 5), emit: 1 });
+      if (quiet) { S.stink([B[0] - 0.38, B[1] - 0.2, 1.25], 0.32, 0); S.stink([B[0] + 0.45, B[1] - 0.2, 1.22], 0.3, 1); S.q([B[0] + 0.5, B[1] - 0.3, 1.5], W.ropa0 + 4, 0.26); }
       break;
     }
     case 2: case 3: {
@@ -123,14 +124,14 @@ export const stage = (id: number, f: number): Frame => {
         G(STU, 3, [STU_LAV[0], STU_LAV[1], bob(0, 0.008, 9)], { expr: calm ? "smile_closed" : "smile", armL: calm ? "hip" : fold ? "front" : "low", armR: calm ? "hip" : fold ? "low" : "front", look: calm ? 0 : -0.4, tilt: calm ? 0.04 * Math.sin(f / 12) : 0 });
         // washes shirts
         const s1 = pop(f, W.lava, 7) * (1 - ramp(f, W.dobla - 6, W.dobla));
-        if (s1 > 0.02) { const c: V3 = [0.95, 1.4, 2.0];
+        if (s1 > 0.02) { const c: V3 = [0.2, 1.4, 2.2];
           S.fx("shirtB", 300, 300, (p) => fxShirtIcon(p, BLUE, "#f4f1ea"), c, 0.5 * s1, 0.5 * s1, { roll: 0.1 * Math.sin(f / 5), emit: 1 });
           const t = (f % 20) / 20; S.fx(`bub|${Math.round(t * 10)}`, 300, 300, (p) => fxBubbles(p, Math.round(t * 10) / 10), [c[0] + 0.02, c[1] - 0.02, c[2] + 0.1], 0.62 * s1, 0.62 * s1, { emit: 1 }); }
         // folds socks: they hop onto the heap
         for (let k = 0; k < 4; k++) { const t0 = W.dobla + k * 6, u = ramp(f, t0, t0 + 10); if (f < t0 || f >= W.nunca + 6) continue;
           const p0: V3 = [0.1 + 0.1 * k, 1.38, 1.3], p1: V3 = [0.5 + 0.09 * k, 0.9, 1.28 + 0.05 * k], p = lerp3(p0, p1, u); p[2] += 0.45 * 4 * u * (1 - u);
           S.fx(`sock|${k % 2}`, 240, 300, (pp) => fxSock(pp, k % 2 ? "#f4f1ea" : "#dfe6f4", BLUE), p, 0.2, 0.25, { roll: 0.6 + 5 * (1 - u), emit: 0.8, lit: 0.3, shadow: true }); }
-        if (calm) { const s = pop(f, W.nunca + 2, 7); S.fx("zzz", 260, 200, fxZzz, [STU_LAV[0] + 0.5, STU_LAV[1], 2.05 + 0.003 * (f - W.nunca)], 0.5 * s, 0.38 * s); }
+        if (calm) { const s = pop(f, W.nunca + 2, 7); S.fx("zzz", 260, 200, fxZzz, [STU_LAV[0] + 0.3, STU_LAV[1], 2.08 + 0.003 * (f - W.nunca)], 0.42 * s, 0.32 * s); }
       }
       if (id === 2 && f > W.utillero) S.sparkle([STU_LAV[0], STU_LAV[1] - 0.02, 1.25], 0.5, 4, 0.1);
       break;
@@ -138,7 +139,7 @@ export const stage = (id: number, f: number): Frame => {
     // ------------------------------------------------ dressing room
     case 4: case 5: {
       const bay = id === 5 && f >= W.bayern;
-      squad((i, st) => ({ expr: bay ? "stern" : i % 3 === 0 ? "smile" : i % 3 === 1 ? "neutral" : "grin", armL: bay ? "up" : st ? "front" : "hip", armR: bay && i % 2 ? "up" : "hang", look: st ? 0 : (i % 2 ? -0.6 : 0.6) }), bay ? 0.05 : 0);
+      squad((i, st) => ({ expr: bay ? "stern" : i % 3 === 0 ? "smile" : i % 3 === 1 ? "neutral" : "grin", armL: bay ? "up" : st ? "front" : "hip", armR: bay && i % 2 ? "up" : "hang", look: st ? 0 : (i % 2 ? -0.6 : 0.6) }), bay ? 0.05 : 0, SQUAD.slice(0, 3));
       if (id === 4) { const s = pop(f, W.abril, 8); if (s > 0) S.fx("cal|2005", 300, 340, (p) => fxCalendar(p, "2005"), hud(cam, 0, 0.62, 3.2), 0.7 * s, 0.79 * s, { roll: 0.06 * Math.sin(f / 5), emit: 1 }); }
       else {
         const s = pop(f, W.cuartos, 8), away = ramp(f, W.bayern - 6, W.bayern);
@@ -151,12 +152,12 @@ export const stage = (id: number, f: number): Frame => {
       break;
     }
     case 9: {
-      const u = smooth(ramp(f, W.llegan + 2, W.llegan + 22)), out = f >= W.llegan + 2;
-      const mp = lerp3([-1.3, 1.75, 0], [-0.55, 0.6, 0], u);
+      const u = smooth(ramp(f, W.llegan - 6, W.llegan + 8)), out = f >= W.llegan - 6;
+      const mp = lerp3([-1.3, 1.75, 0], [-0.35, 0.45, 0], u);
       G(MOU, 1, mp, out ? { legs: u < 1 ? "walk" : "stand", phase: f / 8, expr: "grin", armL: "up", armR: "up", look: 0.8, facing: 0 } : { expr: "nervous", armL: "hang", armR: "mouth", look: f % 36 < 18 ? 1 : -1 });
       if (!out && f > W.escondido) S.q([-0.8, 1.7, 2.0], W.escondido + 2, 0.24);
       // the players walk in from the door
-      ([[2.1, -0.6], [1.3, 0.1], [2.9, -1.3], [1.5, -1.25]] as [number, number][]).forEach(([x, y], i) => {
+      ([[1.05, -0.1], [0.5, 0.3]] as [number, number][]).forEach(([x, y], i) => {
         const t0 = W.llegan - 14 + i * 5, w = smooth(ramp(f, t0, t0 + 22)); if (f < t0) return;
         const p = lerp3([3.15, -2.15, 0], [x, y, 0], w), seen = f >= W.llegan + 6;
         G(PLAYER(SQUAD[i + 4][3]), 44 + i, p, w < 1 ? { legs: "walk", phase: f / 8 + i, expr: seen ? "shock" : "neutral", armL: "hang", armR: "hang", facing: -1, look: -1 } : { expr: f > W.llegan + 20 ? "laugh" : "shock", armL: f > W.llegan + 20 ? "up" : "hang", armR: "point", facing: -1, look: -1 });
@@ -166,14 +167,12 @@ export const stage = (id: number, f: number): Frame => {
     }
     case 10: {
       const asked = f >= W.como, kn = f >= W.espera - 2;
-      G(MOU, 1, [1.3, -0.76, 0], { expr: asked ? "shock" : kn ? "nervous" : "grin", sweat: asked ? 2 : kn ? 1 : 0, armL: asked ? "up" : "hip", armR: asked ? "up" : "hang", facing: 1, look: 1 });
-      G(PLAYER(5), 44, [2.6, -0.2, 0], { expr: kn ? "shock" : "smile", armL: "mouth", armR: "hang", facing: 1, look: 1 });
-      G(PLAYER(7), 46, [2.2, 0.75, 0], { expr: kn ? "nervous" : "smile", armL: "hang", armR: "hang", facing: 1, look: 1 });
+      G(MOU, 1, [1.25, -0.61, 0], { expr: asked ? "shock" : kn ? "nervous" : "grin", sweat: asked ? 2 : kn ? 1 : 0, armL: asked ? "mouth" : "hip", armR: asked ? "mouth" : "hang", facing: 1, look: 1 });
       // somebody at the porthole
       const e = pop(f, W.espera - 4, 6);
       if (e > 0) S.fx(`eyes|p|${f % 30 < 15 ? 1 : 0}`, 360, 150, (p) => fxEyes(p, f % 30 < 15 ? -0.8 : 0.6, 0.2, 0), [3.41, -2.15, 1.56], 0.26 * e, 0.108 * e, { mode: "wall", yaw: -Math.PI / 2, emit: 1.2 });
       for (const t0 of [W.espera - 2, W.espera + 5, W.como - 6]) if (f >= t0 && f < t0 + 5) S.fx("knock", 200, 200, fxKnock, [3.25, -1.75, 1.75], 0.4, 0.4, { mirror: true, emit: 1.5 });
-      S.q([1.25, -0.8, 2.02], W.como + 1, 0.3);
+      S.q([1.2, -0.65, 2.02], W.como + 1, 0.3);
       break;
     }
     case 11: case 12: {
@@ -199,7 +198,7 @@ export const stage = (id: number, f: number): Frame => {
       break;
     }
     case 17: {
-      squad((i) => ({ legs: "stand", expr: i % 2 ? "laugh" : "grin", armL: "up", armR: (i + Math.floor(f / 5)) % 2 ? "up" : "wave", look: 0 }), 0.14);
+      squad((i) => ({ legs: "stand", expr: i % 2 ? "laugh" : "grin", armL: "up", armR: (i + Math.floor(f / 5)) % 2 ? "up" : "wave", look: 0 }), 0.14, PARTY);
       const s = pop(f, W.gano + 4, 8); if (s > 0) S.fx("score", 520, 260, (p) => fxScore(p, "4", "2"), hud(cam, 0, 0.55, 3.2), 1.0 * s, 0.5 * s, { roll: 0.04 * Math.sin(f / 4), emit: 1.2 });
       for (let k = 0; k < 46; k++) { const t = ((f - 1226) / 46 + hs(k, 1)) % 1, x = -2.6 + 5.2 * hs(k, 2), y = -1.6 + 3.0 * hs(k, 3);
         S.fx(`conf|${k % 5}`, 64, 64, (p) => fxConfetti(p, CONF[k % 5]), [x + 0.15 * Math.sin(t * 9 + k), y, 2.7 - 2.7 * t], 0.09, 0.09, { roll: t * 12 + k, emit: 1 }); }
@@ -214,13 +213,13 @@ export const stage = (id: number, f: number): Frame => {
     case 7: {
       const ban = f >= W.sancionado, w = smooth(ramp(f, 414, 440));
       G(MOU, 1, M_PAS, { expr: !ban ? "stern" : f < W.nopuede ? "shock" : f > W.vestuario ? "pained" : "stern", sweat: f > W.vestuario ? 1 : 0, armL: ban && f < W.nopuede ? "up" : "hip", armR: ban && f < W.nopuede ? "up" : "hip", look: -0.6 });
-      G(INSP1, 11, [lerp(5.4, 3.0, w), 0.92, 0], w < 1 ? { legs: "walk", phase: f / 8, expr: "stern", armL: "hang", armR: "front", holdR: "pad", facing: -1, look: -1 } : { expr: "stern", armL: ban ? "point" : "hang", armR: "front", holdR: "pad", facing: -1, look: -1 });
-      G(INSP2, 12, [lerp(5.8, 3.4, w), -0.5, 0], w < 1 ? { legs: "walk", phase: f / 8 + 1, expr: "stern", armL: "hang", armR: "hang", facing: -1, look: -1 } : { expr: "stern", armL: "hip", armR: "hip", facing: -1, look: -1 });
-      if (ban && f < W.sancionado + 16) S.fx("peep", 200, 200, fxPeep, [2.6, 0.9, 1.62], 0.4, 0.4, { mirror: true, emit: 1.5 });
+      G(INSP1, 11, [lerp(5.4, 3.0, w), 0.72, 0], w < 1 ? { legs: "walk", phase: f / 8, expr: "stern", armL: "hang", armR: "front", holdR: "pad", facing: -1, look: -1 } : { expr: "stern", armL: ban ? "point" : "hang", armR: "front", holdR: "pad", facing: -1, look: -1 });
+      G(INSP2, 12, [lerp(5.8, 3.4, w), -0.72, 0], w < 1 ? { legs: "walk", phase: f / 8 + 1, expr: "stern", armL: "hang", armR: "hang", facing: -1, look: -1 } : { expr: "stern", armL: "hip", armR: "hip", facing: -1, look: -1 });
+      if (ban && f < W.sancionado + 16) S.fx("peep", 200, 200, fxPeep, [2.6, 0.7, 1.62], 0.4, 0.4, { mirror: true, emit: 1.5 });
       S.impact([M_PAS[0], M_PAS[1] - 0.05, 2.0], W.sancionado, 0.7, "#e23a3a");
       const s0 = pop(f, W.banquillo, 7), s1 = pop(f, W.vestuario, 7);
-      if (s0 > 0) S.fx("ban|0", 360, 360, (p) => fxBan(p, 0), hud(cam, -0.4, 0.85, 3.0), 0.6 * s0, 0.6 * s0, { roll: -0.06, emit: 1 });
-      if (s1 > 0) S.fx("ban|1", 360, 360, (p) => fxBan(p, 1), hud(cam, 0.4, 0.85, 3.0), 0.6 * s1, 0.6 * s1, { roll: 0.06, emit: 1 });
+      if (s0 > 0) S.fx("ban|0", 360, 360, (p) => fxBan(p, 0), hud(cam, -0.36, 0.85, 3.0), 0.56 * s0, 0.56 * s0, { roll: -0.06, emit: 1 });
+      if (s1 > 0) S.fx("ban|1", 360, 360, (p) => fxBan(p, 1), hud(cam, 0.36, 0.85, 3.0), 0.56 * s1, 0.56 * s1, { roll: 0.06, emit: 1 });
       break;
     }
     case 8: {
@@ -244,11 +243,11 @@ export const stage = (id: number, f: number): Frame => {
       if (walk && f <= W.siguen) S.notes([x + 1.4, 0.03, 1.72]);
       if (shut) S.notes([x + 1.4, 0.03, 1.72], 2);
       const lag = id === 13 ? lerp(4.6, 2.5, smooth(ramp(f, 925, 975))) : 2.35;
-      G(INSP1, 11, [x + lag, 0.5, 0], walk ? { legs: "walk", phase: f / 7, expr: "stern", armL: "hang", armR: "front", facing: -1, look: -1, tilt: -0.08 } : { expr: "stern", armL: "chin", armR: "front", holdR: "pad", facing: -1, look: -1, tilt: -0.08 });
-      G(INSP2, 12, [x + lag + 0.75, -0.45, 0], walk ? { legs: "walk", phase: f / 7 + 1.5, expr: "stern", armL: "hang", armR: "hang", facing: -1, look: -1, tilt: -0.08 } : { expr: "stern", armL: "hip", armR: "point", facing: -1, look: -1 });
-      if (f >= W.siguen || id === 14) S.fx("magn", 260, 300, fxMagnifier, [x + lag - 0.42, 0.48, 1.32], 0.3, 0.35, { mirror: true, roll: 0.1 * Math.sin(f / 5), emit: 0.9, lit: 0.2, shadow: true });
-      if (id === 13) { S.bang([x + lag, 0.5, 2.05], W.uefa, 0.3); }
-      else { S.impact(bw(B, [-0.2, -0.36, B_RIM + 0.05]), W.cierra, 0.5, "#ffffff"); S.dust(bw(B, [0, -0.4, B_RIM - 0.2]), W.cierra, 0.9); if (f > W.tapa2) S.q([x + 2.3, 0.5, 2.05], W.tapa2 + 2, 0.26); }
+      G(INSP1, 11, [x + lag, 0.85, 0], walk ? { legs: "walk", phase: f / 7, expr: "stern", armL: "hang", armR: "front", facing: -1, look: -1, tilt: -0.08 } : { expr: "stern", armL: "chin", armR: "front", holdR: "pad", facing: -1, look: -1, tilt: -0.08 });
+      G(INSP2, 12, [x + lag + 0.75, -0.3, 0], walk ? { legs: "walk", phase: f / 7 + 1.5, expr: "stern", armL: "hang", armR: "hang", facing: -1, look: -1, tilt: -0.08 } : { expr: "stern", armL: "hip", armR: "point", facing: -1, look: -1 });
+      if (f >= W.siguen || id === 14) S.fx("magn", 260, 300, fxMagnifier, [x + lag - 0.42, 0.83, 1.32], 0.3, 0.35, { mirror: true, roll: 0.1 * Math.sin(f / 5), emit: 0.9, lit: 0.2, shadow: true });
+      if (id === 13) { S.bang([x + lag, 0.85, 2.05], W.uefa, 0.3); }
+      else { S.impact(bw(B, [-0.2, -0.36, B_RIM + 0.05]), W.cierra, 0.5, "#ffffff"); S.dust(bw(B, [0, -0.4, B_RIM - 0.2]), W.cierra, 0.9); if (f > W.tapa2) S.q([x + 2.3, 0.85, 2.05], W.tapa2 + 2, 0.26); }
       break;
     }
     case 19: {
@@ -274,10 +273,10 @@ export const stage = (id: number, f: number): Frame => {
       const st = f < W.calcetines ? 0 : f < W.sinaire ? 1 : 2, ch = [MOU, MOU_G, MOU_B][st];
       const P: V3 = [0, 0.25, 0.1];
       G(ch, 1, [P[0], P[1], P[2] + (st === 2 ? 0.01 * Math.sin(f * 1.3) : 0)], { legs: "kneel", expr: st === 0 ? "nervous" : st === 1 ? "pained" : f > W.sinaire + 16 ? "dazed" : "shock", sweat: st === 0 ? 1 : 2, armL: st === 2 ? "mouth" : "hip", armR: st === 2 ? "mouth" : st === 1 ? "mouth" : "hang", look: st === 0 ? (f % 30 < 15 ? 1 : -1) : 0 });
-      if (st >= 1) { S.stink([-0.62, 0.3, 1.25], 0.42, 0); S.stink([0.66, 0.35, 1.1], 0.38, 1); S.stink([0.15, 0.5, 1.75], 0.34, 2); }
+      if (st >= 1) { S.stink([-0.44, 0.3, 1.3], 0.34, 0); S.stink([0.45, 0.35, 1.2], 0.32, 1); S.stink([0.1, 0.5, 1.72], 0.3, 2); }
       // socks rain on him at "calcetines"
       for (let k = 0; k < 5; k++) { const t0 = W.calcetines - 4 + k * 5, u = ramp(f, t0, t0 + 9); if (f < t0) continue;
-        const T: V3 = k === 0 ? [P[0] + 0.02, P[1] - 0.02, 1.55] : [-0.75 + 0.38 * k, 0.1 - 0.05 * k, 0.5 + 0.1 * (k % 2)], p = lerp3([T[0], T[1], 2.4], T, u * u);
+        const T: V3 = k === 0 ? [P[0] + 0.02, P[1] - 0.02, 1.55] : [[-0.36, 0.34, -0.16, 0.26][k - 1], 0.1 - 0.05 * k, 0.55 + 0.1 * (k % 2)], p = lerp3([T[0], T[1], 2.4], T, u * u);
         S.fx(`sock|${k % 2}`, 240, 300, (pp) => fxSock(pp, k % 2 ? "#f4f1ea" : "#dfe6f4", BLUE), p, 0.26, 0.32, { roll: k === 0 ? 1.9 : 0.5 + k, emit: 0.35, lit: 0.8, shadow: true }); }
       if (st === 2 && f > W.sinaire + 16) S.stars([P[0], P[1] - 0.03, 1.72], W.sinaire + 16, 0.7, true);
       break;
@@ -291,19 +290,19 @@ export const stage = (id: number, f: number): Frame => {
         const hp = bw(B, [0.02, 0.0, top]);
         if (up > 0.4) S.fx("sock|0", 240, 300, (pp) => fxSock(pp, "#dfe6f4", BLUE), [hp[0] + 0.02, hp[1] - 0.03, hp[2] + 0.02], 0.26, 0.32, { roll: 1.9, emit: 0.5, lit: 0.6, shadow: true });
         if (half) S.stars([hp[0], hp[1] - 0.04, hp[2] + 0.22], W.medio, 0.7, true);
-        S.stink([hp[0] - 0.5, hp[1], hp[2] - 0.1], 0.36, 0); S.stink([hp[0] + 0.52, hp[1], hp[2] - 0.2], 0.3, 1);
+        S.stink([hp[0] - 0.42, hp[1], hp[2] - 0.1], 0.34, 0); S.stink([hp[0] + 0.52, hp[1], hp[2] - 0.2], 0.3, 1);
       }
       S.puffs(bw(B, [0, -0.3, 1.2]), W.abren + 6, 1.2);
       break;
     }
     case 18: {
-      const B: V3 = [-0.6, -0.8, 0.1], conf = f >= W.confesar, MP: V3 = [0.9, -0.45, 0];
+      const B: V3 = [-0.6, -0.8, 0.1], conf = f >= W.confesar, MP: V3 = [0.78, -0.45, 0];
       S.basket(B, 0);
       G(STU, 3, STU_LAV, { expr: conf ? "shock" : "smile", sweat: conf ? 1 : 0, armL: "front", armR: conf ? "mouth" : "low", look: conf ? 0.8 : -0.3 });
       G(MOU_OLD, 1, MP, { expr: conf ? "grin" : "whistle", armL: conf ? [66, 14, 16] : "hip", armR: conf ? [66, 14, 16] : "mouth", look: conf ? 0 : 0.8, facing: 0 });
       if (!conf) S.notes([MP[0] + 0.3, MP[1] - 0.02, 1.72], 2);
       const yr = 2005 + Math.round(14 * smooth(ramp(f, W.catorce - 14, W.catorce + 16))), s = pop(f, 1284, 7);
-      S.fx(`cal|${yr}`, 300, 340, (p) => fxCalendar(p, String(yr), yr === 2019 ? "#1f47a8" : "#e23a3a"), hud(cam, -0.4, 0.78, 3.0), 0.56 * s, 0.63 * s, { roll: 0.05 * Math.sin(f / 5) + (yr > 2005 && yr < 2019 ? 0.1 * Math.sin(f * 2) : 0), emit: 1 });
+      S.fx(`cal|${yr}`, 300, 340, (p) => fxCalendar(p, String(yr), yr === 2019 ? "#1c5cf0" : "#e23a3a"), hud(cam, -0.4, 0.78, 3.0), 0.56 * s, 0.63 * s, { roll: 0.05 * Math.sin(f / 5) + (yr > 2005 && yr < 2019 ? 0.1 * Math.sin(f * 2) : 0), emit: 1 });
       const m = pop(f, W.confesar, 7); if (m > 0) S.fx("mic", 200, 340, fxMic, [MP[0] - 0.4, MP[1] - 0.2, 1.22 + 0.02 * Math.sin(f / 4)], 0.24 * m, 0.41 * m, { roll: 0.35, emit: 0.9, lit: 0.2, shadow: true });
       break;
     }

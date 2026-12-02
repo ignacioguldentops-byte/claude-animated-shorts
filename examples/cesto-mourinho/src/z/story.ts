@@ -81,16 +81,17 @@ export const M_PAS: V3 = [1.0, 0.1, 0];                 // Mourinho in the corri
 export const bx13 = (f: number) => lerp(3.4, 0.9, ramp(f, 908, 988));
 export const bx20 = (f: number) => lerp(0.6, 4.6, ramp(f, 1454, 1543));
 
+export const SAFE = 1.12;
 export const camAt = (id: number, f: number): Cam => {
   let cam: Cam;
   switch (id) {
     case 1: cam = path([ // the rattling basket; crash in at "cesto"
-      { f: 0, pos: [0.9, -3.4, 1.7], look: [0.0, -0.5, 0.95], fov: 52, roll: 0.02 },
-      { f: W.cesto0 + 2, d: 7, pos: [0.5, -3.0, 1.4], look: [0.05, -0.75, 1.08], fov: 44, roll: -0.01 },
+      { f: 0, pos: [0.65, -3.4, 1.7], look: [0.08, -0.5, 0.95], fov: 56, roll: 0.02 },
+      { f: W.cesto0 + 2, d: 7, pos: [0.4, -3.4, 1.45], look: [0.08, -0.75, 1.1], fov: 50, roll: -0.01 },
     ], f); break;
     case 2: cam = path([ // Stuart at his folding table
       { f: 84, pos: [-1.3, -3.3, 1.75], look: [0.1, 1.4, 1.3], fov: 54 },
-      { f: 136, d: 50, e: "s", pos: [-0.6, -2.4, 1.6], look: [0.15, 1.45, 1.35], fov: 50 },
+      { f: 136, d: 50, e: "s", pos: [-0.6, -2.4, 1.6], look: [0.15, 1.45, 1.35], fov: 46 },
     ], f); break;
     case 3: cam = path([ // closer: washing, folding, nothing happens
       { f: 138, pos: [0.75, -1.9, 1.5], look: [0.1, 1.45, 1.38], fov: 46 },
@@ -102,69 +103,70 @@ export const camAt = (id: number, f: number): Cam => {
     ], f); break;
     case 5: cam = path([ // the cup; the shirts collide at "Bayern"
       { f: 302, pos: [-0.5, -3.1, 1.6], look: [0.0, 1.2, 1.5], fov: 50 },
-      { f: W.bayern + 2, d: 7, pos: [-0.3, -2.7, 1.6], look: [0.0, 1.2, 1.6], fov: 48 },
+      { f: W.bayern + 2, d: 7, pos: [-0.2, -2.8, 1.6], look: [0.0, 1.2, 1.55], fov: 53 },
     ], f); break;
     case 6: cam = path([ // the manager, low angle, slow push
-      { f: 358, pos: [-2.9, -0.55, 1.05], look: [1.0, 0.1, 1.42], fov: 46 },
-      { f: 412, d: 52, e: "s", pos: [-1.7, -0.4, 1.12], look: [1.0, 0.1, 1.5], fov: 44 },
+      { f: 358, pos: [-2.9, -0.55, 1.05], look: [1.0, 0.1, 1.25], fov: 46 },
+      { f: 412, d: 52, e: "s", pos: [-1.8, -0.4, 1.12], look: [1.0, 0.1, 1.32], fov: 44 },
     ], f); break;
     case 7: cam = path([ // banned
-      { f: 414, pos: [-2.6, -0.6, 1.45], look: [1.0, 0.15, 1.25], fov: 50 },
-      { f: W.sancionado, d: 4, pos: [-2.3, -0.6, 1.45], look: [1.0, 0.15, 1.3], fov: 48 },
-      { f: 510, d: 80, e: "s", pos: [-2.1, -0.55, 1.45], look: [1.0, 0.15, 1.35], fov: 48 },
+      { f: 414, pos: [-2.7, 0.1, 1.45], look: [1.0, 0.1, 1.3], fov: 50 },
+      { f: W.sancionado, d: 4, pos: [-2.4, 0.1, 1.45], look: [1.0, 0.1, 1.38], fov: 50 },
+      { f: 510, d: 80, e: "s", pos: [-2.2, 0.1, 1.45], look: [1.0, 0.1, 1.42], fov: 50 },
     ], f); break;
     case 8: { // he tiptoes to the door: the camera backs away in front of him
       const x = lerp(-4.6, 0.25, ramp(f, 518, 602));
       cam = { pos: [x + 3.6, -0.75, 1.35], look: [x + 0.2, 0.5, 1.32], fov: 48, roll: 0 }; break;
     }
     case 9: cam = path([ // hidden behind the tactics board; the players walk in
-      { f: 630, pos: [0.6, -3.2, 1.6], look: [-1.1, 1.3, 1.25], fov: 50 },
-      { f: W.llegan + 4, d: 8, pos: [0.9, -3.35, 1.7], look: [0.2, 0.6, 1.3], fov: 58 },
+      { f: 630, pos: [-0.2, -1.2, 1.55], look: [-1.25, 1.6, 1.3], fov: 46 },
+      { f: W.llegan + 6, d: 8, pos: [-2.6, -2.6, 1.65], look: [0.1, 0.3, 1.3], fov: 56 },
     ], f); break;
     case 10: cam = path([ // "wait...": eyes at the porthole
-      { f: 704, pos: [-1.2, 0.3, 1.55], look: [3.4, -2.05, 1.45], fov: 46 },
-      { f: W.como, d: 6, pos: [-0.9, 0.15, 1.55], look: [3.4, -2.05, 1.5], fov: 44 },
+      { f: 704, pos: [-1.3, 0.35, 1.55], look: [3.4, -2.05, 1.4], fov: 50 },
+      { f: W.como, d: 6, pos: [-1.1, 0.25, 1.55], look: [3.4, -2.05, 1.45], fov: 53 },
     ], f); break;
     case 11: cam = path([ // into the basket
-      { f: 764, pos: [-2.5, -3.3, 1.7], look: [0.9, -1.3, 1.0], fov: 52 },
-      { f: W.cesto + 8, d: 7, pos: [-1.8, -3.1, 1.6], look: [1.05, -1.3, 1.1], fov: 46 },
+      { f: 764, pos: [-2.5, -3.3, 1.7], look: [0.9, -1.3, 1.05], fov: 56 },
+      { f: W.cesto + 8, d: 7, pos: [-2.0, -3.2, 1.6], look: [1.05, -1.3, 1.15], fov: 52 },
     ], f); break;
     case 12: cam = path([ // the lid comes down, a gap to breathe
-      { f: 846, pos: [0.55, -3.15, 1.2], look: [1.1, -1.4, 0.88], fov: 38 },
-      { f: 904, d: 56, e: "s", pos: [0.7, -2.95, 1.15], look: [1.1, -1.45, 0.9], fov: 36 },
+      { f: 846, pos: [-1.1, -3.3, 1.3], look: [1.22, -1.35, 1.0], fov: 58 },
+      { f: 904, d: 56, e: "s", pos: [-1.0, -3.2, 1.25], look: [1.22, -1.35, 1.0], fov: 55 },
     ], f); break;
     case 13: { // the convoy comes down the corridor towards us
       const x = bx13(f);
-      cam = { pos: [x - 3.4, -0.75, 1.3], look: [x + 0.6, 0.05, 1.15], fov: 50, roll: 0 }; break;
+      cam = { pos: [x - 3.4, -0.75, 1.3], look: [x + 0.6, 0.05, 1.12], fov: 47, roll: 0 }; break;
     }
     case 14: cam = path([ // the lid slams
-      { f: 988, pos: [-1.3, -1.1, 1.5], look: [1.2, 0.0, 1.05], fov: 50 },
-      { f: W.cierra + 1, d: 4, pos: [-1.0, -1.05, 1.45], look: [1.2, 0.0, 1.05], fov: 46 },
+      { f: 988, pos: [-1.9, -0.6, 1.4], look: [1.6, 0.05, 1.1], fov: 52 },
+      { f: W.cierra + 1, d: 4, pos: [-1.6, -0.6, 1.4], look: [1.6, 0.05, 1.1], fov: 50 },
     ], f); break;
     case 15: cam = path([ // inside
       { f: 1032, pos: [0.1, -2.5, 1.15], look: [0.0, 0.3, 0.95], fov: 48 },
-      { f: 1142, d: 108, e: "s", pos: [0.0, -1.7, 1.12], look: [0.0, 0.3, 1.02], fov: 44 },
+      { f: 1142, d: 108, e: "s", pos: [0.0, -2.3, 1.12], look: [0.0, 0.3, 1.02], fov: 47 },
     ], f); break;
     case 16: cam = path([ // the basket is opened
       { f: 1146, pos: [-2.0, -3.2, 1.55], look: [0.5, -0.7, 1.0], fov: 50 },
-      { f: W.abren + 6, d: 7, pos: [-1.6, -2.9, 1.5], look: [0.45, -0.72, 1.22], fov: 46 },
+      { f: W.abren + 6, d: 7, pos: [-1.8, -3.1, 1.5], look: [0.5, -0.72, 1.2], fov: 50 },
     ], f); break;
     case 17: cam = path([ // 4-2: the dressing room goes wild
-      { f: 1226, pos: [0.6, -3.3, 1.7], look: [0.0, 1.0, 1.45], fov: 56 },
-      { f: W.cuatro, d: 6, pos: [0.4, -3.1, 1.65], look: [0.0, 1.0, 1.55], fov: 54 },
+      { f: 1226, pos: [0.5, -3.3, 1.7], look: [0.0, 1.0, 1.45], fov: 58 },
+      { f: W.cuatro, d: 6, pos: [0.3, -3.2, 1.65], look: [0.0, 1.0, 1.5], fov: 57 },
     ], f); break;
     case 18: cam = path([ // fourteen years of silence
-      { f: 1278, pos: [0.0, -3.4, 1.6], look: [0.45, 0.3, 1.25], fov: 54 },
-      { f: 1348, d: 68, e: "s", pos: [0.15, -3.2, 1.58], look: [0.5, 0.3, 1.3], fov: 52 },
+      { f: 1278, pos: [0.0, -3.4, 1.6], look: [0.58, 0.3, 1.25], fov: 54 },
+      { f: 1348, d: 68, e: "s", pos: [0.15, -3.2, 1.58], look: [0.62, 0.3, 1.3], fov: 53 },
     ], f); break;
     case 19: cam = path([ // "I am special": heroic low angle
-      { f: 1350, pos: [-1.9, -0.6, 0.85], look: [1.0, 0.1, 1.5], fov: 48 },
-      { f: W.soy + 2, d: 7, pos: [-1.3, -0.5, 0.95], look: [1.0, 0.1, 1.62], fov: 44 },
+      { f: 1350, pos: [-1.9, -0.6, 0.85], look: [1.0, 0.1, 1.32], fov: 48 },
+      { f: W.soy + 2, d: 7, pos: [-1.5, -0.5, 0.95], look: [1.0, 0.1, 1.45], fov: 50 },
     ], f); break;
     default: { // out of the dressing room and away with the laundry: the camera backs away in front of the basket
       const x = bx20(f), z = smooth(ramp(f, W.colada, W.colada + 8));
-      cam = { pos: [x + 3.3, 0.85, 1.3], look: lerp3([x - 0.4, 0.05, 1.05], [x, 0.36, 1.0], z), fov: lerp(50, 24, z), roll: 0 }; break;
+      cam = { pos: [x + 3.3, 0.85, 1.3], look: lerp3([x - 0.4, 0.05, 1.05], [x, 0.36, 1.0], z), fov: lerp(50, 31, z), roll: 0 }; break;
     }
   }
-  return { ...cam, roll: cam.roll + kick(f) };
+  // every framing is opened by SAFE so that faces and gag cards stay inside the phone-safe zone (platforms crop the edges)
+  return { ...cam, fov: (360 / Math.PI) * Math.atan(Math.tan((cam.fov * Math.PI) / 360) * SAFE), roll: cam.roll + kick(f) };
 };

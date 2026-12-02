@@ -29,7 +29,7 @@ export const fxBoltVs = (p: Pen) => { p.poly([[120, 8], [40, 160], [96, 160], [7
 export const fxBan = (p: Pen, k: number) => {
   p.ell(180, 180, 164, 164, "#fbfaf4", 14);
   if (k === 0) { p.poly([[80, 196], [280, 196], [280, 222], [80, 222]], "#8a5a30", 8); p.poly([[92, 140], [268, 140], [268, 176], [92, 176]], "#8a5a30", 8); for (const x of [104, 256]) p.stroke([[x, 222], [x, 268]], 12, INK); }
-  else { p.poly([[122, 78], [238, 78], [238, 284], [122, 284]], "#1f47a8", 10); p.dot(218, 186, 9, "#ffd75a"); }
+  else { p.poly([[122, 78], [238, 78], [238, 284], [122, 284]], "#1c5cf0", 10); p.dot(218, 186, 9, "#ffd75a"); }
   const g = p.g; g.lineWidth = 34; g.strokeStyle = "#e23a3a"; g.beginPath(); g.arc(180, 180, 150, 0, Math.PI * 2); g.stroke();
   g.beginPath(); g.moveTo(180 - 106, 180 - 106); g.lineTo(180 + 106, 180 + 106); g.stroke();
 };
@@ -46,7 +46,7 @@ export const fxStink = (p: Pen, t: number) => {
     p.stroke(pts, 20, INK); p.stroke(pts, 10, "#9bd84a"); }
 };
 /** a dirty sock, 240x300 */
-export const fxSock = (p: Pen, col = "#f4f1ea", toe = "#1f47a8") => {
+export const fxSock = (p: Pen, col = "#f4f1ea", toe = "#1c5cf0") => {
   p.poly([[70, 16], [150, 16], [156, 170], [226, 222], [226, 258], [196, 286], [120, 284], [64, 214]], col, 12);
   p.poly([[70, 16], [150, 16], [151, 52], [69, 52]], toe, 8);
   p.poly([[196, 206], [226, 222], [226, 258], [196, 286], [176, 268], [174, 228]], toe, 8);
@@ -55,7 +55,7 @@ export const fxSock = (p: Pen, col = "#f4f1ea", toe = "#1f47a8") => {
 /** scoreboard, 520x260 */
 export const fxScore = (p: Pen, a: string, b: string) => {
   p.poly([[14, 14], [506, 14], [506, 246], [14, 246]], "#1a1d26", 12);
-  p.poly([[40, 40], [226, 40], [226, 220], [40, 220]], "#1f47a8", 8); p.poly([[294, 40], [480, 40], [480, 220], [294, 220]], "#c8281e", 8);
+  p.poly([[40, 40], [226, 40], [226, 220], [40, 220]], "#1c5cf0", 8); p.poly([[294, 40], [480, 40], [480, 220], [294, 220]], "#c8281e", 8);
   const g = p.g; g.fillStyle = "#fbfaf4"; g.font = "900 150px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(a, 133, 136); g.fillText(b, 387, 136);
   p.dot(260, 104, 10, "#fbfaf4"); p.dot(260, 160, 10, "#fbfaf4");
 };

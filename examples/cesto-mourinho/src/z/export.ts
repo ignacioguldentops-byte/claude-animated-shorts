@@ -22,8 +22,8 @@ const out = (id: number, f: number) => {
       const g = cv.getContext("2d")!; g.setTransform(W / c.cw, 0, 0, H / c.ch, 0, 0); c.draw(new Pen(g));
       imgs[file] = cv.toDataURL("image/png");
     }
-    const { draw, key, ...rest } = c; void draw; void key;
-    return { ...rest, file };
+    const { draw, key, ...rest } = c; void draw;
+    return { ...rest, file, n: key.replace(/["{}]/g, "").slice(0, 60) };
   });
   return { id, cam, cards, crowd: fr.crowd, props: fr.props, lights: fr.lights, hide: fr.hide ?? null, imgs };
 };

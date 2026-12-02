@@ -22,7 +22,7 @@ for part in FR.split(","):
 # camera
 cd = bpy.data.cameras.new("rcam"); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24.0; cd.clip_start = 0.05; cd.clip_end = 400
 cam = bpy.data.objects.new("rcam", cd); sc.collection.objects.link(cam); sc.camera = cam
-cd.dof.use_dof = True; cd.dof.aperture_fstop = 3.2
+cd.dof.use_dof = True; cd.dof.aperture_fstop = 9.0
 
 # card pools
 CK = bk.collection("cards")
@@ -66,7 +66,7 @@ for m in bpy.data.materials:
                 p0 = n.image.filepath; p1 = p0.replace("_0.png", "_1.png")
                 crowd_tx.append((n, bpy.data.images.load(p0, check_existing=True), bpy.data.images.load(p1, check_existing=True)))
 fans = [o for o in bpy.data.objects if o.name.startswith("fan")]
-FIGK = {"lav": (0.3, 0.8), "vest": (0.3, 0.8), "pas": (0.3, 0.8), "dentro": (0.16, 0.9)}[SET]
+FIGK = {"lav": (0.55, 0.62), "vest": (0.55, 0.62), "pas": (0.55, 0.62), "dentro": (0.4, 0.7)}[SET]
 B_ROOT = bpy.data.objects.get("basketRoot"); B_LID = bpy.data.objects.get("basketLid"); B_COL = bpy.data.collections.get("basket")
 
 last_var = None; last_crowd = -1

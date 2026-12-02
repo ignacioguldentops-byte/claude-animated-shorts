@@ -7,15 +7,15 @@ from mathutils import Vector
 sys.path.insert(0, "/home/user/cesto")
 import bk, kit
 from bk import hexc
-from kit import light, BLUE, BLUE_D
+from kit import light, BLUE, BLUE_D, RED, YEL, GRN, ORG, PNK, TEAL
 
 def build(sc):
     rs = random.Random(5)
     C = bk.collection("lav")
     X0, X1, Y0, Y1, H = -3.0, 3.0, -3.5, 2.5, 2.8
-    m_floor = bk.imgmat("vinyl", kit.vinyl_png(), rough=0.28, bump=0.03, spec=0.5)
-    m_tile = bk.imgmat("wtile", kit.tile_png("wtile", (0.90, 0.91, 0.90), band=(0.12, 0.27, 0.62)), rough=0.16, bump=0.12, spec=0.6)
-    m_paint = bk.pbr("lavpaint", "#dfe4e2", rough=0.75, noise=0.06, nscale=2.5, bump=0.05, bscale=90)
+    m_floor = bk.imgmat("vinyl", kit.vinyl_png("vinylterra", (0.80, 0.36, 0.17), seed=3), rough=0.28, bump=0.03, spec=0.5)
+    m_tile = bk.imgmat("wtile", kit.tile_png("wtileT", (0.10, 0.66, 0.66), band=(0.97, 0.80, 0.14), grout=(0.86, 0.9, 0.9)), rough=0.16, bump=0.12, spec=0.6)
+    m_paint = bk.pbr("lavpaint", "#f8cf3f", rough=0.75, noise=0.06, nscale=2.5, bump=0.05, bscale=90)
     m_ceil = bk.imgmat("lavceil", kit.concrete_png("ceilc", (0.80, 0.80, 0.78)), rough=0.9, bump=0.15, scale=(2, 2))
     m_steel = bk.pbr("steel", "#c3c7cc", rough=0.3, metal=1.0, noise=0.1, nscale=3, bump=0.02)
     m_steelB = bk.pbr("steelbrushed", "#aeb3b9", rough=0.42, metal=1.0, noise=0.12, nscale=12)
@@ -26,7 +26,9 @@ def build(sc):
     m_blue = bk.pbr("kitblue", BLUE, rough=0.8, noise=0.12, bump=0.3, bscale=180)
     m_blueD = bk.pbr("kitblueD", BLUE_D, rough=0.8, noise=0.12, bump=0.3, bscale=180)
     m_white = bk.pbr("towel", "#f1efe8", rough=0.95, noise=0.08, bump=0.5, bscale=220)
-    m_yel = bk.pbr("bibyellow", "#e8d43a", rough=0.8, noise=0.1, bump=0.3, bscale=180)
+    m_yel = bk.pbr("bibyellow", YEL, rough=0.8, noise=0.1, bump=0.3, bscale=180)
+    m_red = bk.pbr("bibred", RED, rough=0.8, noise=0.1, bump=0.3, bscale=180); m_grn = bk.pbr("bibgreen", GRN, rough=0.8, noise=0.1, bump=0.3, bscale=180)
+    m_orgc = bk.pbr("biborange", ORG, rough=0.8, noise=0.1, bump=0.3, bscale=180); m_pnk = bk.pbr("bibpink", PNK, rough=0.8, noise=0.1, bump=0.3, bscale=180)
     m_org = bk.pbr("coneorange", "#f0702a", rough=0.5, noise=0.08)
     m_pipe = bk.pbr("pipe", "#c8cdd0", rough=0.45, metal=0.6, noise=0.1)
     m_pipeR = bk.pbr("pipered", "#b8322c", rough=0.45, noise=0.1)
@@ -41,7 +43,7 @@ def build(sc):
         kit.wallplane(C, "paint", p0, p1, TZ, H, m_paint, 1)
     T = 0.03
     for (a, b) in [((X0, Y1 - T, TZ - 0.02), (X1, Y1, TZ + 0.03)), ((X0, Y0, TZ - 0.02), (X0 + T, Y1, TZ + 0.03)), ((X1 - T, Y0, TZ - 0.02), (X1, Y1, TZ + 0.03)), ((X0, Y0, TZ - 0.02), (X1, Y0 + T, TZ + 0.03))]:
-        bk.move(bk.box("tilecap", *a, *b, bk.pbr("tilecap", "#1f3f8a", rough=0.2, coat=0.6)), C)
+        bk.move(bk.box("tilecap", *a, *b, bk.pbr("tilecap", "#f4f1ea", rough=0.2, coat=0.6)), C)
     for (a, b) in [((X0, Y1 - 0.02, 0), (X1, Y1, 0.1)), ((X0, Y0, 0), (X0 + 0.02, Y1, 0.1)), ((X1 - 0.02, Y0, 0), (X1, Y1, 0.1)), ((X0, Y0, 0), (X1, Y0 + 0.02, 0.1))]:
         bk.move(bk.box("skirt", *a, *b, m_base), C)
     # ---- back wall: two washer+dryer towers, two washers under a shelf, a deep sink, steel shelving
@@ -53,7 +55,7 @@ def build(sc):
     bk.move(bk.box("wshelf", -1.13, Y1 - 0.5, 1.5, 0.4, Y1, 1.54, m_steelB, bevel=0.005), C)
     for x in (-1.1, 0.37): bk.move(bk.box("wbracket", x - 0.015, Y1 - 0.48, 1.3, x + 0.015, Y1, 1.5, m_steelB), C)
     z = 1.54
-    for k, (x, n, m) in enumerate([(-0.92, 6, m_white), (-0.56, 4, m_blue), (-0.2, 7, m_white), (0.16, 5, m_blue)]): kit.folded(C, x, Y1 - 0.24, z, n, m, w=0.3, d=0.36, rs=rs)
+    for k, (x, n, m) in enumerate([(-0.92, 6, m_red), (-0.56, 4, m_blue), (-0.2, 7, m_yel), (0.16, 5, m_grn)]): kit.folded(C, x, Y1 - 0.24, z, n, m, w=0.3, d=0.36, rs=rs)
     # detergent on top of the washers
     for k, (x, col, hh) in enumerate([(-0.95, "#e8532f", 0.3), (-0.72, "#2f9be8", 0.26), (-0.5, "#f2f0ea", 0.34), (0.22, "#3fae5a", 0.28)]):
         bk.move(bk.box("jug", x - 0.085, WY + 0.3, 0.98, x + 0.085, WY + 0.42, 0.98 + hh, bk.pbr(f"jug{k}", col, rough=0.35, coat=0.3), bevel=0.03), C)
@@ -78,8 +80,8 @@ def build(sc):
         for li, z in enumerate(levels):
             bk.move(bk.box("shelf", x0 - 0.02, y0 - 0.02, z - 0.03, x1 + 0.02, y1 + 0.02, z, m_steelB, bevel=0.003), C); fill(li, z)
     def fillA(li, z):
-        cols = [m_blue, m_white, m_blueD, m_blue, m_yel, m_white]
-        for k in range(3): kit.folded(C, 1.92 + k * 0.38, Y1 - 0.26, z, rs.randint(3, 8), cols[(li * 2 + k) % 6], w=0.32, d=0.38, rs=rs)
+        cols = [m_blue, m_red, m_yel, m_grn, m_orgc, m_white, m_pnk]
+        for k in range(3): kit.folded(C, 1.92 + k * 0.38, Y1 - 0.26, z, rs.randint(3, 8), cols[(li * 3 + k) % 7], w=0.32, d=0.38, rs=rs)
     shelving(1.72, 2.9, Y1 - 0.48, Y1 - 0.04, [0.25, 0.8, 1.35, 1.9], fillA)
     # ---- left wall: boot racks, cones, ball bag, bibs on hooks
     def fillL(li, z):
@@ -90,7 +92,7 @@ def build(sc):
                     b = bk.box("boot", X0 + 0.1, y + d - 0.045, z, X0 + 0.36, y + d + 0.045, z + 0.09, bk.pbr(f"boot{(k + li) % 4}", ["#16161a", "#f4f1ea", "#e23a3a", "#1f1f24"][(k + li) % 4], rough=0.35, coat=0.3), bevel=0.03); bk.move(b, C)
                     bk.move(bk.box("bootc", X0 + 0.1, y + d - 0.04, z + 0.07, X0 + 0.2, y + d + 0.04, z + 0.15, bk.pbr("bootcuff", "#101013", rough=0.5), bevel=0.02), C)
         else:
-            for k in range(6): kit.folded(C, X0 + 0.25, -1.85 + k * 0.42, z, rs.randint(3, 7), [m_blue, m_white, m_blueD][(k + li) % 3], w=0.36, d=0.3, rs=rs)
+            for k in range(6): kit.folded(C, X0 + 0.25, -1.85 + k * 0.42, z, rs.randint(3, 7), [m_blue, m_yel, m_red, m_white, m_grn][(k + li) % 5], w=0.36, d=0.3, rs=rs)
     shelving(X0 + 0.06, X0 + 0.46, -2.1, 0.5, [0.18, 0.62, 1.1, 1.6], fillL)
     for k in range(5):
         z = 0.0 + k * 0.06
@@ -109,7 +111,7 @@ def build(sc):
         y = -2.45 + k * 0.21
         kit.shirt(C, X1 - 0.35, y, 1.95, math.pi / 2 + rs.uniform(-0.12, 0.12), m_blue if k % 6 != 5 else m_white, m_white if k % 6 != 5 else m_blue, m_steel, sway=rs.uniform(-0.04, 0.04))
     # ironing board + iron
-    bk.move(bk.box("iboard", 1.25, -1.75, 0.86, 2.45, -1.4, 0.89, bk.pbr("iboard", "#9fb7c9", rough=0.9, noise=0.1, bump=0.3, bscale=200), bevel=0.012), C)
+    bk.move(bk.box("iboard", 1.25, -1.75, 0.86, 2.45, -1.4, 0.89, bk.pbr("iboard", PNK, rough=0.9, noise=0.1, bump=0.3, bscale=200), bevel=0.012), C)
     for (a, b) in [((1.45, -1.72, 0.86), (2.25, -1.43, 0.0)), ((2.25, -1.72, 0.86), (1.45, -1.43, 0.0))]: bk.move(bk.cyl("ileg", a, b, 0.012, m_steel, 8), C)
     bk.move(bk.box("iron", 1.95, -1.66, 0.89, 2.2, -1.52, 0.95, m_steel, bevel=0.02), C); bk.move(bk.box("ironh", 1.98, -1.62, 0.99, 2.17, -1.56, 1.02, m_dark, bevel=0.012), C)
     for x in (2.0, 2.15): bk.move(bk.cyl("ironp", (x, -1.59, 0.95), (x, -1.59, 0.99), 0.012, m_dark, 8), C)
@@ -118,14 +120,14 @@ def build(sc):
     bk.move(bk.box("ftable", TX0, TY0, TZT - 0.04, TX1, TY1, TZT, m_wood, bevel=0.008), C)
     for (x, y) in [(TX0 + 0.06, TY0 + 0.06), (TX1 - 0.06, TY0 + 0.06), (TX0 + 0.06, TY1 - 0.06), (TX1 - 0.06, TY1 - 0.06)]: bk.move(bk.box("fleg", x - 0.02, y - 0.02, 0, x + 0.02, y + 0.02, TZT - 0.04, m_steelB), C)
     bk.move(bk.box("frail", TX0 + 0.06, TY0 + 0.05, 0.2, TX1 - 0.06, TY0 + 0.07, 0.23, m_steelB), C); bk.move(bk.box("frail", TX0 + 0.06, TY1 - 0.07, 0.2, TX1 - 0.06, TY1 - 0.05, 0.23, m_steelB), C)
-    kit.folded(C, -0.68, 0.86, TZT, 7, m_blue, w=0.34, d=0.4, rs=rs); kit.folded(C, -0.3, 0.9, TZT, 4, m_white, w=0.34, d=0.4, rs=rs)
+    kit.folded(C, -0.68, 0.86, TZT, 7, m_blue, w=0.34, d=0.4, rs=rs); kit.folded(C, -0.3, 0.9, TZT, 4, m_yel, w=0.34, d=0.4, rs=rs)
     m_sock = bk.pbr("sock", "#f3f1ea", rough=0.95, noise=0.06, bump=0.5, bscale=260)
     for k in range(46):
         a = rs.uniform(0, 6.28); r = rs.uniform(0, 0.21) ** 0.8 * 0.21 ** 0.2; zz = TZT + 0.035 + (0.21 - r) * 0.75 * rs.uniform(0.0, 1)
-        s = bk.cyl("sockroll", (0.62 + r * math.cos(a) - 0.045, 0.84 + r * math.sin(a), zz), (0.62 + r * math.cos(a) + 0.045, 0.84 + r * math.sin(a), zz), 0.036, m_sock if k % 4 else m_blue, 12); s.rotation_euler = (0, 0, rs.uniform(0, 3)); bk.move(s, C)
+        s = bk.cyl("sockroll", (0.62 + r * math.cos(a) - 0.045, 0.84 + r * math.sin(a), zz), (0.62 + r * math.cos(a) + 0.045, 0.84 + r * math.sin(a), zz), 0.036, [m_sock, m_blue, m_sock, m_red, m_sock, m_yel][k % 6], 12); s.rotation_euler = (0, 0, rs.uniform(0, 3)); bk.move(s, C)
     bk.move(bk.cyl("spray", (0.2, 1.05, TZT), (0.2, 1.05, TZT + 0.2), 0.04, bk.pbr("spray", "#7fd1e8", rough=0.2, coat=0.5), 16), C); bk.move(bk.box("sprayh", 0.17, 1.0, TZT + 0.2, 0.23, 1.08, TZT + 0.27, m_dark, bevel=0.01), C)
     # laundry bags on the floor, wet-floor sign, floor drain, bucket
-    for k, (x, y, m) in enumerate([(-1.9, 0.9, m_white), (-2.15, 0.35, m_blue), (2.3, 0.6, m_white)]):
+    for k, (x, y, m) in enumerate([(-1.9, 0.9, m_red), (-2.15, 0.35, m_blue), (2.3, 0.6, m_grn)]):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, segments=24, ring_count=14, location=(x, y, 0.27)); b = bpy.context.object; b.scale = (1, 0.9, 0.95); b.data.materials.append(m); bpy.ops.object.shade_smooth()
         md = b.modifiers.new("d", "DISPLACE"); tx = bpy.data.textures.new("bagn", "CLOUDS"); tx.noise_scale = 0.3; md.texture = tx; md.strength = 0.1; bk.move(b, C)
         bk.move(bk.cyl("bagneck", (x, y, 0.5), (x + 0.03, y, 0.66), 0.07, m, 12), C)
@@ -147,10 +149,10 @@ def build(sc):
         while x < X1 - 0.2:
             r = rs.random()
             if r < 0.34 and li == 1:
-                tw = bk.box("ltowel", -0.2, -0.008, -0.5, 0.2, 0.008, 0.0, [m_white, m_blue, m_yel][k % 3], bevel=0.006); tw.location = (x + 0.22, y, z - 0.25); tw.rotation_euler = (rs.uniform(-0.05, 0.05), 0, 0); bk.move(tw, C); x += 0.5
+                tw = bk.box("ltowel", -0.2, -0.008, -0.5, 0.2, 0.008, 0.0, [m_red, m_yel, m_grn, m_orgc, m_pnk, m_blue][k % 6], bevel=0.006); tw.location = (x + 0.22, y, z - 0.25); tw.rotation_euler = (rs.uniform(-0.05, 0.05), 0, 0); bk.move(tw, C); x += 0.5
             else:
-                col = [m_white, m_blue, m_white, m_blueD][k % 4]
-                kit.sock(C, x, y, z, rs.uniform(-0.1, 0.1) + (math.pi if k % 5 == 3 else 0), col, m_blue if col is m_white else m_white, sway=rs.uniform(-0.06, 0.06)); x += rs.uniform(0.2, 0.3)
+                col = [m_white, m_blue, m_red, m_yel, m_white, m_grn, m_pnk][k % 7]
+                kit.sock(C, x, y, z, rs.uniform(-0.1, 0.1) + (math.pi if k % 5 == 3 else 0), col, m_blue if col is not m_blue else m_white, sway=rs.uniform(-0.06, 0.06)); x += rs.uniform(0.2, 0.3)
             k += 1
     # ---- ceiling: pipes, duct, cable tray, strip lights
     for (y, r, m) in [(1.9, 0.05, m_pipe), (2.08, 0.035, m_pipeR), (2.2, 0.03, m_pipe)]:
@@ -162,7 +164,7 @@ def build(sc):
     for (x, y) in [(0.2, 0.6), (0.2, -1.8)]:
         bk.move(bk.box("fixture", x - 0.75, y - 0.09, H - 0.07, x + 0.75, y + 0.09, H, bk.pbr("fixture", "#e8e8e4", rough=0.5)), C)
         for d in (-0.04, 0.04): bk.move(bk.cyl("tube", (x - 0.7, y + d, H - 0.085), (x + 0.7, y + d, H - 0.085), 0.016, bk.emit("tubeglow", "#f2f6ff", 14.0), 10), C)
-        light(C, "fl", "AREA", (x, y, H - 0.12), 190, (0.94, 0.97, 1.0), size=1.4, size_y=0.25)
+        light(C, "fl", "AREA", (x, y, H - 0.12), 200, (1.0, 0.97, 0.9), size=1.4, size_y=0.25)
     # warm glow of the dryers, a soft frontal fill from the door side and a cool rim from the right
     light(C, "dryglow", "POINT", (-1.87, WY - 0.3, 1.4), 9, (1.0, 0.72, 0.4), size=0.2)
     light(C, "fill", "AREA", (0.6, -3.2, 2.2), 70, (1.0, 0.95, 0.88), size=2.0, look=(0, 1.0, 1.0))

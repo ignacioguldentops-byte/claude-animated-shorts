@@ -7,7 +7,7 @@ from mathutils import Vector
 sys.path.insert(0, "/home/user/cesto")
 import bk, kit
 from bk import hexc
-from kit import light, BLUE, BLUE_D
+from kit import light, BLUE, BLUE_D, RED, YEL, GRN, ORG, PNK, TEAL
 from fede_tex import wood_png
 
 def board_png():
@@ -24,32 +24,33 @@ def board_png():
     return bk.save_png(np.clip(col, 0, 1), "tboard")
 
 def rubber_png():
-    N = 1024; rs = np.random.RandomState(8); sp = rs.rand(N, N); base = np.array([0.10, 0.17, 0.36])
+    N = 1024; rs = np.random.RandomState(8); sp = rs.rand(N, N); base = np.array([0.10, 0.50, 0.20])
     col = np.ones((N, N, 3)) * base; col = np.where((sp > 0.94)[..., None], col * 1.5, col); col = np.where((sp < 0.05)[..., None], col * 0.6, col)
     col = col * (0.8 + 0.3 * bk.fbm(N, N, 5, seed=3, base=3)[..., None])
-    return bk.save_png(np.clip(col, 0, 1), "rubberfloor")
+    return bk.save_png(np.clip(col, 0, 1), "turffloor")
 
 def build(sc):
     rs = random.Random(9)
     C = bk.collection("vest")
     X0, X1, Y0, Y1, H = -3.5, 3.5, -3.5, 2.5, 2.8
     m_floor = bk.imgmat("rubber", rubber_png(), rough=0.55, bump=0.08, spec=0.4)
-    m_wall = bk.pbr("vwall", "#e9e7e0", rough=0.8, noise=0.05, nscale=2.5, bump=0.05, bscale=90)
+    m_wall = bk.pbr("vwall", "#fbe08a", rough=0.8, noise=0.05, nscale=2.5, bump=0.05, bscale=90)
     m_ceil = bk.pbr("vceil", "#ecebe6", rough=0.9, noise=0.05, bump=0.15, bscale=120)
-    m_wood = bk.imgmat("lockwood", wood_png("lockwood", (0.62, 0.42, 0.22), (0.42, 0.26, 0.12), seed=4), rough=0.38, bump=0.02, scale=(2, 2), spec=0.55)
-    m_woodD = bk.imgmat("lockwoodD", wood_png("lockwoodD", (0.36, 0.21, 0.10), (0.20, 0.11, 0.05), seed=6), rough=0.4, bump=0.02, scale=(2, 2))
+    m_wood = bk.imgmat("lockwood", wood_png("lockwood2", (0.80, 0.47, 0.17), (0.56, 0.29, 0.09), seed=4), rough=0.38, bump=0.02, scale=(2, 2), spec=0.55)
+    m_woodD = bk.imgmat("lockwoodD", wood_png("lockwoodD2", (0.48, 0.24, 0.08), (0.28, 0.13, 0.04), seed=6), rough=0.4, bump=0.02, scale=(2, 2))
     m_blue = bk.pbr("kitblue", BLUE, rough=0.8, noise=0.12, bump=0.3, bscale=180)
     m_blueD = bk.pbr("kitblueD", BLUE_D, rough=0.8, noise=0.12, bump=0.3, bscale=180)
     m_white = bk.pbr("towel", "#f1efe8", rough=0.95, noise=0.08, bump=0.5, bscale=220)
     m_steel = bk.pbr("steel", "#c3c7cc", rough=0.3, metal=1.0, noise=0.1)
     m_dark = bk.pbr("darkplastic", "#23252b", rough=0.4)
-    m_pad = bk.pbr("pad", "#16337a", rough=0.5, noise=0.2, bump=0.2, bscale=40, coat=0.2)
+    m_yel = bk.pbr("bibyellow", YEL, rough=0.8, noise=0.1, bump=0.3, bscale=180); m_red = bk.pbr("bibred", RED, rough=0.8, noise=0.1, bump=0.3, bscale=180)
+    m_pad = bk.pbr("pad", RED, rough=0.5, noise=0.2, bump=0.2, bscale=40, coat=0.2)
     fl = bk.plane("floor", X1 - X0, Y1 - Y0, (0, (Y0 + Y1) / 2, 0), mat=m_floor); bk.move(fl, C); kit.uvscale(fl, 0.5, 0.5)
     ce = bk.plane("ceiling", X1 - X0, Y1 - Y0, (0, (Y0 + Y1) / 2, H), (math.pi, 0, 0), m_ceil); bk.move(ce, C)
     for (p0, p1) in [((X0, Y1), (X1, Y1)), ((X1, Y1), (X1, Y0)), ((X1, Y0), (X0, Y0)), ((X0, Y0), (X0, Y1))]: kit.wallplane(C, "wall", p0, p1, 0, H, m_wall, 1)
     # white rectangle mat in the middle of the floor (plain: no crest)
-    bk.move(bk.box("mat", -1.5, -1.9, 0.0, 1.5, 0.6, 0.012, bk.pbr("mat", "#d9dce4", rough=0.7, noise=0.08, bump=0.2, bscale=160), bevel=0.004), C)
-    bk.move(bk.box("matin", -1.3, -1.7, 0.012, 1.3, 0.4, 0.016, bk.pbr("matin", "#1a3276", rough=0.7, noise=0.1, bump=0.2, bscale=160)), C)
+    bk.move(bk.box("mat", -1.5, -1.9, 0.0, 1.5, 0.6, 0.012, bk.pbr("mat", "#f4f1ea", rough=0.7, noise=0.08, bump=0.2, bscale=160), bevel=0.004), C)
+    bk.move(bk.box("matin", -1.3, -1.7, 0.012, 1.3, 0.4, 0.016, bk.pbr("matin", BLUE, rough=0.7, noise=0.1, bump=0.2, bscale=160)), C)
     # blue band round the walls above the cubbies + ceiling cove
     for (a, b) in [((X0, Y1 - 0.012, 2.12), (X1, Y1, 2.3)), ((X0, Y0, 2.12), (X0 + 0.012, Y1, 2.3)), ((X1 - 0.012, Y0, 2.12), (X1, Y1, 2.3))]: bk.move(bk.box("band", *a, *b, bk.pbr("band", BLUE, rough=0.4, coat=0.3)), C)
     # ---- cubbies: back wall and both side walls
@@ -71,9 +72,9 @@ def build(sc):
             p = P(a, 0.16, 1.56); kit.shirt(C, p[0], p[1], p[2], yaw + rs.uniform(-0.08, 0.08), m_blue, m_white, m_steel, s=1.0)
             p = P(a, 0.06, 1.58); bk.move(bk.cyl("lhook", P(a, 0.03, 1.58), P(a, 0.16, 1.57), 0.008, m_steel, 8), C)
             # white shorts folded + socks on the seat, towel roll and wash bag on the shelf, boots under the bench
-            q = P(a - 0.16, 0.25, SEAT); kit.folded(C, q[0], q[1], SEAT, 2, m_white if i % 4 else m_blue, w=0.26, d=0.22, rs=rs)
-            q = P(a + 0.2, 0.2, 1.65); r = bk.cyl("towelroll", P(a + 0.08, 0.2, 1.72), P(a + 0.3, 0.2, 1.72), 0.065, m_white if i % 3 else m_blue, 16); bk.move(r, C)
-            q = P(a - 0.2, 0.2, 1.65); b = bk.box("washbag", q[0] - 0.09, q[1] - 0.09, 1.65, q[0] + 0.09, q[1] + 0.09, 1.76, [m_dark, m_blueD, m_dark][i % 3], bevel=0.03); bk.move(b, C)
+            q = P(a - 0.16, 0.25, SEAT); kit.folded(C, q[0], q[1], SEAT, 2, [m_white, m_yel, m_white, m_blue][i % 4], w=0.26, d=0.22, rs=rs)
+            q = P(a + 0.2, 0.2, 1.65); r = bk.cyl("towelroll", P(a + 0.08, 0.2, 1.72), P(a + 0.3, 0.2, 1.72), 0.065, [m_white, m_yel, m_blue, m_red][i % 4], 16); bk.move(r, C)
+            q = P(a - 0.2, 0.2, 1.65); b = bk.box("washbag", q[0] - 0.09, q[1] - 0.09, 1.65, q[0] + 0.09, q[1] + 0.09, 1.76, [m_red, m_blueD, m_yel][i % 3], bevel=0.03); bk.move(b, C)
             for dd in (-0.09, 0.09):
                 q = P(a + 0.12 + dd, 0.3, 0); col = ["#16161a", "#f4f1ea", "#e23a3a", "#f2c81e", "#2a8a4a"][(i * 3) % 5]
                 b = bk.box("boot", q[0] - 0.05, q[1] - 0.05, 0, q[0] + 0.05, q[1] + 0.05, 0.1, bk.pbr(f"vboot{(i * 3) % 5}", col, rough=0.35, coat=0.3), bevel=0.03)
@@ -121,7 +122,7 @@ def build(sc):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, segments=16, ring_count=10, location=(-0.3 + k * 0.09, 1.08, 0.78)); o = bpy.context.object; o.data.materials.append(bk.pbr("orange", "#f08a2c", rough=0.5, bump=0.3, bscale=200)); bpy.ops.object.shade_smooth(); bk.move(o, C)
     # a ball and a kit bag on the floor, a bin
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.11, segments=24, ring_count=12, location=(-2.3, -0.9, 0.11)); b = bpy.context.object; b.data.materials.append(bk.pbr("ballw", "#f4f3ee", rough=0.4)); bpy.ops.object.shade_smooth(); bk.move(b, C)
-    bk.move(bk.box("kitbag", 2.2, -0.9, 0, 2.95, -0.5, 0.34, m_blueD, bevel=0.1), C); bk.move(bk.box("kitbagstrap", 2.3, -0.72, 0.33, 2.85, -0.68, 0.37, m_dark, bevel=0.01), C)
+    bk.move(bk.box("kitbag", 2.2, -0.9, 0, 2.95, -0.5, 0.34, bk.pbr("kitbagO", ORG, rough=0.6, noise=0.1, bump=0.2, bscale=120), bevel=0.1), C); bk.move(bk.box("kitbagstrap", 2.3, -0.72, 0.33, 2.85, -0.68, 0.37, m_dark, bevel=0.01), C)
     bk.move(bk.cyl("bin", (-3.0, -3.1, 0), (-3.0, -3.1, 0.5), 0.2, m_steel, 24), C)
     # wall clock + framed pictures on the back wall above the cubbies
     for k, x in enumerate((-2.4, -0.9, 0.9, 2.4)):
@@ -130,7 +131,7 @@ def build(sc):
     # ---- lights: downlights in the ceiling + soft front fill
     for (x, y) in [(-2.2, 1.2), (0, 1.2), (2.2, 1.2), (-2.2, -1.2), (0, -1.2), (2.2, -1.2)]:
         bk.move(bk.cyl("dlight", (x, y, H - 0.012), (x, y, H), 0.13, bk.emit("dglow", "#fff4e2", 5.0), 24), C)
-        light(C, "dl", "AREA", (x, y, H - 0.04), 58, (1.0, 0.95, 0.86), size=0.3)
+        light(C, "dl", "AREA", (x, y, H - 0.04), 62, (1.0, 0.96, 0.88), size=0.3)
     for (a, b) in [((X0 + 0.5, 2.38), (X1 - 0.5, 2.38))]:
         light(C, "cubbyglow", "AREA", (0, 2.2, 2.06), 36, (1.0, 0.9, 0.75), size=5.5, size_y=0.1, look=(0, 2.3, 0))
     light(C, "fill", "AREA", (0.5, -3.2, 2.1), 40, (0.95, 0.97, 1.0), size=2.5, look=(0, 1.0, 1.0))

@@ -7,14 +7,14 @@ from mathutils import Vector
 sys.path.insert(0, "/home/user/cesto")
 import bk, kit
 from bk import hexc
-from kit import light, BLUE, BLUE_D
+from kit import light, BLUE, BLUE_D, RED, YEL, GRN, ORG, PNK, TEAL
 
 def build(sc):
     rs = random.Random(3)
     C = bk.collection("pas")
     X0, X1, Y0, Y1, H = -12.0, 12.0, -1.3, 1.3, 2.7
-    m_floor = bk.imgmat("pasfloor", kit.vinyl_png("vinylgrey", (0.42, 0.44, 0.46), seed=7), rough=0.22, bump=0.03, spec=0.55)
-    m_up = bk.pbr("pasup", "#e6e7e2", rough=0.7, noise=0.06, nscale=2.5, bump=0.05, bscale=90)
+    m_floor = bk.imgmat("pasfloor", kit.vinyl_png("vinylred", (0.74, 0.17, 0.13), seed=7), rough=0.22, bump=0.03, spec=0.55)
+    m_up = bk.pbr("pasup", "#fbd95e", rough=0.7, noise=0.06, nscale=2.5, bump=0.05, bscale=90)
     m_dado = bk.pbr("pasdado", BLUE, rough=0.35, noise=0.08, nscale=3, bump=0.04, bscale=80, coat=0.3)
     m_ceil = bk.imgmat("pasceil", kit.concrete_png("ceilp", (0.74, 0.74, 0.72)), rough=0.9, bump=0.15, scale=(6, 1))
     m_steel = bk.pbr("steel", "#c3c7cc", rough=0.3, metal=1.0, noise=0.1)
@@ -34,19 +34,19 @@ def build(sc):
         bk.move(bk.box("dadorail", X0, sy, DZ - 0.03, X1, sy + 0.025, DZ + 0.03, bk.pbr("dadorail", "#f2f2ee", rough=0.3, coat=0.3)), C)
         bk.move(bk.box("skirt", X0, sy, 0, X1, sy + 0.025, 0.12, m_dark), C)
     # a blue guide line on the floor
-    bk.move(bk.box("guide", X0, -0.06, 0.0, X1, 0.06, 0.003, bk.pbr("guide", "#2a55c0", rough=0.3, coat=0.3)), C)
+    bk.move(bk.box("guide", X0, -0.06, 0.0, X1, 0.06, 0.003, bk.pbr("guide", "#f8f4e8", rough=0.3, coat=0.3)), C)
     # ---- doors on both walls; every door has a plain pictogram plaque (no words)
     def door(x, side, plaque, ajar=0.0):
         y = Y1 if side > 0 else Y0; s = -side
         bk.move(bk.box("dframe", x - 0.52, y - 0.04 if side > 0 else y, 0, x + 0.52, y if side > 0 else y + 0.04, 2.18, m_frame), C)
-        d = bk.box("dleaf", 0, -0.02, 0, 0.92, 0.02, 2.1, m_door, bevel=0.006); d.location = (x - 0.46, y + s * 0.05, 0); d.rotation_euler = (0, 0, s * -ajar); bk.move(d, C)
+        d = bk.box("dleaf", 0, -0.02, 0, 0.92, 0.02, 2.1, bk.pbr("pasdoor" + plaque, plaque, rough=0.35, coat=0.4, noise=0.05), bevel=0.006); d.location = (x - 0.46, y + s * 0.05, 0); d.rotation_euler = (0, 0, s * -ajar); bk.move(d, C)
         if not ajar:
             bk.move(bk.box("dkick", x - 0.44, y + s * 0.07 - 0.004, 0.02, x + 0.44, y + s * 0.07 + 0.004, 0.3, m_steelB), C)
             bk.move(bk.box("dhandle", x + 0.3, y + s * 0.07 - 0.03, 1.0, x + 0.42, y + s * 0.07 + 0.03, 1.03, m_steel, bevel=0.008), C)
-        bk.move(bk.box("plaque", x - 0.17, y + s * 0.012 - 0.004, 2.26, x + 0.17, y + s * 0.012 + 0.004, 2.5, bk.pbr("plaque" + plaque, plaque, rough=0.3, coat=0.4), bevel=0.004), C)
-        bk.move(bk.cyl("plaquedot", (x, y + s * 0.02, 2.38), (x, y + s * 0.012, 2.38), 0.07, bk.pbr("plaquedot", "#f4f4f0", rough=0.3), 24), C)
+        bk.move(bk.box("plaque", x - 0.17, y + s * 0.012 - 0.004, 2.26, x + 0.17, y + s * 0.012 + 0.004, 2.5, bk.pbr("plaquew", "#f8f4e8", rough=0.3, coat=0.4), bevel=0.004), C)
+        bk.move(bk.cyl("plaquedot", (x, y + s * 0.02, 2.38), (x, y + s * 0.012, 2.38), 0.07, bk.pbr("plaquedot" + plaque, plaque, rough=0.3), 24), C)
     door(0.0, 1, BLUE)          # home dressing room
-    door(-4.6, 1, "#3a3f48"); door(4.8, 1, "#b8322c"); door(-2.4, -1, "#3a3f48"); door(2.6, -1, "#2a8a4a"); door(7.2, -1, "#3a3f48"); door(-7.4, -1, "#3a3f48"); door(-8.6, 1, "#3a3f48"); door(9.0, 1, "#3a3f48")
+    door(-4.6, 1, GRN); door(4.8, 1, RED); door(-2.4, -1, ORG); door(2.6, -1, GRN); door(7.2, -1, TEAL); door(-7.4, -1, RED); door(-8.6, 1, ORG); door(9.0, 1, TEAL)
     # ---- framed pictures between the doors
     for k, (x, side) in enumerate([(-2.3, 1), (2.4, 1), (-6.6, 1), (6.9, 1), (0.1, -1), (-5.0, -1), (5.0, -1), (-9.6, -1), (9.6, -1)]):
         y = Y1 - 0.02 if side > 0 else Y0 + 0.02
@@ -59,8 +59,7 @@ def build(sc):
     for x in (1.35, -9.0):
         bk.move(bk.cyl("ext", (x, Y0 + 0.12, 0.55), (x, Y0 + 0.12, 1.02), 0.075, m_ext, 20), C); bk.move(bk.cyl("extneck", (x, Y0 + 0.12, 1.02), (x, Y0 + 0.12, 1.1), 0.03, m_dark, 10), C)
         bk.move(bk.box("extlever", x - 0.03, Y0 + 0.06, 1.1, x + 0.08, Y0 + 0.16, 1.13, m_dark, bevel=0.006), C); bk.move(bk.box("extplate", x - 0.12, Y0, 1.3, x + 0.12, Y0 + 0.008, 1.55, m_ext), C)
-    m_crate = bk.pbr("crate", "#2a55c0", rough=0.5)
-    for k in range(3): bk.move(bk.box("crate", 5.6, Y1 - 0.5, 0.02 + k * 0.27, 6.2, Y1 - 0.08, 0.27 + k * 0.27, m_crate, bevel=0.012), C)
+    for k in range(3): bk.move(bk.box("crate", 5.6, Y1 - 0.5, 0.02 + k * 0.27, 6.2, Y1 - 0.08, 0.27 + k * 0.27, bk.pbr(f"crate{k}", [GRN, YEL, ORG][k], rough=0.5), bevel=0.012), C)
     for k in range(3):
         bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.13, radius2=0.03, depth=0.36, location=(-5.9, Y0 + 0.25, 0.18 + k * 0.06)); c = bpy.context.object; c.data.materials.append(bk.pbr("coneorange", "#f0702a", rough=0.5)); bpy.ops.object.shade_smooth(); bk.move(c, C)
     # ---- ceiling services and strip lights every 3 m
@@ -71,7 +70,7 @@ def build(sc):
     for x in np.arange(-10.5, 10.6, 3.0):
         bk.move(bk.box("fixture", x - 0.65, -0.2, H - 0.06, x + 0.65, 0.0, H, bk.pbr("fixture", "#e8e8e4", rough=0.5)), C)
         bk.move(bk.cyl("tube", (x - 0.6, -0.1, H - 0.075), (x + 0.6, -0.1, H - 0.075), 0.018, bk.emit("tubeglow", "#f2f6ff", 12.0), 10), C)
-        light(C, "fl", "AREA", (x, -0.1, H - 0.11), 85, (0.94, 0.97, 1.0), size=1.2, size_y=0.2)
+        light(C, "fl", "AREA", (x, -0.1, H - 0.11), 90, (1.0, 0.97, 0.9), size=1.2, size_y=0.2)
     # exit signs (plain green boxes with a white arrow shape) and the tunnel mouth at +x with the glow of the pitch
     for x in (-6.0, 6.0):
         bk.move(bk.box("exitbox", x - 0.2, -0.05, H - 0.32, x + 0.2, 0.05, H - 0.16, bk.emit("exitglow", "#34d06a", 3.0)), C)

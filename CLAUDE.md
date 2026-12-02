@@ -23,6 +23,15 @@ The user's verdict on it (2026-12-02): "Me encanta" and asked for a new one - th
 (My reading, not the user's words: the stories that worked - chocolate bar, napkin, hair - pair a big football name with
 a silly everyday object.)
 
+**Upload look (user's order 2026-12-02, about the reels once uploaded):** "cuando se suben se ven un poco borrosos, no tan
+coloridos; quiero mucho color; y se cortan los bordes, se tienen que ver enteros en una pantalla". So: a lot of colour
+(saturated sets, props and costumes - no grey/white/blue-only palettes), a sharp picture that survives re-encoding, and
+nothing important near the edges.
+(My reading, not the user's words: platforms crop/cover the edges, so faces, bodies' upper halves and gag cards stay inside a
+safe zone - 8 % from each side, 7 % from the top, 12 % from the bottom - checked for every frame with
+`examples/cesto-mourinho/blender/safe.py` and previewed with `lay.py`; lens blur almost off (f/9), a light unsharp mask and
+BT.709 tags in the encode, as in `assemble_y.py`. The user has not said which platform or what exactly was cut.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.

@@ -7,7 +7,8 @@ sys.path.insert(0, "/home/user/cesto")
 import bk
 from bk import hexc
 
-BLUE = "#1f47a8"; BLUE_D = "#16337a"
+BLUE = "#1450e0"; BLUE_D = "#0f369e"
+RED = "#e2332b"; YEL = "#f7c81e"; GRN = "#2fb455"; ORG = "#f5831f"; PNK = "#ee5c96"; TEAL = "#17b8b0"
 
 def light(C, name, kind, loc, energy, color=(1, 1, 1), size=0.1, rot=None, size_y=None, spot=None, look=None):
     ld = bpy.data.lights.new(name, kind); ld.energy = energy; ld.color = color
@@ -234,10 +235,11 @@ def basket(sc, at=(0, 0, 0), yaw=0.0, laundry=True):
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=r, location=(x, y, z)); o = bpy.context.object; o.scale = (1 + rs.uniform(-0.2, 0.3), 1 + rs.uniform(-0.2, 0.2), sq)
             o.rotation_euler = (rs.uniform(-0.3, 0.3), rs.uniform(-0.3, 0.3), rs.uniform(0, 3)); o.data.materials.append(mat); bpy.ops.object.shade_smooth()
             md = o.modifiers.new("d", "DISPLACE"); tx = bpy.data.textures.new("lumpn", "CLOUDS"); tx.noise_scale = 0.12; md.texture = tx; md.strength = 0.05; parts.append(o)
-        for i in range(9): lump(-0.4 + i * 0.1, -W2 + 0.11 + rs.uniform(-0.02, 0.02), BZ1 - 0.1 + rs.uniform(-0.02, 0.02), 0.085, m_white if i % 3 else m_blue)
+        m_c = [m_white, m_blue, bk.pbr('kitred', RED, rough=0.8, noise=0.12, bump=0.3, bscale=180), m_white, bk.pbr('kityel', YEL, rough=0.8, noise=0.12, bump=0.3, bscale=180), m_blue, bk.pbr('kitgrn', GRN, rough=0.8, noise=0.12, bump=0.3, bscale=180)]
+        for i in range(9): lump(-0.4 + i * 0.1, -W2 + 0.11 + rs.uniform(-0.02, 0.02), BZ1 - 0.1 + rs.uniform(-0.02, 0.02), 0.085, m_c[i % 7])
         for sx in (-1, 1):
-            for i in range(4): lump(sx * (L2 - 0.12), -0.15 + i * 0.12, BZ1 - 0.1 + rs.uniform(-0.02, 0.02), 0.085, m_blue if i % 2 else m_white)
-        for i in range(8): lump(-0.36 + i * 0.1, 0.02 + rs.uniform(-0.05, 0.12), BZ1 - 0.26, 0.1, m_white if i % 2 else m_blue, 0.5)
+            for i in range(4): lump(sx * (L2 - 0.12), -0.15 + i * 0.12, BZ1 - 0.1 + rs.uniform(-0.02, 0.02), 0.085, m_c[(i * 2 + 1) % 7])
+        for i in range(8): lump(-0.36 + i * 0.1, 0.02 + rs.uniform(-0.05, 0.12), BZ1 - 0.26, 0.1, m_c[(i * 3) % 7], 0.5)
         # a towel draped over the front rim at the left
         parts.append(bk.box("btowel", -0.13, -W2 - 0.014, BZ1 - 0.26, 0.13, -W2 - 0.002, BZ1 + 0.02, m_blue, bevel=0.005))
         parts.append(bk.box("btowel", -0.13, -W2 - 0.014, BZ1 + 0.008, 0.13, -W2 + 0.1, BZ1 + 0.02, m_blue, bevel=0.005))
