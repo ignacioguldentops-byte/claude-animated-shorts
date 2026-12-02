@@ -15,6 +15,13 @@ hook -> named everyman -> escalation -> "Espera..." -> "Verás:" -> ironic payof
 Never give cause and reason together (bad: "la Juventus viste así porque su camiseta se destiñó"); the why is revealed
 along the reel, at "Verás:". Pick stories that are really striking (the Atlético "colchón" story was judged bad).
 
+**Story type (user's order 2026-12-01):** the UFC reel's picture quality was liked ("gusta la calidad") but its story was
+judged bad. The user asked for the kind of story of the bar reel (`examples/servilleta-messi/`: an everyday place, a named
+everyman, a famous football name, a humble object) told with the UFC quality, and suggested Barça's "trapos sucios".
+`examples/cochinillo-figo/` (the 2002 Clásico pig's head, told from Manolo's bar) is the first one made this way.
+(My reading, not the user's words: the stories that worked - chocolate bar, napkin, hair - pair a big football name with
+a silly everyday object.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
