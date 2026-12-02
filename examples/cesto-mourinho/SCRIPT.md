@@ -1,4 +1,6 @@
-# El cesto (Chelsea-Bayern, April 2005) — work in progress
+# El cesto (Chelsea-Bayern, April 2005)
+
+`cesto_reel_es.mp4`: 51.4 s, 1080x1920, 30 fps, 29.6 MB, -14.0 LUFS (true peak -1.0 dBFS), BT.709 tagged. 20 shots, 1543 frames.
 
 Hook (user rule 2026-11-30: name the absurd cause, keep the why for later): "A Mourinho casi lo mata un cesto de ropa
 sucia."
@@ -65,6 +67,10 @@ whole export) -> `blender/{lav,vest,pas,dentro}.py` build the sets (.blend) -> `
 `stills.sh <dir> <pct> <frames>` (test stills) -> `blender/render.py <set> <out> <frames> <pct> <spp>` (`queue1.sh` =
 whole reel) -> `blender/assemble_y.py <mix.wav> <out.mp4> <bitrate>`. Audio: `audio/` (tarantella loop + SFX), voice
 `voice/` (Alvaro +12 %).
+
+Render cost on 4 CPU cores: 21-30 s per 1080x1920 frame at 6 samples (whole reel: about 11 h). Encoded with 2-pass x264 at
+4420k, the highest rate that stays under 30 MB with margin. A container restart killed the render with 126 frames to go:
+`render.py` skips the frames that exist, so `queue2.sh` only finished the rest (check the newest PNGs first).
 
 Lessons:
 - `render.py` reads each frame's JSON when it renders it: while a set is rendering, re-export only frames of other sets.
