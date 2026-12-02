@@ -37,7 +37,7 @@ def build(sc):
     # dim warm light seeping through the weave + a faint cool fill from the camera side
     light(C, "seep", "AREA", (0.9, 0.2, 1.9), 16, (1.0, 0.82, 0.55), size=1.2, look=(0, 0.2, 0.6))
     light(C, "seepL", "AREA", (-1.2, -0.4, 1.2), 5, (1.0, 0.8, 0.5), size=1.0, look=(0, 0.2, 0.9))
-    light(C, "fill", "AREA", (0.2, -2.6, 1.3), 14, (0.6, 0.72, 1.0), size=1.5, look=(0, 0.2, 0.9))
+    light(C, "fill", "AREA", (0.2, -2.6, 1.3), 20, (0.6, 0.72, 1.0), size=1.5, look=(0, 0.2, 0.9))
     w = bpy.data.worlds.new("dworld"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.0, 0.0, 0.0, 1)
 
 if __name__ == "__main__":

@@ -156,7 +156,7 @@ export const stage = (id: number, f: number): Frame => {
       G(MOU, 1, mp, out ? { legs: u < 1 ? "walk" : "stand", phase: f / 8, expr: "grin", armL: "up", armR: "up", look: 0.8, facing: 0 } : { expr: "nervous", armL: "hang", armR: "mouth", look: f % 36 < 18 ? 1 : -1 });
       if (!out && f > W.escondido) S.q([-0.8, 1.7, 2.0], W.escondido + 2, 0.24);
       // the players walk in from the door
-      ([[1.9, -1.1], [1.2, -0.2], [2.7, -1.6], [1.15, -1.35]] as [number, number][]).forEach(([x, y], i) => {
+      ([[2.1, -0.6], [1.3, 0.1], [2.9, -1.3], [1.5, -1.25]] as [number, number][]).forEach(([x, y], i) => {
         const t0 = W.llegan - 14 + i * 5, w = smooth(ramp(f, t0, t0 + 22)); if (f < t0) return;
         const p = lerp3([3.15, -2.15, 0], [x, y, 0], w), seen = f >= W.llegan + 6;
         G(PLAYER(SQUAD[i + 4][3]), 44 + i, p, w < 1 ? { legs: "walk", phase: f / 8 + i, expr: seen ? "shock" : "neutral", armL: "hang", armR: "hang", facing: -1, look: -1 } : { expr: f > W.llegan + 20 ? "laugh" : "shock", armL: f > W.llegan + 20 ? "up" : "hang", armR: "point", facing: -1, look: -1 });
@@ -166,14 +166,14 @@ export const stage = (id: number, f: number): Frame => {
     }
     case 10: {
       const asked = f >= W.como, kn = f >= W.espera - 2;
-      G(MOU, 1, [1.3, -0.62, 0], { expr: asked ? "shock" : kn ? "nervous" : "grin", sweat: asked ? 2 : kn ? 1 : 0, armL: asked ? "up" : "hip", armR: asked ? "up" : "hang", facing: 1, look: 1 });
+      G(MOU, 1, [1.3, -0.76, 0], { expr: asked ? "shock" : kn ? "nervous" : "grin", sweat: asked ? 2 : kn ? 1 : 0, armL: asked ? "up" : "hip", armR: asked ? "up" : "hang", facing: 1, look: 1 });
       G(PLAYER(5), 44, [2.6, -0.2, 0], { expr: kn ? "shock" : "smile", armL: "mouth", armR: "hang", facing: 1, look: 1 });
       G(PLAYER(7), 46, [2.2, 0.75, 0], { expr: kn ? "nervous" : "smile", armL: "hang", armR: "hang", facing: 1, look: 1 });
       // somebody at the porthole
       const e = pop(f, W.espera - 4, 6);
       if (e > 0) S.fx(`eyes|p|${f % 30 < 15 ? 1 : 0}`, 360, 150, (p) => fxEyes(p, f % 30 < 15 ? -0.8 : 0.6, 0.2, 0), [3.41, -2.15, 1.56], 0.26 * e, 0.108 * e, { mode: "wall", yaw: -Math.PI / 2, emit: 1.2 });
       for (const t0 of [W.espera - 2, W.espera + 5, W.como - 6]) if (f >= t0 && f < t0 + 5) S.fx("knock", 200, 200, fxKnock, [3.25, -1.75, 1.75], 0.4, 0.4, { mirror: true, emit: 1.5 });
-      S.q([1.25, -0.66, 2.02], W.como + 1, 0.3);
+      S.q([1.25, -0.8, 2.02], W.como + 1, 0.3);
       break;
     }
     case 11: case 12: {
@@ -219,8 +219,8 @@ export const stage = (id: number, f: number): Frame => {
       if (ban && f < W.sancionado + 16) S.fx("peep", 200, 200, fxPeep, [2.6, 0.9, 1.62], 0.4, 0.4, { mirror: true, emit: 1.5 });
       S.impact([M_PAS[0], M_PAS[1] - 0.05, 2.0], W.sancionado, 0.7, "#e23a3a");
       const s0 = pop(f, W.banquillo, 7), s1 = pop(f, W.vestuario, 7);
-      if (s0 > 0) S.fx("ban|0", 360, 360, (p) => fxBan(p, 0), hud(cam, -0.42, 0.72, 3.0), 0.6 * s0, 0.6 * s0, { roll: -0.06, emit: 1 });
-      if (s1 > 0) S.fx("ban|1", 360, 360, (p) => fxBan(p, 1), hud(cam, 0.42, 0.72, 3.0), 0.6 * s1, 0.6 * s1, { roll: 0.06, emit: 1 });
+      if (s0 > 0) S.fx("ban|0", 360, 360, (p) => fxBan(p, 0), hud(cam, -0.4, 0.85, 3.0), 0.6 * s0, 0.6 * s0, { roll: -0.06, emit: 1 });
+      if (s1 > 0) S.fx("ban|1", 360, 360, (p) => fxBan(p, 1), hud(cam, 0.4, 0.85, 3.0), 0.6 * s1, 0.6 * s1, { roll: 0.06, emit: 1 });
       break;
     }
     case 8: {
@@ -266,7 +266,6 @@ export const stage = (id: number, f: number): Frame => {
       S.eyes(B, 0.3, z ? 0 : 0.8 * Math.sin(f / 7), z ? 0.0 : 0.3, z && (f - W.colada) % 26 > 20 ? 1 : 0);
       G(STU, 3, [x - 1.12, 0.0, 0], { legs: "walk", phase: f / 8, expr: "whistle", armL: "front", armR: "front", facing: 1, look: 1 });
       S.notes([x - 1.35, -0.02, 1.75]);
-      S.stink(bw(B, [-0.38, -0.3, 1.2]), 0.26, 0);
       if (z) S.sparkle(bw(B, [0, -0.36, 1.0]), 0.26, 4, 0.07);
       break;
     }

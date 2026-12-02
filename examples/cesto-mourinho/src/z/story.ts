@@ -109,9 +109,9 @@ export const camAt = (id: number, f: number): Cam => {
       { f: 412, d: 52, e: "s", pos: [-1.7, -0.4, 1.12], look: [1.0, 0.1, 1.5], fov: 44 },
     ], f); break;
     case 7: cam = path([ // banned
-      { f: 414, pos: [-3.3, -0.6, 1.5], look: [1.0, 0.15, 1.5], fov: 52 },
-      { f: W.sancionado, d: 4, pos: [-3.0, -0.6, 1.5], look: [1.0, 0.15, 1.55], fov: 50 },
-      { f: 510, d: 80, e: "s", pos: [-2.7, -0.55, 1.5], look: [1.0, 0.15, 1.6], fov: 50 },
+      { f: 414, pos: [-2.6, -0.6, 1.45], look: [1.0, 0.15, 1.25], fov: 50 },
+      { f: W.sancionado, d: 4, pos: [-2.3, -0.6, 1.45], look: [1.0, 0.15, 1.3], fov: 48 },
+      { f: 510, d: 80, e: "s", pos: [-2.1, -0.55, 1.45], look: [1.0, 0.15, 1.35], fov: 48 },
     ], f); break;
     case 8: { // he tiptoes to the door: the camera backs away in front of him
       const x = lerp(-4.6, 0.25, ramp(f, 518, 602));
@@ -146,8 +146,8 @@ export const camAt = (id: number, f: number): Cam => {
       { f: 1142, d: 108, e: "s", pos: [0.0, -1.7, 1.12], look: [0.0, 0.3, 1.02], fov: 44 },
     ], f); break;
     case 16: cam = path([ // the basket is opened
-      { f: 1146, pos: [-0.9, -3.3, 1.5], look: [0.3, -0.7, 1.05], fov: 50 },
-      { f: W.abren + 6, d: 7, pos: [-0.5, -2.9, 1.45], look: [0.3, -0.75, 1.2], fov: 46 },
+      { f: 1146, pos: [-2.0, -3.2, 1.55], look: [0.5, -0.7, 1.0], fov: 50 },
+      { f: W.abren + 6, d: 7, pos: [-1.6, -2.9, 1.5], look: [0.45, -0.72, 1.22], fov: 46 },
     ], f); break;
     case 17: cam = path([ // 4-2: the dressing room goes wild
       { f: 1226, pos: [0.6, -3.3, 1.7], look: [0.0, 1.0, 1.45], fov: 56 },

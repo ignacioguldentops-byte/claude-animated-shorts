@@ -76,9 +76,9 @@ def build(sc):
     for x in (-6.0, 6.0):
         bk.move(bk.box("exitbox", x - 0.2, -0.05, H - 0.32, x + 0.2, 0.05, H - 0.16, bk.emit("exitglow", "#34d06a", 3.0)), C)
     bk.move(bk.box("endwallL", X1, Y0, 0, X1 + 0.1, -0.9, H, m_up), C); bk.move(bk.box("endwallR", X1, 0.9, 0, X1 + 0.1, Y1, H, m_up), C); bk.move(bk.box("endwallT", X1, -0.9, 2.2, X1 + 0.1, 0.9, H, m_up), C)
-    bk.move(bk.plane("pitchglow", 30, 16, (X1 + 9, 0, 3), (0, -math.pi / 2, 0), bk.emit("pitchsky", "#bfe0ff", 3.2)), C)
+    bk.move(bk.plane("pitchglow", 30, 16, (X1 + 9, 0, 3), (0, -math.pi / 2, 0), bk.emit("pitchsky", "#bfe0ff", 1.3)), C)
     bk.move(bk.plane("pitch", 18, 30, (X1 + 9.2, 0, -0.02), (0, 0, 0), bk.pbr("pitchgreen", "#2f8a3a", rough=0.8, noise=0.2, nscale=1)), C)
-    light(C, "daylight", "AREA", (X1 + 0.6, 0, 1.4), 600, (0.85, 0.95, 1.0), size=1.8, size_y=2.2, look=(X1 - 6, 0, 1.0))
+    light(C, "daylight", "AREA", (X1 + 0.6, 0, 1.4), 160, (0.85, 0.95, 1.0), size=1.8, size_y=2.2, look=(X1 - 6, 0, 1.0))
     # the far (-x) end: double doors
     bk.move(bk.box("enddoors", X0, -0.9, 0, X0 + 0.05, 0.9, 2.15, m_door, bevel=0.006), C)
     bk.move(bk.box("enddoorgap", X0 + 0.05, -0.006, 0, X0 + 0.056, 0.006, 2.15, m_dark), C)
