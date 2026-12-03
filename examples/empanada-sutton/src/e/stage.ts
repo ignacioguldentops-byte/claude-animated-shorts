@@ -97,7 +97,7 @@ export const stage = (id: number, f: number): Frame => {
       sub(1, -2.1, 1); sub(2, 2.1, -1);
       G(WAYNE, 1, SEAT, { legs: "sit", expr: fired ? "shock" : f < 26 ? "lick" : chew ? "grin" : "smile_closed", armR: f < W.comes ? "front" : EAT, armL: "front", holdR: bite === 0 ? "pie" : bite === 1 ? "pie1" : "pie2", look: fired ? 0 : 0.2, sweat: fired ? 1 : 0 }, BIG);
       if (f >= W.empanada0 + 2 && f < W.quedas) S.sparkle([SEAT[0], SEAT[1] - 0.05, 1.3], 0.5, 4, 0.1);
-      for (const t0 of [30, 46]) { const t = (f - t0) / 12; if (t >= 0 && t < 1) S.fx(`crumbs|${Math.round(t * 12)}`, 300, 300, (p) => fxCrumbs(p, Math.round(t * 12) / 12), [SEAT[0] + 0.12, SEAT[1] - 0.06, 1.2], 0.4, 0.4, { emit: 1 }); }
+      for (const t0 of [30, 46]) { const t = (f - t0) / 12; if (t >= 0 && t < 1) S.fx(`crumbs|${Math.round(t * 12)}`, 300, 300, (p) => fxCrumbs(p, Math.round(t * 12) / 12), [SEAT[0] + 0.27, SEAT[1] - 0.06, 1.02], 0.4, 0.4, { emit: 1 }); }
       S.icon("box", 360, 340, fxBox, cam, 0, 0.43, 0.28, W.quedas, 1e9, 1.6);   // nearer than the dugout roof, or the roof hides it
       S.impact(hud(cam, 0, 0.43, 1.62), W.quedas, 0.5, "#ffffff");
       break;
@@ -215,7 +215,7 @@ export const stage = (id: number, f: number): Frame => {
       const out = f >= W.empanada - 6, eat = f >= W.come, live = f >= W.directo, bite = !eat ? 0 : f < W.come + 14 ? 1 : 2;
       G(WAYNE, 1, SEAT, { legs: "sit", expr: !out ? "lick" : !eat ? "grin" : chew ? "grin" : "smile_closed", armL: "front", armR: !out ? "low" : !eat ? "wave" : EAT, holdR: !out ? undefined : bite === 0 ? "pie" : bite === 1 ? "pie1" : "pie2", look: !out ? -0.6 : 0, tilt: !out ? -0.05 : 0 }, BIG);
       if (out && !eat) { S.impact([SEAT[0] - 0.42, SEAT[1] - 0.04, 1.52], W.empanada - 4, 0.8); S.sparkle([SEAT[0] - 0.42, SEAT[1] - 0.05, 1.5], 0.3, 4, 0.09); }
-      for (const t0 of [W.come, W.come + 14, W.come + 30]) { const t = (f - t0) / 12; if (t >= 0 && t < 1) S.fx(`crumbs|${Math.round(t * 12)}`, 300, 300, (p) => fxCrumbs(p, Math.round(t * 12) / 12), [SEAT[0] + 0.12, SEAT[1] - 0.06, 1.2], 0.4, 0.4, { emit: 1 }); }
+      for (const t0 of [W.come, W.come + 14, W.come + 30]) { const t = (f - t0) / 12; if (t >= 0 && t < 1) S.fx(`crumbs|${Math.round(t * 12)}`, 300, 300, (p) => fxCrumbs(p, Math.round(t * 12) / 12), [SEAT[0] + 0.27, SEAT[1] - 0.06, 1.02], 0.4, 0.4, { emit: 1 }); }
       if (live) { const D = 2.0, sx = 0.38, top = 0.72, bot = -0.58; let r = 0;
         for (const [dx, dy] of [[-sx, top], [sx, top], [sx, bot], [-sx, bot]] as [number, number][]) { S.fx("corner", 200, 200, fxCorner, hud(cam, dx, dy, D), 0.14, 0.14, { roll: r, emit: 1 }); r -= Math.PI / 2; }
         S.fx(`rec|${f % 16 < 10 ? 1 : 0}`, 200, 200, (p) => fxRec(p, f % 16 < 10), hud(cam, -sx + 0.2, top - 0.02, D), 0.1, 0.1, { emit: 1.5 }); }
@@ -259,7 +259,7 @@ export const stage = (id: number, f: number): Frame => {
       const x = wx21(f), stop = f >= W.perdio + 6, big = f >= W.merendar, bite = f < W.nunca2 ? 0 : f < W.merendar ? 1 : 2;
       G(WAYNE_OFF, 1, [x, 1.4, 0], stop ? { expr: big ? (chew ? "grin" : "smile_closed") : "smile", armL: "hang", armR: big ? EAT : "front", holdL: "bag", holdR: bite === 0 ? "pie" : bite === 1 ? "pie1" : "pie2", look: 0, facing: 0 }
         : { legs: "walk", phase: f / 8, expr: chew ? "smile_closed" : "smile", armL: "hang", armR: f > W.nunca2 - 6 && f < W.nunca2 + 12 ? EAT : "front", holdL: "bag", holdR: bite === 0 ? "pie" : "pie1", facing: -1, look: -1 }, BIG);
-      for (const t0 of [W.nunca2, W.merendar + 2]) { const t = (f - t0) / 12; if (t >= 0 && t < 1) S.fx(`crumbs|${Math.round(t * 12)}`, 300, 300, (p) => fxCrumbs(p, Math.round(t * 12) / 12), [x - 0.1, 1.36, 1.3], 0.36, 0.36, { emit: 1 }); }
+      for (const t0 of [W.nunca2, W.merendar + 2]) { const t = (f - t0) / 12; if (t >= 0 && t < 1) S.fx(`crumbs|${Math.round(t * 12)}`, 300, 300, (p) => fxCrumbs(p, Math.round(t * 12) / 12), [x - 0.1, 1.18, 0.98], 0.36, 0.36, { emit: 1 }); }
       if (big) S.sparkle([x, 1.38, 1.5], 0.45, 4, 0.08);
       break;
     }
