@@ -83,8 +83,8 @@ export const camAt = (id: number, f: number): Cam => {
   let cam: Cam;
   switch (id) {
     case 1: cam = path([ // the bench from the pitch; crash in at "empanada"
-      { f: 0, pos: [0.4, -2.0, 1.35], look: [0, 2.44, 1.15], fov: 50, roll: 0.02 },   // Wayne and his pie already big in the very first frame
-      { f: W.empanada0 + 2, d: 7, pos: [0.3, -1.2, 1.25], look: [0, 2.44, 1.22], fov: 46, roll: -0.01 },
+      { f: 0, pos: [0.4, -1.0, 1.3], look: [0.05, 2.44, 0.97], fov: 50, roll: 0.02 },   // Wayne and his pie already big in the very first frame
+      { f: W.empanada0 + 2, d: 7, pos: [0.3, -0.5, 1.22], look: [0.1, 2.44, 1.08], fov: 46, roll: -0.01 },
     ], f); break;
     case 2: cam = path([ // Wayne in front of his dugout
       { f: 98, pos: [0.6, -3.6, 1.5], look: [0, 1.5, 1.2], fov: 52 },
