@@ -1,6 +1,7 @@
 # La empanada (Sutton United - Arsenal, February 2017)
 
-`empanada_reel_es.mp4`: RENDER IN PROGRESS (48.6 s planned, 1080x1920, 30 fps, 21 shots, 1459 frames).
+`empanada_reel_es.mp4`: 48.6 s, 1080x1920, 30 fps, 21 shots, 1459 frames, 29.6 MB (video 4660 kb/s, 2-pass x264, BT.709),
+-14.0 LUFS, true peak -1.0 dBFS. `preview.jpg` is a frame of the hook taken from the encode.
 
 Hook (user's order 2026-12-02: "que empiece con algo tipo: si haces esto, te pasa esto"): "Si te comes una empanada en
 el banquillo, te quedas sin trabajo." A conditional, an everyday action and a serious consequence; the why (a bet) stays
@@ -76,6 +77,9 @@ Lessons:
 - An object held "at the mouth" is drawn behind the head: use an arm that ends beside the cheek (`EAT` in `stage.ts`).
 - A boolean cut on a joined mesh (pie + rim + slits) deleted the pie; cut the closed body alone, then join.
 - Portrait framing fits three seated people only if they are 0.74 m apart (`CHAIRS` in `despacho.py`).
+- The container is reclaimed a few minutes after a turn ends with nothing tracked running: a detached (`setsid nohup`)
+  render died twice (at 246 and at 802 frames). Run `render.py` as the tracked background command itself, in chunks that
+  finish within the two-hour limit (about 200 frames); `render.py` skips the frames that exist, so nothing is lost.
 - Check that a work folder name is free before copying into it: the first copy of this reel's sources went into `src/w`
   and `voice_w`, which belonged to the Pickles reel (restored from `examples/pickles-1966`; its intermediate
   `voice.wav` was lost, the final mix and video were not touched).

@@ -1,7 +1,7 @@
 # python3 assemble_y.py <mix.wav> <out.mp4> <video bitrate> [first last]   (frames out/full/NNNN.png, 30 fps, 2-pass x264)
 # Grade for phones and re-encoding platforms: a little more saturation and contrast, a light unsharp mask, BT.709 tagged.
 import subprocess, sys, os
-mix, out, br = sys.argv[1], sys.argv[2], sys.argv[3]
+mix, out, br = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3]   # absolute: the script changes folder below
 os.chdir("/home/user/empa/out")
 src = ["-framerate", "30"] + (["-start_number", sys.argv[4]] if len(sys.argv) > 4 else []) + ["-i", "/home/user/empa/out/full/%04d.png"] + (["-frames:v", str(int(sys.argv[5]) - int(sys.argv[4]) + 1)] if len(sys.argv) > 5 else [])
 vf = "eq=saturation=1.06:contrast=1.02,unsharp=5:5:0.55:5:5:0.0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
