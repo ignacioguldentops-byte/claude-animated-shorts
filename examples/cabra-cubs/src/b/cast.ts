@@ -24,4 +24,4 @@ export const FAN16 = (i: number): Char => ({ skin: pick(["#f2d2b0", "#e8b98f", "
 /** the club man who walks the goats: suit, round glasses */
 export const EXEC: Char = { skin: "#f2d2b0", hair: { k: "side", c: "#d8d5dc" }, glasses: "round", top: CREAM, vest: "#c2317a", tie: GOLD, legs: "#c2317a", shoes: "#16100c", build: "stout" };
 /** the fan who waited 71 years: white beard, cane */
-export const OLD: Char = { skin: "#f2d2b0", hair: { k: "bald", c: "#f4f1ea" }, beard: "#f4f1ea", glasses: "round", hat: { k: "cap", c: ROYAL }, top: RED, collar: CREAM, legs: "#3a4a8a", shoes: "#16100c", build: "adult" };
+export const OLD: Char = { skin: "#f2d2b0", hair: { k: "side", c: "#f4f1ea" }, beard: "#f4f1ea", beardLong: 1.12, stache: "#f4f1ea", hat: { k: "cap", c: ROYAL }, top: RED, collar: CREAM, legs: "#3a4a8a", shoes: "#16100c", build: "adult" };

@@ -955,7 +955,7 @@ export type Char = {
   skin?: string; build?: Build; head?: number;
   hair?: { k: "curly" | "short" | "bun" | "bald" | "side" | "long" | "tuft"; c: string };
   hat?: { k: "coppola" | "scarf" | "beanie" | "bucket" | "cap" | "chef"; c: string; c2?: string };
-  glasses?: "round" | "sun"; stache?: string; stubble?: boolean; earring?: string; beard?: string; cape?: [string, string]; name?: string;
+  glasses?: "round" | "sun"; stache?: string; stubble?: boolean; earring?: string; beard?: string; beardLong?: number; cape?: [string, string]; name?: string;
   top: string; pat?: { k: "v" | "h" | "check" | "dots" | "flower" | "half"; c: string };
   apron?: string; vest?: string; bow?: string; tie?: string; collar?: string; scarf?: [string, string]; num?: string; buttons?: string;
   pocket?: boolean; necklace?: string; skirt?: string; gloves?: string;
@@ -1134,7 +1134,13 @@ export const figure = (p: Pen, c: Char, q: Pose = {}) => {
   const curls = (n: number, my: number, ra: number, rb: number, a0: number, da: number) => { for (let i = 0; i < n; i++) { const an = rad(a0 + i * da); p.arc(cx + ra * Math.cos(an), my + rb * Math.sin(an), 13 * u, 11 * u, 200 + i * 37, 330 + i * 37, 3 * u, mix(hcol, "#b98a6a", 0.55)); } };
   // behind the head
   if (hk === "curly") { const my = hc - 0.16 * H.b, ra = 1.1 * H.a, rb = 1.08 * H.b; bumps(152, 388, 13, ra, rb, my, 21); p.ell(cx, my, ra, rb, hcol, 0); curls(5, my, 0.72 * ra, 0.72 * rb, 215, 28); }
-  if (hk === "long") { const lb = blobPts(cx, hc + 0.2 * H.b, { ...H, a: H.a * 1.16, b: H.b * 1.28, egg: 0.1, asym: 0, seed: seed + 3 }); p.shadedFill(lb, hcol, mul(hcol, SH_FELT), light, H.a * 1.2); p.inkRing(lb, ow * 0.85, thick); }
+  if (hk === "long") { // a mane: over the head and two locks that fall beside the face to the shoulders (nothing under the chin)
+    const A = H.a, B = H.b, cy = hc - 0.02 * B;
+    const lock = (s: number): P2[] => [...curve([cx + s * 1.15 * A, cy], [cx + s * 1.2 * A, hc + 0.55 * B], [cx + s * 1.12 * A, hc + 1.1 * B], 6), ...curve([cx + s * 1.12 * A, hc + 1.1 * B], [cx + s * 1.02 * A, hc + 1.36 * B], [cx + s * 0.8 * A, hc + 1.38 * B], 5),
+      ...curve([cx + s * 0.8 * A, hc + 1.38 * B], [cx + s * 0.56 * A, hc + 1.3 * B], [cx + s * 0.52 * A, hc + 1.0 * B], 5), [cx + s * 0.5 * A, hc + 0.3 * B]];
+    const lb: P2[] = [...ellPts(cx, cy, 1.15 * A, 1.13 * B, 180, 360), ...lock(1), ...lock(-1).reverse()];
+    p.shadedFill(lb, hcol, mul(hcol, SH_FELT), light, H.a * 1.2); p.poly(lb, null, ow * 0.85);
+    for (const s of [-1, 1]) p.stroke(curve([cx + s * 0.9 * A, hc + 0.72 * B], [cx + s * 0.94 * A, hc + 1.0 * B], [cx + s * 0.84 * A, hc + 1.24 * B], 6), 2.4 * u, mix(hcol, "#c9b8a6", 0.38)); }
   if (hk === "bun") { p.ell(cx - f * 8 * u, crown - 8 * u, 30 * u, 27 * u, hcol, ow * 0.85); p.arc(cx - f * 8 * u, crown - 10 * u, 16 * u, 13 * u, 200, 330, 2.2 * u, shade(hcol, 1.9)); }
   if (hk === "bald") { bumps(-8, 36, 2, 0.97 * H.a, 0.97 * H.b, hc, 7); bumps(144, 188, 2, 0.97 * H.a, 0.97 * H.b, hc, 7); }
   if (c.hat?.k === "scarf") { const sb = blobPts(cx, hc + 0.06 * H.b, { ...H, a: H.a * 1.13, b: H.b * 1.12, asym: 0, egg: 0.02, seed: seed + 3 }); p.shadedFill(sb, c.hat.c, mul(c.hat.c, SH_CLOTH), light, H.a * 1.13); p.inkRing(sb, ow * 0.85, thick); }
@@ -1192,8 +1198,21 @@ export const figure = (p: Pen, c: Char, q: Pose = {}) => {
       const n = hp.length, keep = ([, y]: P2) => y > hc + 0.02 * H.b, st = Math.max(0, hp.findIndex((q0, i) => keep(q0) && !keep(hp[(i + n - 1) % n])));
       const low = [...hp.slice(st), ...hp.slice(0, st)].filter(keep).map(([x, y]) => [cx + (x - cx) * 1.035, hc + (y - hc) * 1.035] as P2);
       const bd: P2[] = [...low, ...curve(low[low.length - 1], [cx + 7 * u * f, hc + 0.62 * H.b], low[0], 10)];
+      if (c.beardLong) { // a long beard: from the cheeks down to a point on the chest, tufted edge, strands
+        const E0 = low[0], E1 = low[low.length - 1], T: P2 = [cx + 5 * u * f, hc + H.b * (1 + c.beardLong)], col = c.beard, N = 22;
+        const side = (E: P2, t: number): P2 => [T[0] + (E[0] - T[0]) * (1 - Math.pow(t, 2.4)) * (1 + 0.1 * Math.abs(Math.sin(t * Math.PI * 4))), E[1] + (T[1] - E[1]) * t];
+        const lb: P2[] = [...curve(E1, [cx + 7 * u * f, hc + 0.62 * H.b], E0, 10)];
+        for (let i = 1; i <= N; i++) lb.push(side(E0, i / N));
+        for (let i = N - 1; i >= 1; i--) lb.push(side(E1, i / N));
+        p.poly(lb, mul(col, [0.8, 0.8, 0.9]), 0); p.clip(lb, () => p.poly(lb.map(([x, y]) => [x - 7 * u, y - 5 * u] as P2), col, 0)); p.poly(lb, null, ow * 0.8);
+        const sc = mix(col, "#77708c", 0.5);
+        for (const k of [-2, -1, 0, 1, 2]) { const a0: P2 = [cx + 7 * u * f + k * 0.3 * H.a, hc + (0.8 - 0.07 * Math.abs(k)) * H.b], pts: P2[] = [];
+          for (let i = 0; i <= 10; i++) { const t = 0.05 + (0.62 + 0.1 * (2 - Math.abs(k))) * (i / 10); pts.push([a0[0] + (T[0] - a0[0]) * Math.pow(t, 1.5) + 3 * u * Math.sin(t * 9 + k), a0[1] + (T[1] - a0[1]) * t]); }
+          p.stroke(pts, 2.4 * u, sc); }
+      } else {
       p.shadedFill(bd, c.beard, mul(c.beard, SH_FELT), light, H.a, 0.35); p.poly(bd, null, ow * 0.7);
       for (let i = 0; i < 7; i++) p.arc(cx + (rnd(seed + i, 51) - 0.5) * 1.2 * H.a, hc + (0.55 + 0.3 * rnd(seed + i, 52)) * H.b, 7 * u, 5 * u, 20, 160, 1.6 * u, shade(c.beard, 1.6));
+      }
     }
     faceFront(p, cx, hc, W * 1.08, expr, f, look, blink, brim, c.glasses === "round" ? "#f2f8ff" : skin, undefined, false);
     if (c.glasses) {
