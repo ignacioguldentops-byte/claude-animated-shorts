@@ -84,9 +84,9 @@ export const ROW: V3 = [0, 61.0, 0.17];                // sole of a figure seate
 export const HOME: V3 = [0, -57.8, 0];                 // on the grass in front of home plate (zone "campo")
 export const BK: V3 = [0, 0.45, 0];                    // in front of the tavern counter
 export const BAR: V3 = [0.05, 1.95, 0];                // behind the counter
-export const SIGN: V3 = [-1.6, 0.86, 2.15];            // the hanging sign board of the tavern
+export const SIGN: V3 = [-1.6, 0.87, 2.15];            // the hanging sign board of the tavern
 /** x of the parade of shot 15 */
-export const px15 = (f: number) => lerp(-1.7, 0.9, ramp(f, 976, 1086));
+export const px15 = (f: number) => lerp(-1.2, 0.6, ramp(f, 976, 1086));
 
 export const SAFE = 1.12;
 export const camAt = (id: number, f: number): Cam => {
@@ -94,11 +94,11 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     case 1: cam = path([ // the goat at the gate, big from the first frame; crash in at "cabra"
       { f: 0, pos: [0.25, -2.0, 1.15], look: [0.05, 1.0, 1.0], fov: 50, roll: 0.02 },
-      { f: W.cabra0 + 1, d: 7, pos: [0.25, -1.5, 1.05], look: [0.1, 1.0, 0.95], fov: 48, roll: -0.01 },
+      { f: W.cabra0 + 1, d: 7, pos: [0.25, -1.9, 1.05], look: [0.12, 1.0, 0.95], fov: 48, roll: -0.01 },
     ], f); break;
     case 2: cam = path([ // the players under the cloud
-      { f: 58, pos: [0.3, -63.4, 1.4], look: [0, -57.8, 1.6], fov: 52 },
-      { f: W.setenta, d: 5, pos: [0.25, -62.9, 1.4], look: [0, -57.8, 1.62], fov: 50 },
+      { f: 58, pos: [0.3, -63.8, 1.4], look: [0, -57.8, 1.6], fov: 52 },
+      { f: W.setenta, d: 5, pos: [0.25, -63.3, 1.4], look: [0, -57.8, 1.62], fov: 50 },
     ], f); break;
     case 3: cam = path([ // the tavern
       { f: 118, pos: [0.3, -3.85, 1.55], look: [0, 1.2, 1.4], fov: 58 },
@@ -106,54 +106,54 @@ export const camAt = (id: number, f: number): Cam => {
     ], f); break;
     case 4: cam = path([ // Billy, then Murphy
       { f: 196, pos: [0.3, -3.3, 1.4], look: [0, 0.45, 1.2], fov: 50 },
-      { f: W.cabra1 + 2, d: 7, pos: [0.2, -2.9, 1.15], look: [0.12, 0.4, 1.0], fov: 50 },
-      { f: W.murphy + 1, d: 5, pos: [0.2, -2.7, 1.1], look: [0.12, 0.4, 0.98], fov: 49 },
+      { f: W.cabra1 + 2, d: 7, pos: [0.15, -3.5, 1.15], look: [0.1, 0.4, 1.0], fov: 50 },
+      { f: W.murphy + 1, d: 5, pos: [0.15, -3.3, 1.1], look: [0.1, 0.4, 0.98], fov: 50 },
     ], f); break;
     case 5: cam = path([ // the team
-      { f: 282, pos: [0.4, -63.6, 1.4], look: [0, -57.8, 1.45], fov: 52 },
-      { f: W.ganando + 1, d: 6, pos: [0.3, -63.0, 1.35], look: [0, -57.8, 1.5], fov: 50 },
+      { f: 282, pos: [0.4, -63.9, 1.4], look: [0, -57.8, 1.45], fov: 52 },
+      { f: W.ganando + 1, d: 6, pos: [0.3, -63.4, 1.35], look: [0, -57.8, 1.5], fov: 50 },
     ], f); break;
     case 6: cam = path([ // two tickets
       { f: 370, pos: [0.2, -3.4, 1.3], look: [0, 0.9, 1.1], fov: 52 },
-      { f: W.cabra2 + 3, d: 7, pos: [0.4, -2.0, 1.0], look: [0.4, 0.8, 0.85], fov: 46 },
+      { f: W.cabra2 + 3, d: 7, pos: [0.55, -2.0, 1.0], look: [0.55, 0.8, 0.85], fov: 46 },
     ], f); break;
     case 7: cam = path([ // the box seats
-      { f: 472, pos: [0.2, 56.5, 1.3], look: [0.03, 61, 1.0], fov: 50 },
-      { f: W.echan + 1, d: 6, pos: [0.2, 56.7, 1.28], look: [0.05, 61, 1.0], fov: 50 },
+      { f: 472, pos: [0.1, 55.9, 1.3], look: [0.02, 61, 1.0], fov: 50 },
+      { f: W.echan + 1, d: 6, pos: [0.1, 56.05, 1.28], look: [0.02, 61, 1.0], fov: 50 },
     ], f); break;
-    case 8: cam = path([{ f: 541, pos: [0.2, -3.0, 1.35], look: [0, 1.0, 1.15], fov: 52 }], f, 0.002); break;
+    case 8: cam = path([{ f: 541, pos: [0.1, -3.8, 1.35], look: [0, 1.0, 1.15], fov: 52 }], f, 0.002); break;
     case 9: cam = path([ // the goat stinks
-      { f: 581, pos: [0.5, -1.9, 1.0], look: [0.4, 0.8, 0.85], fov: 46 },
-      { f: W.apesta + 1, d: 5, pos: [0.5, -1.4, 0.95], look: [0.42, 0.8, 0.85], fov: 44 },
+      { f: 581, pos: [0.6, -2.6, 1.0], look: [0.62, 0.8, 0.9], fov: 46 },
+      { f: W.apesta + 1, d: 5, pos: [0.6, -2.0, 0.95], look: [0.62, 0.8, 0.9], fov: 46 },
     ], f); break;
     case 10: cam = path([{ f: 617, pos: [0.2, -2.9, 1.0], look: [0.1, 0.8, 0.8], fov: 44 }], f, 0.0012); break;
     case 11: cam = path([ // the curse
       { f: 687, pos: [0.3, -3.4, 1.35], look: [0.2, 1.0, 1.25], fov: 52 },
-      { f: W.furioso + 1, d: 7, pos: [0.25, -2.8, 1.35], look: [0.1, 1.0, 1.35], fov: 50 },
-      { f: W.maldicion + 1, d: 5, pos: [0.2, -2.8, 1.25], look: [0.15, 1.0, 1.35], fov: 50, roll: 0.03 },
+      { f: W.furioso + 1, d: 7, pos: [0.2, -3.1, 1.35], look: [0.12, 1.0, 1.35], fov: 50 },
+      { f: W.maldicion + 1, d: 5, pos: [0.2, -3.1, 1.25], look: [0.12, 1.0, 1.35], fov: 50, roll: 0.03 },
     ], f); break;
     case 12: cam = path([
-      { f: 788, pos: [-0.3, -63.2, 1.2], look: [0, -57.8, 1.6], fov: 52 },
-      { f: W.ganar + 1, d: 5, pos: [-0.25, -62.8, 1.2], look: [0, -57.8, 1.62], fov: 50 },
+      { f: 788, pos: [-0.3, -63.6, 1.2], look: [0, -57.8, 1.6], fov: 52 },
+      { f: W.ganar + 1, d: 5, pos: [-0.25, -63.2, 1.2], look: [0, -57.8, 1.62], fov: 50 },
     ], f); break;
     case 13: cam = path([
-      { f: 836, pos: [0.4, -62.8, 1.35], look: [0, -57.8, 1.45], fov: 50 },
-      { f: W.pierden + 3, d: 5, pos: [0.35, -62.5, 1.35], look: [0, -57.8, 1.48], fov: 50 },
+      { f: 836, pos: [0.4, -63.4, 1.35], look: [0, -57.8, 1.45], fov: 50 },
+      { f: W.pierden + 3, d: 5, pos: [0.35, -63.1, 1.35], look: [0, -57.8, 1.48], fov: 50 },
     ], f); break;
     case 14: cam = path([ // the telegram
-      { f: 890, pos: [0.2, -3.2, 1.4], look: [0.12, 0.45, 1.2], fov: 50 },
-      { f: W.quien, d: 6, pos: [0.2, -3.0, 1.38], look: [0.12, 0.45, 1.2], fov: 50 },
+      { f: 890, pos: [0.15, -3.4, 1.4], look: [0.08, 0.45, 1.2], fov: 50 },
+      { f: W.quien, d: 6, pos: [0.15, -3.25, 1.38], look: [0.08, 0.45, 1.2], fov: 50 },
     ], f); break;
-    case 15: { const x = px15(f); cam = { pos: [x * 0.6 + 0.1, -62.6, 1.2], look: [x - 0.1, -58.4, 0.95], fov: 52, roll: 0 }; break; }
-    case 16: cam = path([{ f: 1086, pos: [0.3, -63.0, 1.35], look: [0, -57.8, 1.4], fov: 50 }, { f: W.nada + 1, d: 4, pos: [0.3, -62.8, 1.35], look: [0, -57.8, 1.42], fov: 50 }], f); break;
+    case 15: { const x = px15(f); cam = { pos: [x * 0.6 + 0.1, -63.7, 1.2], look: [x - 0.08, -58.4, 0.95], fov: 52, roll: 0 }; break; }
+    case 16: cam = path([{ f: 1086, pos: [0.3, -63.5, 1.35], look: [0, -57.8, 1.4], fov: 50 }, { f: W.nada + 1, d: 4, pos: [0.3, -63.3, 1.35], look: [0, -57.8, 1.42], fov: 50 }], f); break;
     case 17: cam = path([ // 2016; then the fan who waited
-      { f: 1112, pos: [0.3, 55.7, 1.3], look: [0, 61, 1.05], fov: 52 },
+      { f: 1112, pos: [0.1, 55.0, 1.3], look: [0, 61, 1.1], fov: 52 },
       { f: W.setenta2 + 1, d: 6, pos: [0.2, 58.4, 1.15], look: [0, 61, 1.1], fov: 46 },
     ], f); break;
-    case 18: cam = path([{ f: 1194, pos: [0.3, -63.4, 1.3], look: [0, -57.8, 1.6], fov: 52 }, { f: W.campeones + 1, d: 5, pos: [0.25, -62.8, 1.3], look: [0, -57.8, 1.62], fov: 50 }], f); break;
+    case 18: cam = path([{ f: 1194, pos: [0.3, -63.8, 1.3], look: [0, -57.8, 1.6], fov: 52 }, { f: W.campeones + 1, d: 5, pos: [0.25, -63.3, 1.3], look: [0, -57.8, 1.62], fov: 50 }], f); break;
     case 19: cam = path([
-      { f: 1228, pos: [0.3, -3.85, 1.5], look: [0, 1.0, 1.35], fov: 58 },
-      { f: W.sigue + 1, d: 7, pos: [0.2, -3.6, 1.5], look: [0, 1.0, 1.38], fov: 56 },
+      { f: 1228, pos: [0.15, -3.85, 1.5], look: [0.02, 1.0, 1.35], fov: 64 },
+      { f: W.sigue + 1, d: 7, pos: [0.1, -3.85, 1.5], look: [0.02, 1.0, 1.38], fov: 62 },
     ], f); break;
     case 20: cam = path([ // the sign
       { f: 1305, pos: [0.3, -3.2, 1.5], look: [SIGN[0], SIGN[1], 2.0], fov: 44 },
@@ -162,8 +162,8 @@ export const camAt = (id: number, f: number): Cam => {
     case 21: cam = path([{ f: 1350, pos: [0.3, -3.6, 1.2], look: [0.1, 0.9, 0.95], fov: 50 }, { f: 1412, d: 56, e: "s", pos: [0.25, -2.6, 1.05], look: [0.1, 0.9, 0.85], fov: 48 }], f); break;
     default: cam = path([ // the star
       { f: 1416, pos: [0.3, -63.4, 1.35], look: [0, -57.8, 1.25], fov: 52 },
-      { f: W.famosa + 1, d: 6, pos: [0.25, -62.6, 1.3], look: [0, -57.8, 1.3], fov: 50 },
-      { f: W.jugadores + 2, d: 6, pos: [0.2, -62.3, 1.3], look: [0, -57.8, 1.35], fov: 50 },
+      { f: W.famosa + 1, d: 6, pos: [0.25, -63.1, 1.3], look: [0, -57.8, 1.3], fov: 50 },
+      { f: W.jugadores + 2, d: 6, pos: [0.2, -62.95, 1.3], look: [0, -57.8, 1.35], fov: 50 },
     ], f); break;
   }
   // every framing is opened by SAFE so that faces and gag cards stay inside the phone-safe zone (platforms crop the edges)

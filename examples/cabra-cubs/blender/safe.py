@@ -9,6 +9,7 @@ MT = float(sys.argv[3]) if len(sys.argv) > 3 else 0.07
 MB = 0.12
 ONLY = [int(v) for v in sys.argv[4].split(",")] if len(sys.argv) > 4 else None
 D = "/home/user/cabra"
+VERB = len(sys.argv) > 5
 _bb = {}
 def bbox(file, kind):
     k = (file, kind)
@@ -55,6 +56,7 @@ for fp in sorted(glob.glob(f"{D}/frames/*.json"))[::STEP]:
         if T < MT: bad.append(("T", T))
         if kind == "fx" and B < MB: bad.append(("B", B))
         for side, v in bad:
+            if VERB: print(J["f"], side, round(v * 100, 1), n[:30])
             key = (sid, n[:46], side); e = rep.setdefault(key, [v, J["f"], J["f"], 0]); e[0] = min(e[0], v); e[2] = J["f"]; e[3] += 1
 last = None
 for (sid, n, side), (v, f0, f1, cnt) in rep.items():

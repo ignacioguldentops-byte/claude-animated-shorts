@@ -125,7 +125,7 @@ export const fxPennant = (p: Pen, col = "#1f5fe0") => { p.stroke([[30, 16], [30,
 /** a clothes peg / pinched nose cloud: "phew" puff, 240 x 200 */
 export const fxPhew = (p: Pen) => { for (const [x, y, r] of [[70, 110, 44], [124, 82, 54], [176, 116, 40]] as [number, number, number][]) p.ell(x, y, r, r * 0.8, "#b7e36a", 9); for (const [x, y, r] of [[70, 110, 36], [124, 82, 46], [176, 116, 32]] as [number, number, number][]) p.ell(x, y, r, r * 0.8, "#b7e36a", 0); p.stroke([[96, 96], [112, 110]], 8); p.stroke([[150, 96], [134, 110]], 8); p.arc(124, 132, 18, 10, 200, 340, 7); };
 /** a red and gold winner's podium block with a star, 300 x 300 */
-export const fxPodium = (p: Pen) => {
-  p.poly([[20, 286], [280, 286], [262, 236], [38, 236]], "#a81f1a", 10); p.poly([[48, 236], [252, 236], [246, 70], [54, 70]], "#e2332b", 10); p.poly([[28, 70], [272, 70], [258, 26], [42, 26]], "#f7c81e", 10);
-  const s: P2[] = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 24 : 56; s.push([150 + r * Math.cos(a), 156 + r * Math.sin(a)]); } p.poly(s, "#f7c81e", 8);
+export const fxPodium = (p: Pen) => { // 440 x 300
+  p.poly([[20, 286], [420, 286], [402, 236], [38, 236]], "#a81f1a", 10); p.poly([[48, 236], [392, 236], [386, 70], [54, 70]], "#e2332b", 10); p.poly([[28, 70], [412, 70], [398, 26], [42, 26]], "#f7c81e", 10);
+  const s: P2[] = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 24 : 56; s.push([220 + r * Math.cos(a), 156 + r * Math.sin(a)]); } p.poly(s, "#f7c81e", 8);
 };
