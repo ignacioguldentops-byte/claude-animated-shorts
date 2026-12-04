@@ -1,6 +1,8 @@
 # Dos oros (Tokyo 2020 high jump, 2021 + Budapest 2023 pole vault)
 
-`dos_oros_reel_es.mp4`: see "Delivery" below for the measured numbers (duration, size, bitrate, loudness).
+`dos_oros_reel_es.mp4`: 48.3 s, 1080x1920, 30 fps, 25 shots, 1450 frames, 29.05 MB (video 4610 kb/s, 2-pass x264, BT.709),
+-14.0 LUFS, peak -1.3 dBFS. `preview.jpg` is a frame of the hook taken from the encode. Checked on frames extracted from the
+encode; not watched in motion and not listened to.
 
 User's order (2026-12-04, dictated, words garbled by the dictation): "Hazme uno de las o mimadas de vuando dos trapecistas
 ganaron el oro los q saltan con un apertura O sea, junta. Lo importante, las historias tienen que ser de verdad, pero lo
@@ -134,4 +136,5 @@ Sources:
 
 ## Delivery
 
-(filled in after the render)
+Render: 1450 frames at 1080x1920, 6 spp, CPU, about 22 s a frame; six tracked batches of about 97 minutes. The two pole
+vaults (frames 1019-1073 and 1092-1133) were rendered again after the user's feedback on the first version.
