@@ -47,6 +47,53 @@ pauses in the audio (the beats `W` of `src/b/story.ts`). Staging: `src/b/story.t
 | 1350-1415 | estadio / gate | the goat alone at the gate, a tear |
 | 1416-1509 | estadio / field | the goat on a podium, crown and sunglasses, players take her picture |
 
+## Colour, sharpness and safe zone (user's order 2026-12-02)
+
+- Colour: red brick, cream stone and green ironwork at the gate; blue sky, green scoreboard and bunting on the field;
+  emerald walls, red/cream checkered floor, bunting and coloured bottles in the tavern; green, royal blue and red
+  costumes; Murphy wears a royal blue blanket with red dots.
+- Sharpness: f/9, 6 spp + denoise, no grain; in the encode a light unsharp mask, +6 % saturation and BT.709 tags
+  (`blender/assemble_y.py`).
+- Safe zone (my reading of "se cortan los bordes": 8 % sides, 7 % top, 12 % bottom): `blender/safe.py` projects the
+  drawn area of every card of every frame (figures: head, torso and arms). What it still reports is on purpose: the
+  cloud that drops from above (shot 2), the usher and the tumbleweed that walk in from off screen (shots 7, 16), Billy
+  left behind by the crash zoom on the goat (shot 6), the neighbours of the old fan during the crash zoom (shot 17), a
+  background player at the start of the pan (shot 15), six-frame impact flashes, and four figures 0.3-0.6 % inside the
+  margin. A figure with its arms on its hips is about 1.0 m wide: three people need the camera about 5 m away.
+
+## The beard (user's feedback, 2026-12-04, while the frames were rendering)
+
+"La barba larga esta muy mal hecha." Two things looked like a bad long beard in the test stills: the old fan's white
+beard (a white blur on the lower face) and the "long" hair of the 2016 fans, a blob that closed under the chin and read
+as a black beard. Both are redrawn in `src/b/toon.ts`: `beardLong` is a pointed beard from the cheeks to the chest with
+a tufted edge and strands (plus a white moustache; the glasses were removed because they covered the mouth), and long
+hair is now a mane with two locks beside the face and nothing under the chin. `src/b/figtest.ts` +
+`blender/figtest.cjs` draw a sheet of those figures. (I do not know which of the two the user meant; both were fixed.)
+
+## Pipeline
+
+`src/b` -> esbuild -> `blender/export.cjs [first last]` (per-frame JSON + card PNGs via Playwright;
+`NODE_PATH=/opt/node22/lib/node_modules`; `rebuild.sh` = type check, bundle and whole export) ->
+`blender/{estadio,taberna}.py` build the sets -> `safe.py`, `lay.py` -> `render.py <set> <out> <frames> <pct> <spp>`
+(test stills at 50 %) -> `runq.py <minutes>` (the whole reel, shot by shot, in pieces of 40 frames, stopping cleanly
+when its time budget is spent; it skips the frames that exist) -> `assemble_y.py <mix.wav> <out.mp4> <bitrate>`.
+Audio: `audio/mix_b.py` (the tarantella loop + SFX: bleats, thunder, steps; then two-pass `loudnorm` to -14 LUFS).
+Voice: `voice/` (Alvaro +12 %).
+
+Render: 1510 frames at 1080x1920, 6 spp, CPU: 14-24 s a frame in the ballpark, 30 s in the tavern; six tracked
+batches of about 100 minutes.
+
+Lessons:
+- The 2 h limit of a tracked command counts the piece in progress too: a budget of 100 minutes plus a 20-minute piece
+  ended at 119.6 minutes. Use 95-97.
+- `safe.py` reports the worst value of a range: a crash zoom through neighbours shows as -27 % although the wide
+  framing is fine. A sixth argument prints the value frame by frame.
+- Card PNGs are cached by key (the character's options), not by how they are drawn: after changing a drawing in
+  `toon.ts`, delete the PNGs of the cards that use it (here: the cards whose key has `k:long` or `beard`) and export
+  those frames again. Doing it for one shot while another shot renders is safe.
+- Long hair drawn as one blob behind the head closes under the chin and reads as a beard.
+- A podium narrower than the animal on it looks like a mistake: the goat's hooves hung over the sides.
+
 ## Facts and caveats
 
 - 6 October 1945, Wrigley Field, Game 4 of the World Series, Chicago Cubs - Detroit Tigers; the Cubs led the series
