@@ -1,6 +1,8 @@
 # La cabra (Chicago Cubs, World Series 1945 - 2016)
 
-`cabra_reel_es.mp4`: IN PROGRESS (50.3 s planned, 1080x1920, 30 fps, 22 shots, 1510 frames).
+`cabra_reel_es.mp4`: 50.3 s, 1080x1920, 30 fps, 22 shots, 1510 frames, 29.25 MB (video 4450 kb/s, 2-pass x264, BT.709),
+-14.1 LUFS, true peak -1.1 dBTP. `preview.jpg` is a frame of the hook taken from the encode. Checked on frames
+extracted from the encode; not watched in motion and not listened to.
 
 User's order (2026-12-03): "Haz uno nuevo de otra cosa". My reading, not the user's words: another sport and another
 story, same quality and same formula. I kept the conditional hook of the order of 2026-12-02 ("si haces esto, te pasa
