@@ -3,6 +3,9 @@
 // "pertiga" (pole vault, y = 100: box at (0, 99.2), bar at y 100, z 4.90, mat y 100..105.5 top 0.85, wings y 99..100) and
 // "podio" (y = 200: top step x +-1.5, y 200..201, top 0.6).
 import { TOTAL as T_ } from "./timing";
+import { figPts, P2, Expr } from "./toon";
+import { KAT } from "./cast";
+import { polePt, sagFor } from "./fx8";
 export const FPS = 30;
 export const TOTAL = T_;
 export type V3 = [number, number, number];
@@ -67,34 +70,70 @@ const kick = (f: number) => { for (const k of KICKS) { const d = f - k; if (d >=
 export const PB = 100, PC = 200;                       // y of the pole vault and podium zones
 /** the pole vault, as a pure function of the frame: hands H (null after the release), centre C, roll r, pole tip and grip, bend,
  *  arms ("front" while carrying, "up" from the plant), phase. Runway along +y at x = 0; tp = plant frame; k = time scale. */
-export type Vault = { C: V3; H: V3 | null; r: number; tip: V3; grip: V3; bend: number; arms: "front" | "up"; ph: "wait" | "run" | "swing" | "over" | "fall" | "lie"; sole?: V3 };
+export type Ph = "wait" | "run" | "swing" | "over" | "fall" | "lie";
+export type Vault = { C: V3; ph: Ph; tip: P2; grip: P2; sag: number; hip: P2; th: number; hands: [P2, P2]; facing: 1 | -1;
+  legs?: "run"; phase?: number; legA?: [number, number, number, number]; expr: Expr };
 export const BOX: V3 = [0, 99.2, 0];
+const FP = figPts(KAT, { seed: 3, facing: 1 }), SU_ = 0.00216;
+const LH = (FP.hip[1] - FP.sh[1][1]) * SU_ + FP.arm * SU_ * 0.97;   // hip -> hands, arms straight overhead
+const PL = 4.4, BY = 99.2, DG = Math.PI / 180;
+/** Catmull-Rom through keys [u, v1, v2, ...] */
+const cr = (K: number[][], u: number): number[] => {
+  let i = 0; while (i + 2 < K.length && u >= K[i + 1][0]) i++;
+  const t = clamp01((u - K[i][0]) / (K[i + 1][0] - K[i][0])), P0 = K[Math.max(0, i - 1)], P1 = K[i], P2_ = K[i + 1], P3 = K[Math.min(K.length - 1, i + 2)];
+  return P1.map((_, j) => j === 0 ? u : 0.5 * (2 * P1[j] + (-P0[j] + P2_[j]) * t + (2 * P0[j] - 5 * P1[j] + 4 * P2_[j] - P3[j]) * t * t + (-P0[j] + 3 * P1[j] - 3 * P2_[j] + P3[j]) * t * t * t));
+};
+const dirA = (a: number): P2 => [Math.cos(a), Math.sin(a)];
+// the swing on the pole: [u, chord angle (deg), chord (m), body angle hip->neck (deg), thighL, kneeL, thighR, kneeR]
+const SWING = [[0, 22, 4.37, 95, -15, 15, 65, 95], [4, 30, 3.95, 108, 15, 35, 70, 90], [8, 41, 3.45, 140, 70, 80, 95, 95], [11, 50, 3.3, 172, 110, 90, 118, 90],
+  [15, 62, 3.55, 218, 75, 40, 82, 45], [19, 76, 4.05, 256, 18, 6, 24, 8], [23, 87, 4.36, 272, 0, 0, 4, 0], [26, 92, 4.4, 280, 0, 0, 0, 0]];
+// over the bar after the turn: [u, hip y, hip z, body angle, thigh, knee]
+const OVER = [[23, 98.94, 5.2, 272, 0, 0], [25.5, 99.3, 5.45, 252, 15, 0], [28, 99.85, 5.52, 222, 48, 10], [30.5, 100.35, 5.42, 198, 72, 15], [32, 100.6, 5.25, 188, 80, 20], [34, 100.8, 4.9, 182, 82, 24]];
+const gripOf = (a: number, c: number): P2 => [BY - c * Math.cos(a * DG), c * Math.sin(a * DG)];
+const swingAt = (u: number) => { const v = cr(SWING, u), G = gripOf(v[1], v[2]), d = dirA(v[3] * DG);
+  return { v, G, hip: [G[0] - LH * d[0], G[1] - LH * d[1]] as P2, th: v[3] * DG, sag: sagFor(PL, v[2]) }; };
+/** the pole vault as a pure function of the frame (runway along +y at x = 0, drawn in that plane); tp = take-off frame, k = time scale */
 export const vault = (f: number, tp: number, k = 1): Vault => {
-  const u = (f - tp) / k, PL = 4.4;
-  const poleFrom = (grip: V3, a: number): V3 => [0, grip[1] + PL * Math.cos(a), grip[2] + PL * Math.sin(a)];
-  const along = (H: V3, r: number): V3 => [0, H[1] - 0.47 * -Math.sin(r) * 0, H[2] - 0.47 * Math.cos(r)];
-  if (u < 0) {
-    const sy = u < -14 ? 92 : lerp(92, 95.6, (u + 14) / 14);
-    const H: V3 = [0, sy, u < -3 ? 0.9 : 1.29];
-    const a0 = 0.42, tipRun = poleFrom(H, a0), w = smooth(ramp(u, -6, 0));
-    const tip = lerp3(tipRun, BOX, w);
-    return { C: [0, sy, 0.82], H, r: 0, tip, grip: H, bend: 0, arms: u < -3 ? "front" : "up", ph: u < -14 ? "wait" : "run", sole: [0, sy, 0] };
+  const u = (f - tp) / k;
+  const mk = (o: Omit<Vault, "C">): Vault => { const d = dirA(o.th); return { ...o, C: [0, o.hip[0] + 0.25 * d[0], o.hip[1] + 0.25 * d[1]] }; };
+  const raised = (hip: P2, th: number, fc: number, ang = 35): [P2, P2] => {   // arms up and back, free of the pole
+    const d = dirA(th), r: P2 = [Math.sin(th), -Math.cos(th)], bk: P2 = [-fc * r[0], -fc * r[1]], N: P2 = [hip[0] + 0.42 * d[0], hip[1] + 0.42 * d[1]];
+    const w = (a: number): P2 => { const c = Math.cos(a * DG), s = Math.sin(a * DG); return [N[0] + 0.5 * (c * d[0] + s * bk[0]), N[1] + 0.5 * (c * d[1] + s * bk[1])]; };
+    return [w(ang + 12), w(ang - 6)];
+  };
+  if (u < 0) {   // the run with the pole, then the plant
+    const s = clamp01((u + 14) / 14), phase = f / (5 * k);
+    const Fr = figPts(KAT, { seed: 3, facing: 1, legs: "run", phase }), zr = (Fr.sole - Fr.hip[1]) * SU_;
+    const S0 = swingAt(0), w = smooth(ramp(u, -5, 0));
+    const hip: P2 = [lerp(92, S0.hip[0], s), lerp(zr, S0.hip[1], w)];
+    const a = lerp(48, 16, smooth(ramp(u, -14, -5))) * DG, cg: P2 = [hip[0] - 0.18, hip[1] + 0.14];
+    const ctip: P2 = [cg[0] + PL * Math.cos(a), cg[1] + PL * Math.sin(a)];
+    const grip: P2 = [lerp(cg[0], S0.G[0], w), lerp(cg[1], S0.G[1], w)], tip: P2 = [lerp(ctip[0], BY, w), lerp(ctip[1], 0, w)];
+    const c = Math.hypot(grip[0] - tip[0], grip[1] - tip[1]), sag = sagFor(PL, Math.min(PL, c)) * smooth(ramp(u, -1.5, 0)), low = polePt(tip, grip, sag, 1 - 0.6 / PL);
+    const th = lerp(84, 95, w) * DG, take = u > -2;
+    return mk({ ph: u < -14 ? "wait" : "run", tip, grip, sag, hip, th, hands: [grip, low], facing: 1, expr: "stern",
+      ...(take ? { legA: [lerp(10, -15, ramp(u, -2, 0)), 15, lerp(40, 65, ramp(u, -2, 0)), 95] as [number, number, number, number] } : { legs: "run" as const, phase }) });
   }
-  if (u < 24) {
-    const H: V3 = u < 12 ? lerp3([0, 95.6, 1.29], [0, 97.4, 2.6], smooth(u / 12)) : lerp3([0, 97.4, 2.6], [0, 99.0, 4.25], smooth((u - 12) / 12));
-    const r = u < 12 ? lerp(0, 1.9, smooth(u / 12)) : lerp(1.9, Math.PI, smooth((u - 12) / 12));
-    const chord = Math.hypot(H[1] - BOX[1], H[2]);
-    return { C: along(H, r), H, r, tip: BOX, grip: H, bend: clamp01((PL - chord) / 1.25), arms: "up", ph: "swing" };
+  if (u < 23) {  // the swing: the pole bends, the vaulter rocks back, turns upside down
+    const S = swingAt(u), low = polePt([BY, 0], S.G, S.sag, 1 - 0.55 / PL), v = S.v;
+    return mk({ ph: "swing", tip: [BY, 0], grip: S.G, sag: S.sag, hip: S.hip, th: S.th, hands: [S.G, low], facing: 1, expr: u < 9 ? "stern" : "nervous",
+      legA: [v[4], v[5], v[6], v[7]] });
   }
-  // the pole, released, falls back onto the runway
-  const ang = lerp(Math.atan2(4.25, -0.2), Math.PI, ramp(u, 24, 40) ** 2);
-  const grip: V3 = [0, BOX[1] + PL * Math.cos(ang), Math.max(0.03, PL * Math.sin(ang))];
-  const C24 = along([0, 99.0, 4.25], Math.PI);
-  if (u < 32) { const s = (u - 24) / 8, z = s < 0.5 ? lerp(C24[2], 5.3, smooth(s * 2)) : lerp(5.3, 5.05, smooth(s * 2 - 1));
-    return { C: [0, lerp(C24[1], 100.9, s), z], H: null, r: lerp(Math.PI, Math.PI / 2, smooth(s)), tip: BOX, grip, bend: 0, arms: "up", ph: "over" }; }
-  if (u < 44) { const s = (u - 32) / 12; return { C: [0, lerp(100.9, 102.2, s), 5.05 - (5.05 - 1.2) * s * s], H: null, r: Math.PI / 2, tip: BOX, grip, bend: 0, arms: "up", ph: "fall" }; }
-  const b = u < 52 ? 0.12 * Math.abs(Math.sin(((u - 44) / 8) * Math.PI)) * (1 - (u - 44) / 8) : 0;
-  return { C: [0, 102.2, 1.2 + b], H: null, r: Math.PI / 2, tip: BOX, grip, bend: 0, arms: "up", ph: "lie" };
+  // the pole, released at the top, falls back onto the runway
+  const b = (93 + 87 * ramp(u, 23, 40) ** 2) * DG, grip: P2 = [BY + PL * Math.cos(b), Math.max(0.04, PL * Math.sin(b))], tip: P2 = [BY, 0];
+  if (u < 32) {  // over the bar: hips first, the legs fold down the far side, the arms go up
+    const v = cr(OVER, u), hip: P2 = [v[1], v[2]], th = v[3] * DG, w = smooth(ramp(u, 23, 25.5));
+    const S = swingAt(Math.min(u, 26)), rs = raised(hip, th, -1);
+    const hands: [P2, P2] = [[lerp(S.G[0], rs[0][0], w), lerp(S.G[1], rs[0][1], w)], [lerp(S.G[0], rs[1][0], w), lerp(S.G[1], rs[1][1], w)]];
+    return mk({ ph: "over", tip, grip, sag: 0, hip, th, hands, facing: -1, expr: "grin", legA: [v[4], v[5], v[4] + 6, v[5] + 4] });
+  }
+  if (u < 42) {  // the fall onto the mat
+    const s = (u - 32) / 10, v = cr(OVER, 32), hip: P2 = [lerp(100.6, 101.5, s), v[2] - (v[2] - 1.05) * s * s], th = lerp(188, 150, smooth(s)) * DG;
+    return mk({ ph: "fall", tip, grip, sag: 0, hip, th, hands: raised(hip, th, -1, 50), facing: -1, expr: "shock", legA: [lerp(80, 45, s), lerp(20, 30, s), lerp(86, 50, s), lerp(24, 36, s)] });
+  }
+  const bo = u < 50 ? 0.12 * Math.abs(Math.sin(((u - 42) / 8) * Math.PI)) * (1 - (u - 42) / 8) : 0;
+  const hip: P2 = [101.55, 1.03 + bo], th = 172 * DG;
+  return mk({ ph: "lie", tip, grip, sag: 0, hip, th, hands: [[hip[0] - 0.35, hip[1] + 0.95], [hip[0] - 0.05, hip[1] + 0.98]], facing: 1, expr: "laugh", legA: [85, 35, 100, 45] });
 };
 
 export const SAFE = 1.12;
@@ -141,10 +180,11 @@ export const camAt = (id: number, f: number): Cam => {
       { f: W.brazos + 1, d: 6, pos: [0.05, -4.2, 1.5], look: [-0.15, -0.5, 1.45], fov: 54 },
     ], f); break;
     case 17: cam = path([{ f: 962, pos: [1.6, 85.6, 1.6], look: [0, 91.6, 2.1], fov: 54 }], f, 0.0012); break;
-    case 18: case 20: { // the vaults: the camera pans a little with the vaulter
-      const v = id === 18 ? vault(f, JUMP.katie, VK.katie) : vault(f, JUMP.nina, VK.nina), c = v.C;
-      const cy = Math.max(94.0, Math.min(101.2, c[1]));
-      cam = { pos: [3.3, cy - 5.0, 1.45 + 0.3 * c[2]], look: [0.2 * c[0], cy + 0.6, 0.55 + 0.72 * c[2]], fov: 56, roll: 0 }; break;
+    case 18: case 20: { // the vaults, seen from the side and a little ahead; the camera follows the (smoothed) vaulter
+      const tp = id === 18 ? JUMP.katie : JUMP.nina, k = id === 18 ? VK.katie : VK.nina;
+      let cy0 = 0, cz0 = 0; for (let j = -4; j <= 4; j++) { const c = vault(f + j, tp, k).C; cy0 += c[1] / 9; cz0 += c[2] / 9; }
+      const cy = Math.max(93.4, Math.min(101.6, cy0)), cz = Math.min(cz0, 5.0), py = Math.min(cy, 99.2) - 3.8;
+      cam = { pos: [5.2, py, 1.3 + 0.45 * cz], look: [0.2, cy + 0.6, 0.5 + 0.78 * cz], fov: lerp(50, 57, smooth((cz - 1) / 2.5)), roll: 0 }; break;
     }
     case 19: cam = path([{ f: 1074, pos: [0.2, 90.4, 1.5], look: [0, 94.6, 1.55], fov: 52 }], f, 0.0016); break;
     case 21: cam = path([{ f: 1134, pos: [0.2, 94.4, 1.6], look: [0, 99.5, 1.5], fov: 54 }, { f: W.empatan + 1, d: 5, pos: [0.2, 94.8, 1.6], look: [0, 99.5, 1.55], fov: 52 }], f); break;

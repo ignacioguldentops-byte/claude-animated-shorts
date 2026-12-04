@@ -10,6 +10,7 @@ import { fxMedal, fxBar, fxPole, fxBook, fxAskTwo, fxJumpOff, fxCast, fxEq, fxCr
 import { BAR, TAM, KAT, NIN, JUEZ, JUEZ2, OTRO } from "./cast";
 import { V3, W, JUMP, VK, ramp, lerp, lerp3, smooth, clamp01, camAt, Cam, vault, PB, PC } from "./story";
 import { fxPuff, fxStars, fxNote } from "./toon";
+import { fxVaultScene, VC, VS } from "./fx8";
 
 export type Card = {
   key: string; draw: (p: Pen) => void; cw: number; ch: number; // canvas design size (units), drawn at k px per unit
@@ -118,13 +119,11 @@ export const stage = (id: number, f: number): Frame => {
   };
   // ---------------- a pole vault (kinematics in story.ts), with the pole card in the runway plane
   const vaultFig = (ch: Char, seed: number, tp: number, k: number, col: string) => {
-    const v = vault(f, tp, k), hu = v.arms === "up" ? 1.29 : 0.9;
-    const pose: Pose = v.ph === "wait" ? { expr: "stern", armL: "front", armR: "front", facing: 1 } : v.ph === "run" ? { legs: "run", phase: f / (5 * k), facing: 1, expr: "stern", armL: v.arms, armR: v.arms }
-      : v.ph === "swing" ? { expr: "stern", armL: "up", armR: "up", legs: "stand" } : v.ph === "over" ? { expr: "grin", armL: "up", armR: "up" } : v.ph === "fall" ? { expr: "shock", armL: "up", armR: "up" } : { expr: "laugh", armL: "up", armR: "up" };
-    if (v.H) figAt(ch, seed, v.H, hu, v.r, pose); else figAt(ch, seed, v.C, 0.82, v.r, pose);
-    const dy = v.grip[1] - v.tip[1], dz = v.grip[2] - v.tip[2], L = Math.hypot(dy, dz), wd = (L * 1200) / 1160, bq = Math.round(v.bend * 12) / 12;
-    S.fx(`pole|${col}|${bq}`, 1200, 240, (p) => fxPole(p, -bq, col), [0.12, (v.tip[1] + v.grip[1]) / 2, (v.tip[2] + v.grip[2]) / 2], wd, wd * 0.2,
-      { mode: "wall", yaw: Math.PI / 2, roll: Math.atan2(dz, dy), emit: 0.9, lit: 0.3, shadow: true });
+    const v = vault(f, tp, k);
+    const pose: Pose = { expr: v.expr, facing: v.facing, seed, blink: lidAt(f, seed), ...(v.legA ? { legA: v.legA } : { legs: v.legs, phase: v.phase }) };
+    const st: VS = { tip: v.tip, grip: v.grip, sag: v.sag, col, hip: v.hip, th: v.th, pose, hands: v.hands };
+    S.fx(`vault|${fkey(st)}`, VC.W * VC.K, VC.H * VC.K, (p) => fxVaultScene(p, ch, st), [0.12, VC.Y0 + VC.W / 2, VC.Z1 - VC.H / 2], VC.W, VC.H,
+      { mode: "wall", yaw: Math.PI / 2, emit: 0.55, lit: 0.62, shadow: true });
     return v;
   };
   /** a pole held upright beside a standing vaulter (sole), on the side sx */
@@ -299,7 +298,7 @@ export const stage = (id: number, f: number): Frame => {
       S.crowd = over ? 1 : 0;
       if (!kat) { S.icon("h|4,90", 380, 200, (p) => fxHeight(p, "4,90"), cam, -0.55, 1.15, 0.34, W.cinco, 1e9, 3.2); S.impact(hud(cam, -0.55, 1.15, 3.22), W.cinco, 0.9, "#ffffff"); }
       if (v.ph === "over") S.sparkle(v.C, 0.6, 4, 0.12);
-      if (v.ph === "lie" && f < tp + 54 * k) S.puffs([0, 102.0, 1.0], tp + 44 * k, 1.2);
+      if (v.ph === "lie" && f < tp + 54 * k) S.puffs([0.3, 101.4, 1.0], tp + 42 * k, 1.2);
       break;
     }
     case 19: {

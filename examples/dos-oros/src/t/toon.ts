@@ -19,7 +19,7 @@ export type Outfit = {
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build; stripes?: string; num?: string; socks?: string; shorts?: string; curly?: boolean;
 };
-type P2 = [number, number];
+export type P2 = [number, number];
 
 const rad = (d: number) => (d * Math.PI) / 180;
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
@@ -965,6 +965,22 @@ export type Pose = {
   expr?: Expr; facing?: -1 | 0 | 1; look?: number; blink?: number; tilt?: number; headTilt?: number;
   legs?: "stand" | "walk" | "run" | "kneel" | "sit"; phase?: number; armL?: ArmK; armR?: ArmK; holdL?: Hold; holdR?: Hold;
   back?: boolean; sweat?: number; light?: number; seed?: number; liftL?: number; liftR?: number;
+  /** free legs (side view): [thighL, kneeL, thighR, kneeR] degrees; thigh 0 = straight down the body, + towards the front; knee bends the shin back */
+  legA?: [number, number, number, number];
+  /** hands at these canvas points (arm drawn from the shoulder with an elbow); the right arm in front of the torso */
+  handL?: P2; handR?: P2;
+};
+/** joints of a figure() drawing (canvas units): hip, neck, shoulders, unit u, head height HH */
+export const figPts = (c: Char, q: Pose = {}) => {
+  const { facing = 0, legs = "stand", phase = 0, seed = 1, back = false } = q;
+  const Bd = BUILD[c.build ?? "adult"], two = Math.PI * 2;
+  const H = headBlob(seed, Bd.a * (c.head ?? 1), back ? 0 : facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975;
+  const walk = legs === "walk" || legs === "run";
+  const bob = walk ? (legs === "run" ? 0.03 : 0.018) * (1 + Bd.torso + Bd.legs) * HH * Math.cos(2 * two * phase) : 0;
+  const torsoBot = legs === "kneel" ? sole - 0.46 * HH : legs === "sit" ? sole - 0.6 * HH : sole - Bd.legs * HH + bob;
+  const chin = torsoBot - Bd.torso * HH, hipY = torsoBot - 0.12 * HH, Ta = ((Bd.tw / 2) * W) / 1.06, tcx = 300 + 3 * u * facing;
+  const sh = (s: number): P2 => [tcx + s * 0.82 * Ta, chin + 0.14 * HH];
+  return { u, HH, hip: [300, hipY] as P2, neck: [tcx, chin] as P2, sh: [sh(-1), sh(1)], legLen: sole - 4 * u - hipY, arm: 92 * u, sole };
 };
 // hand [dx outward, dy down] in u from the shoulder, elbow bulge outward
 const ARMS: Record<string, [number, number, number]> = {
@@ -1044,6 +1060,21 @@ export const figure = (p: Pen, c: Char, q: Pose = {}) => {
   const foot = (a: P2, b: P2) => { if (shoes !== INK) p.stroke([a, b], footW + 3, INK); p.stroke([a, b], footW, shoes); };
   if (legs === "kneel") for (const s of [-1, 1]) { const h: P2 = [300 + s * 15 * u, hipY], k: P2 = [300 + s * 21 * u, sole - 5 * u], f: P2 = [300 + s * 60 * u, sole - 5 * u]; drawLeg([h, k]); drawLeg([k, f]); foot(f, [f[0] + s * 8 * u, f[1] - 7 * u]); }
   else if (legs === "sit") for (const s of [-1, 1]) { const h: P2 = [300 + s * 15 * u, hipY], k: P2 = [300 + s * 30 * u, hipY + 0.16 * HH], f: P2 = [300 + s * 33 * u, sole - 5 * u]; drawLeg(curve(h, k, f)); foot([f[0] - s * 2 * u, f[1]], [f[0] + s * 12 * u, f[1] - 3 * u]); }
+  else if (q.legA) {
+    const fs = facing || 1, A = q.legA, ll = (sole - 4 * u - hipY) / 2;
+    const dir = (a: number): P2 => [fs * Math.sin(rad(a)), Math.cos(rad(a))];
+    for (const [i, s] of [[0, -1], [1, 1]] as const) {
+      const h: P2 = [300 + s * 7 * u, hipY], d1 = dir(A[2 * i]), b = A[2 * i] - A[2 * i + 1], d2 = dir(b);
+      const k: P2 = [h[0] + ll * d1[0], h[1] + ll * d1[1]], f: P2 = [k[0] + ll * d2[0], k[1] + ll * d2[1]];
+      const pts: P2[] = []; for (let j = 0; j <= 7; j++) pts.push([h[0] + (k[0] - h[0]) * j / 7, h[1] + (k[1] - h[1]) * j / 7]);
+      for (let j = 1; j <= 7; j++) pts.push([k[0] + (f[0] - k[0]) * j / 7, k[1] + (f[1] - k[1]) * j / 7]);
+      drawLeg(pts);
+      const fd: P2 = [fs * Math.cos(rad(b)), -Math.sin(rad(b))];
+      foot([f[0] - 3 * u * fd[0], f[1] - 3 * u * fd[1]], [f[0] + 13 * u * fd[0], f[1] + 13 * u * fd[1]]);
+      if (c.shorts) { const e: P2 = [h[0] + 0.42 * ll * d1[0], h[1] + 0.42 * ll * d1[1]]; p.stroke([h, e], 30 * u + 6.4 * u, INK); p.stroke([h, e], 30 * u, c.shorts); }
+    }
+    if (c.shorts) p.ell(300, hipY - 2 * u, 33 * u, 22 * u, c.shorts, 3.2 * u);
+  }
   else {
     const L = walk ? (legs === "run" ? 72 : 40) : 0;
     for (const [s, ph] of [[-1, 0], [1, 0.5]] as const) {
@@ -1054,7 +1085,7 @@ export const figure = (p: Pen, c: Char, q: Pose = {}) => {
       const out = facing || s; foot([fx - out * 3 * u, fy], [fx + out * 13 * u, fy + 0.5 * u]);
     }
   }
-  if (c.shorts && legs !== "sit") p.poly([[300 - 31 * u, hipY - 0.12 * HH], [300 + 31 * u, hipY - 0.12 * HH], [300 + 36 * u, hipY + 0.36 * HH], [300 + 5 * u, hipY + 0.36 * HH],
+  if (c.shorts && legs !== "sit" && !q.legA) p.poly([[300 - 31 * u, hipY - 0.12 * HH], [300 + 31 * u, hipY - 0.12 * HH], [300 + 36 * u, hipY + 0.36 * HH], [300 + 5 * u, hipY + 0.36 * HH],
     [300, hipY + 0.2 * HH], [300 - 5 * u, hipY + 0.36 * HH], [300 - 36 * u, hipY + 0.36 * HH]], c.shorts, 3.2 * u);
   const sway = walk ? 1.4 * Math.sin(two * phase) : 0, A = tilt + sway;
   p.rot = A ? [rad(A), 300, hipY] : null;
@@ -1068,6 +1099,10 @@ export const figure = (p: Pen, c: Char, q: Pose = {}) => {
   const sh = (s: number): P2 => [tcx + s * 0.82 * T.a, chin + 0.14 * HH];
   const sw = walk ? Math.sin(two * phase) : 0;
   const mkArm = (s: number, a: ArmK | undefined) => {
+    const hp = s < 0 ? q.handL : q.handR;
+    if (hp) { const S = sh(s), dx = hp[0] - S[0], dy = hp[1] - S[1], d = Math.hypot(dx, dy) || 1, L = 92 * u, bl = Math.sqrt(Math.max(0, (L / 2) ** 2 - (d / 2) ** 2));
+      const fs = facing || 1, nx = -dy / d, ny = dx / d, sg = (nx * -fs) >= 0 ? 1 : -1;   // elbow towards the back
+      return { pts: [S, [(S[0] + hp[0]) / 2 + sg * nx * bl, (S[1] + hp[1]) / 2 + sg * ny * bl], hp] as [P2, P2, P2], front: s > 0, s }; }
     const [dx, dy, b] = Array.isArray(a) ? [a[0], a[1], a[2] ?? 8] : ARMS[a ?? "hang"], S = sh(s), hang = !a || a === "hang", fwd = s * sw * (hang ? 1 : 0);
     const Hd: P2 = [S[0] + s * (dx + (hang ? 8 - 6 * Math.max(0, fwd) + 4 * Math.max(0, -fwd) : 0)) * u, S[1] + dy * u - Math.abs(fwd) * 9 * u];
     const E: P2 = [(S[0] + Hd[0]) / 2 + s * b * u, (S[1] + Hd[1]) / 2 + (dy < 20 ? Math.abs(b) * 0.5 * u : 0)];

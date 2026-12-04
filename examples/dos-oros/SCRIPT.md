@@ -23,7 +23,8 @@ Look: one Blender (`bpy`) Cycles set (`blender/pista.py`): an athletics stadium 
 far apart: the high jump (red tartan apron, yellow standards, blue mat), the pole vault (runway, box, tall standards, big
 mat with wings, a pole rack) and the victory podium (a backdrop of rainbow waves, flowers); behind every zone a stand with
 a mosaic of bright seats, about 1450 fans, bunting, flags and a roof with floodlights. Doodle cards on top: the crossbars
-are cards between the standards (so they can fall), the pole is a card in the runway plane that bends.
+are cards between the standards (so they can fall); each pole vault is one card in the runway plane that holds the bent pole and an
+articulated vaulter (`fxVaultScene` in `src/t/fx8.ts`).
 
 Narration: `voice/lines.py` (12 lines, Alvaro +12 %, 48.3 s); `voice/words.py` gives the frame of every word (the beats
 `W` of `src/t/story.ts`). Staging: `src/t/story.ts` (25 shots, cameras, the vault kinematics) and `src/t/stage.ts` (the
@@ -50,7 +51,7 @@ flop and the vault helpers, the bar, medals, all gags); cast in `src/t/cast.ts`;
 | 855-884 | altura | he holds up the cast, decorated with doodles |
 | 885-961 | altura | he runs and leaps into Barshim's arms; confetti; two gold medals |
 | 962-1018 | pertiga | "2023"; Katie (navy) and Nina (green) with their poles, an official |
-| 1019-1073 | pertiga | Katie's vault: run, plant, bend, inverted, over the bar, onto the mat; the pole falls back |
+| 1019-1073 | pertiga | Katie's vault, from the side: run with the pole, plant, the pole bends, she rocks back with her knees tucked, extends upside down, turns, clears the bar hips first and falls on her back on the mat, legs up; the pole falls back |
 | 1074-1091 | pertiga | Katie and Nina wave |
 | 1092-1133 | pertiga | Nina's vault; "4,90" |
 | 1134-1163 | pertiga | both sitting on the mat, astonished; "=" |
@@ -76,6 +77,19 @@ whole export) -> `blender/pista.py` builds the set (`pista_looks.sh` for look te
 `render.py pista <out> <frames> <pct> <spp>` -> `runq.py <minutes>` -> `assemble_y.py <mix.wav> <out.mp4> <bitrate>`.
 Audio: `audio/mix_t.py` (the tarantella loop + SFX: run steps, springy take-offs, thuds on the mats, the bar's clatter,
 crowd, coins for the medals; then two-pass `loudnorm` to -14 LUFS). Voice: `voice/` (Alvaro +12 %).
+
+The pole vault (user's feedback 2026-12-04, on frames of the first render: "la calidad de la pértiga, del movimiento de la
+pértiga se ve pésimo"): the first version moved a stiff standing figure as a billboard (only rotated) beside a thin pole
+card that hardly bent; it read as a doll stuck on a stick. Redone: `figure()` in `toon.ts` takes free legs (`legA`: thigh and
+knee angles) and hands at given points (`handL`/`handR`); `figPts()` gives its joints. `fxVaultScene` draws the pole as a
+curve whose bulge keeps its length (parabola arc) and maps the figure onto the runway plane by its hip and body angle.
+`vault()` in `story.ts` is keyframed (Catmull-Rom) on the real phases: run carrying the pole, plant, take-off, rock back with
+the knees tucked as the pole bends most, extension upside down as the pole straightens, the turn (the face changes side),
+clearance hips first with the legs folding down the far side, release (the pole falls back), fall onto the back. The camera
+sees it from the side and a little ahead (about 50 degrees off the runway), follows the smoothed vaulter and stops before
+the near upright. `blender/vaultpeek.cjs` draws the vault cards of some frames on one sheet without Blender. The doodle's
+reach (big head, short arms and legs) puts the hands about 1.6 m high at take-off, so the pole is planted at about 22 degrees
+instead of the real 30.
 
 Lessons:
 - `lay.py` pasted rolled figures about their centre and turned them the wrong way; `render.py` pivots a figure about its
