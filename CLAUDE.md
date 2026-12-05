@@ -44,6 +44,16 @@ with shape and strands, and long hair must not close under the chin, where it re
 `examples/cabra-cubs/src/b/toon.ts`: `beardLong` and the "long" hair; start new reels from that file. I do not know
 whether the user meant the old fan's beard or the fans' hair; the user has not yet said whether the fix is right.)
 
+**Pace, hook, story and detail (user's feedback 2026-12-05, on the "dos oros" reel):** "estos son muy lentos, macho ... un poco
+pesado de seguir" - the reels must be faster. The hook must hit at once and be about the prize itself ("algo como si gano
+el oro, no sé qué pasa ... o cómo podría mejorar el oro si tal"). For that reel the user wanted only the pole vault ("se ve
+mejor"), two men, and allowed an invented story ("te inventas la historia, da igual que sea inventada en este caso").
+Detail "ha vuelto a bajar": "mucho más nivel de detalle, mayor calidad en los personajes, en las expresiones, en los fondos
+... como el vídeo anterior del bar" (the cochinillo reel, `examples/cochinillo-figo/`).
+(My reading, not the user's words: short lines with no gaps between them (the voice stays at +12 %), shots of 1-1.5 s,
+35-40 s in all; realistic textured sets packed with props like the bar of the cochinillo reel, not plain coloured boxes;
+characters framed closer so faces and expressions read. I do not know whether "invented" is allowed beyond that reel.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
