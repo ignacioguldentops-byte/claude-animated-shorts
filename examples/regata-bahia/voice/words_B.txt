@@ -1,0 +1,13 @@
+0 si:4 el:8 viento:12 te:20 da:24 por:28 la:33 izquierda:37 puedes:52 perder:61 una:70 regata:75 que:84 vas:90 ganando:95
+1 regata:109 a:121 dos:125 bruno:136 barco:151 amarillo:160 lola:177 barco:192 azul:203
+2 antes:214 de:223 salir:227 se:240 persiguen:245 en:259 círculos:264
+3 si:279 suena:284 la:292 bocina:297 salen:311
+4 si:324 bruno:328 va:337 delante:342 le:357 tapa:361 el:367 viento:371 a:379 lola:382
+5 si:390 le:394 tapan:398 el:406 viento:411 ella:424 vira:432
+6 si:441 ella:445 vira:453 él:464 vira:469
+7 si:478 ella:483 vuelve:490 él:505 vuelve:509
+8 y:521 en:524 un:529 cruce:533 casi:546 chocan:554
+9 bandera:568 amarilla:580 bruno:597 una:613 vuelta:618 entera:627
+10 espera:640 por:660 qué:665 él:670 si:680 iba:684 ganando:691
+11 verás:706 si:722 el:726 viento:730 te:739 da:743 por:747 la:752 derecha:756 tienes:769 preferencia:779 y:799 lola:802 lo:809 tenía:813 por:821 la:827 derecha:831
+12 bruno:844 da:852 la:856 vuelta:861 y:874 lola:877 gana:884 por:896 el:901 lado:904 del:911 viento:915
