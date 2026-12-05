@@ -1,7 +1,7 @@
 # La escoba (an invented pole vault story; the rule is real)
 
-`escoba_reel_es.mp4`: 33.5 s, 1080x1920, 30 fps, 31 shots, 1005 frames, 28.18 MB (2-pass x264 at 6600 kb/s, BT.709, light
-unsharp mask, +6 % saturation), -14.0 LUFS, peak -1.4 dBFS. `preview.jpg` is a frame of the hook taken from the encode.
+`escoba_reel_es.mp4`: 33.5 s, 1080x1920, 30 fps, 31 shots, 1005 frames, 28.20 MB (2-pass x264 at 6600 kb/s, BT.709, light
+unsharp mask, +6 % saturation), -14.0 LUFS, peak -1.3 dBFS. `preview.jpg` is a frame of the hook taken from the encode.
 Checked on frames extracted from the encode; not watched in motion and not listened to.
 
 User's order (2026-12-05, dictated; "pérdida" = "pértiga"): the reels are too slow ("muy lentos, macho ... pesado de seguir");
