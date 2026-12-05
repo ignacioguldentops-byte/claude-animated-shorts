@@ -1,6 +1,9 @@
 # La regata (an invented match race; the rules are real)
 
-Status: being rendered. The numbers for the encoded file will go here once it is made.
+`regata_reel_es.mp4`: 32.2 s, 1080x1920, 30 fps, 966 frames in one continuous camera move with no cuts, 28.51 MB
+(2-pass x264 at 6900 kb/s, BT.709, light unsharp mask, +6 % saturation), -14.0 LUFS, peak -1.5 dBFS. Cycles 6 spp + OIDN,
+about 23 s per frame. `preview.jpg` is a frame of the hook taken from the encode. Checked on contact sheets of the
+rendered frames; not watched in motion and not listened to.
 
 User's order (2026-12-05, dictated): "uno que sea de deporte, de barcos, que casi no haya espacio, tiene que ser mucho más
 rápido. Si pasa esto, hacen esto, si pasa esto, hacen esto. Y la cámara tiene que estar constantemente ... dentro casi de
