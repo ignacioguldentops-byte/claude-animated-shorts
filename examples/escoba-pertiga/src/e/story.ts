@@ -38,7 +38,7 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
 
 // ---------------- beats (frames, from voice/words_B.txt) ----------------
 export const W = {
-  algo: 10, mejor: 16, ganar: 29, oro: 41, olimpico: 46, si: 64, ganarlo: 76, con: 87, amigo: 106,
+  si: 4, robas: 13, escoba0: 26, abuela0: 43, puedes: 58, ganar: 67, oro: 80, olimpico: 85, odos: 103, amigo: 107,
   paco: 121, toni: 131, pueblo: 158, tres: 171, calles: 178,
   saltaban: 202, tapia: 217, huerto: 230, escoba: 253, abuela: 267,
   veinte: 280, despues: 297, final: 315, olimpica: 323, pertiga: 354,
@@ -70,7 +70,7 @@ const path = (keys: Key[], f: number, creep = 0.0016): Cam => {
   pos = lerp3(look, pos, z);
   return { pos, look, fov, roll };
 };
-export const KICKS: number[] = [W.oro, W.si, W.amigo, W.toni, W.tres, W.escoba, W.abuela, W.veinte, W.pertiga, W.seis, W.seis2, W.fallan, W.empate, W.desempate, W.quedamos, W.dos,
+export const KICKS: number[] = [W.escoba0, W.oro, W.amigo, W.toni, W.tres, W.escoba, W.abuela, W.veinte, W.pertiga, W.seis, W.seis2, W.fallan, W.empate, W.desempate, W.quedamos, W.dos,
   W.veras, W.desempate2, W.oro2, W.dos2, W.mano, W.dos3, W.pueblo2, W.quien, W.escoba2];
 const kick = (f: number) => { for (const k of KICKS) { const d = f - k; if (d >= 0 && d < 7) return (d % 2 ? -1 : 1) * 0.035 * (1 - d / 7); } return 0; };
 
@@ -193,7 +193,7 @@ export const camAt = (id: number, f: number): Cam => {
   switch (id) {
     // ---- the hook, the night podium
     case 1: cam = path([{ f: 0, pos: [1.2, 188.5, 6.8], look: [0, 200.5, 1.7], fov: 50 }, { f: 32, d: 30, e: "s", pos: [0.3, 196.6, 1.9], look: [0, 200.5, 1.8], fov: 46 }], f); break;
-    case 2: cam = path([{ f: 34, pos: [0.2, 197.95, 2.0], look: [0, 200.5, 1.95], fov: 46 }, { f: W.oro + 1, d: 5, pos: [0.12, 198.25, 2.05], look: [0, 200.5, 2.0], fov: 45 }], f); break;
+    case 2: cam = path([{ f: 34, pos: [0.2, 197.95, 2.0], look: [0, 200.5, 1.95], fov: 46 }, { f: W.abuela0 + 1, d: 5, pos: [0.12, 198.25, 2.05], look: [0, 200.5, 2.0], fov: 45 }], f); break;
     case 3: cam = path([{ f: 64, pos: [0.1, 197.0, 1.95], look: [0.1, 200.5, 1.85], fov: 50 }], f, 0.002); break;
     case 4: cam = path([{ f: 92, pos: [0, 197.35, 2.0], look: [0, 200.5, 1.98], fov: 48 }, { f: W.amigo + 1, d: 5, pos: [0, 197.6, 2.02], look: [0, 200.5, 2.0], fov: 47 }], f); break;
     // ---- the village

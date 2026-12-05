@@ -155,10 +155,12 @@ def fw(f, g=0.5): at(sfx, bang() * 0.6, F(f), g); at(sfx, sparkle(), F(f) + 0.05
 def birds(a, b):
     for f in range(a, b, 17): at(sfx, chirp(), F(f + (f * 7) % 5), 0.5)
 # 1-4 the hook: the night podium, the medal, the friend
-murmur(0, 121, 3.0); at(sfx, horn(0.8), F(2), 0.5); fw(10); at(sfx, sparkle(), F(18), 0.6)
-at(sfx, coin(0), F(41), 0.9); at(sfx, thud(85, 0.3), F(41), 1.0); at(sfx, sparkle(), F(43), 0.8); at(sfx, pop(), F(50), 0.9); fw(56, 0.4)
-at(sfx, spring(), F(65), 0.8); at(sfx, thud(85, 0.3), F(76), 1.1); at(sfx, laugh(0.9), F(78), 0.5)
-at(sfx, coin(1), F(106), 0.9); at(sfx, pop(), F(106), 0.8); at(sfx, ding(1568), F(107), 0.8); at(sfx, sparkle(), F(109), 0.8); fw(98, 0.4)
+murmur(0, 121, 3.0); at(sfx, horn(0.8), F(2), 0.5); fw(10)
+at(sfx, pop(), F(26), 0.9); at(sfx, sparkle(), F(28), 0.7)                        # the broom pops into his hand
+at(sfx, boing(), F(43), 0.7)                                                      # "...a tu abuela": he looks round
+at(sfx, coin(0), F(80), 0.9); at(sfx, thud(85, 0.3), F(80), 1.0); at(sfx, sparkle(), F(82), 0.8); fw(86, 0.4)   # the gold
+at(sfx, spring(), F(93), 0.8); at(sfx, thud(85, 0.3), F(105), 1.1)                 # "...o dos": Toni leaps in
+at(sfx, coin(1), F(107), 0.9); at(sfx, ding(1568), F(108), 0.8); at(sfx, sparkle(), F(110), 0.8); at(sfx, laugh(0.9), F(108), 0.5)
 # 5-8 the village
 birds(121, 280); run(121, 156, 3, 0.28); at(sfx, pop(), F(121), 0.8); at(sfx, pop(), F(131), 0.8)
 at(sfx, pop(), F(171), 0.9); at(sfx, boing(), F(173), 0.6); at(sfx, sparkle(), F(175), 0.6)

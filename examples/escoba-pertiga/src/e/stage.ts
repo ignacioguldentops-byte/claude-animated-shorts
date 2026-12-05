@@ -135,43 +135,41 @@ export const stage = (id: number, f: number): Frame => {
   const broom = (c: V3, L: number, r: number, bend = 0, o: Partial<Card> = {}) => S.fx(`broom|${q(bend, 20)}`, 1200, 300, (p) => fxBroom(p, bend), c, L, L / 4, { roll: r, emit: 0.9, lit: 0.4, shadow: true, ...o });
 
   const PP: V3 = [0, PC + 0.5, 0.6];   // the top step of the podium
+  const BR = -1.45;                     // roll of the broom held upright, straw down
   switch (id) {
     // ================================================= the hook: the night podium
-    case 1: {
-      S.crowd = 1;
-      G(PACO, 1, PP, { expr: "laugh", armL: "up", armR: "up", look: 0 });
+    case 1: {   // "Si le robas la escoba...": Paco alone on the top step; the broom pops into his hand
+      S.crowd = 1; const e = f >= W.escoba0;
+      G(PACO, 1, PP, { expr: e ? "grin" : "smile", armL: "up", armR: e ? "front" : "up", look: 0 });
+      if (e) { const s = pop(f, W.escoba0, 6); broom([PP[0] + 0.34, PP[1] - 0.05, PP[2] + 0.8], 1.45 * s, BR, 0, {}); S.impact([PP[0] + 0.45, PP[1] - 0.1, 1.2], W.escoba0, 0.5, "#ffffff"); S.sparkle([PP[0] + 0.34, PP[1] - 0.1, 1.6], 0.5, 4, 0.1); }
       fireworks(214, 16, 4);
-      if (f > 14) S.sparkle([0, PC + 0.4, 2.3], 0.7, 4, 0.12);
       break;
     }
-    case 2: {
-      S.crowd = 1; const o = f >= W.oro, qq = f >= W.olimpico + 4;
-      G(PACO, 1, PP, { expr: qq ? "grin" : o ? "laugh" : "smile", armL: o ? "up" : "hang", armR: qq ? "chin" : o ? "up" : "hang", look: 0 });
-      medal(PP, W.oro, 1.05);
-      S.impact([0, PC + 0.35, 1.65], W.oro, 1.0, "#ffffff");
-      S.q([0.48, PC + 0.4, 2.62], W.olimpico + 4, 0.4);
+    case 2: {   // "...a tu abuela": close; he looks over his shoulder, sweating
+      S.crowd = 1; const a = f >= W.abuela0;
+      G(PACO, 1, PP, { expr: a ? "nervous" : "grin", armL: a ? "chin" : "up", armR: "front", look: a ? -0.7 : 0, sweat: a ? 1 : 0 });
+      broom([PP[0] + 0.34, PP[1] - 0.05, PP[2] + 0.8], 1.45, BR, 0, {});
+      if (a) { S.impact([-0.28, PC + 0.4, 2.35], W.abuela0, 0.4, "#ffffff"); S.q([-0.3, PC + 0.4, 2.45], W.abuela0 + 2, 0.32); }
       fireworks(214, 16, 3);
       break;
     }
-    case 3: {
-      S.crowd = 1;
-      const P: V3 = [-0.45, PC + 0.5, 0.6], t = ramp(f, 64, W.ganarlo), x = lerp(2.4, 0.45, smooth(t)), zz = 0.6 + (t < 1 ? Math.sin(Math.PI * t) * 0.9 : bob(0, 0.05, 3));
-      G(PACO, 1, P, { expr: f >= W.ganarlo ? "laugh" : "shock", armL: "hang", armR: f >= W.ganarlo ? "up" : "hang", look: 0.7 });
-      medal(P, 0); 
-      G(TONI, 2, [x, PC + 0.5, zz], t < 1 ? { legs: "run", phase: f / 5, facing: -1, expr: "laugh", armL: "up", armR: "up" } : { expr: "laugh", armL: "up", armR: "hang", look: -0.7 }, { roll: t < 1 ? 0.3 * Math.sin(Math.PI * t) : 0 });
-      if (f >= W.ganarlo) { S.impact([0.45, PC + 0.4, 2.75], W.ganarlo, 0.6, "#ffffff"); S.sparkle([0, PC + 0.4, 2.2], 0.8, 5, 0.1); }
+    case 3: {   // "...puedes ganar un oro olímpico": the gold pops
+      S.crowd = 1; const P: V3 = [0.1, PC + 0.5, 0.6], o = f >= W.oro;
+      G(PACO, 1, [P[0], P[1], P[2] + (o ? bob(0, 0.04, 3) : 0)], { expr: o ? "laugh" : "shock", armL: o ? "up" : "hang", armR: o ? "up" : "chin", look: 0 });
+      medal(P, W.oro, 1.05);
+      if (o) { S.impact([0.45, PC + 0.3, 1.15], W.oro, 0.55, "#ffffff"); S.sparkle([0.1, PC + 0.4, 2.2], 0.8, 5, 0.1); }
       fireworks(214, 16, 4);
       break;
     }
-    case 4: {
+    case 4: {   // "...o dos": Toni leaps in beside him, a second gold
       S.crowd = 1;
       const P: V3 = [-0.36, PC + 0.5, 0.6], T: V3 = [0.36, PC + 0.5, 0.6];
-      G(PACO, 1, [P[0], P[1], P[2] + bob(0, 0.04, 3)], { expr: "laugh", armL: "up", armR: "reach", look: 0.6 });
-      G(TONI, 2, [T[0], T[1], T[2] + bob(1.4, 0.04, 3)], { expr: "laugh", armL: "reach", armR: "up", look: -0.6 });
-      medal(P, 0); medal(T, W.amigo);
-      if (f >= W.amigo) { const s = pop(f, W.amigo, 6); S.fx("heart", 200, 200, (p) => fxHeart(p, false), [0, PC + 0.35, 2.55 + 0.04 * Math.sin(f / 4)], 0.34 * s, 0.34 * s, { emit: 1 });
-        S.impact([0, PC + 0.3, 2.6], W.amigo, 0.55, "#ffffff"); }
-      confetti([0, PC + 0.2, 0.6], 92, 18, 2.6, 2.6);
+      const t = ramp(f, 92, W.odos + 2), x = lerp(2.4, T[0], smooth(t)), zz = 0.6 + (t < 1 ? Math.sin(Math.PI * t) * 0.9 : bob(1.4, 0.04, 3)), on = f >= W.amigo;
+      G(PACO, 1, [P[0], P[1], P[2] + bob(0, 0.04, 3)], { expr: on ? "laugh" : "shock", armL: "up", armR: on ? "reach" : "hang", look: 0.6 });
+      G(TONI, 2, [x, T[1], zz], t < 1 ? { legs: "run", phase: f / 5, facing: -1, expr: "laugh", armL: "up", armR: "up" } : { expr: "laugh", armL: "reach", armR: "up", look: -0.6 }, { roll: t < 1 ? 0.3 * Math.sin(Math.PI * t) : 0 });
+      medal(P, 0); if (t >= 1) medal(T, W.amigo);
+      if (on) { S.impact([0.36, PC + 0.35, 1.65], W.amigo, 0.8, "#ffffff"); S.sparkle([0, PC + 0.4, 2.3], 0.9, 6, 0.12); }
+      if (on) confetti([0, PC + 0.2, 0.6], W.amigo, 18, 2.6, 2.6);
       fireworks(214, 16, 4);
       break;
     }

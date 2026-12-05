@@ -10,7 +10,7 @@ only the pole vault, two men, an invented story is fine ("te inventas la histori
 much more detail in characters, expressions and backgrounds, like the bar of the cochinillo reel.
 
 My reading, not the user's words: 31 shots of about one second (1005 frames, 33.5 s), lines with no gaps (the voice stays
-at +12 %; only the pauses inside the lines were shortened, `voice/tighten.py`), the hook is the gold itself ("¿Hay algo mejor que
+at +12 %; only the pauses inside the lines were shortened, `voice/tighten.py`), the hook is the gold itself (first version: "¿Hay algo mejor que
 ganar un oro olímpico? Sí: ganarlo con tu mejor amigo."), characters framed closer, two dense sets.
 
 Story (invented): Paco and Toni grew up in a village of three streets; as boys they vaulted the orchard wall with the
@@ -23,6 +23,17 @@ The rule is real (World Athletics competition rules on ties for first place in t
 athletes concerned decide not to jump further, then they share the place; it happened in Tokyo 2021, high jump, and in
 Budapest 2023, women's pole vault). The athletes, their village, the heights and the grandmother are invented; 6,00 / 6,10
 are round numbers for the doodle bar (drawn at 4,90 m in the set).
+
+## The hook (user's feedback 2026-12-05 on the first encode)
+
+"Está perfecto, salvo ... ¿Hay algo mejor que ganar un olímpico? No. El gancho tiene que ser aún mayor, en plan, que incite
+muchísimo a ver el vídeo." New first line, in the conditional form of the order of 2026-12-02 ("si haces esto, te pasa
+esto"), about the gold, an absurd everyday action, the why hidden until "Verás:" and a twist at the end:
+"Si le robas la escoba a tu abuela, puedes ganar un oro olímpico... o dos." It takes the old line's time (the pause after
+it is 0.04 s shorter), so every later frame and sound stays where it was. The four hook shots were staged again: Paco
+alone on the top step, the broom pops into his hand ("escoba"); close, he looks over his shoulder, sweating ("abuela");
+the gold pops ("oro"); Toni leaps in beside him with a second gold ("o dos"). Frames 0-120 rendered again; the hook's
+sound effects moved onto the new words.
 
 ## Pipeline
 
