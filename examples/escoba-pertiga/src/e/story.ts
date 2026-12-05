@@ -145,8 +145,8 @@ export const vault = (f: number, tp: number, k = 1, fail = false): Vault => {
 };
 
 // ---------------- the boy's broom vault over the orchard wall (pueblo zone B: the wall along x at y = 100)
-export const WALL = { tipY: 99.55, top: 1.5 };
-const FK = figPts(PACOK, { seed: 11, facing: 1 }), LHK = (FK.hip[1] - FK.sh[1][1]) * SU_ + FK.arm * SU_ * 0.97, ZK = (FK.sole - FK.hip[1]) * SU_, LB = 1.6;
+export const WALL = { tipY: 99.45, top: 1.75 };   // the wall: y 99.75..100.25, 1.42 m + a tiled coping to 1.75 m
+const FK = figPts(PACOK, { seed: 11, facing: 1 }), LHK = (FK.hip[1] - FK.sh[1][1]) * SU_ + FK.arm * SU_ * 0.97, ZK = (FK.sole - FK.hip[1]) * SU_, LB = 1.75;
 const PHI0 = 180 - Math.asin(Math.min(1, (ZK + 0.1 + 0.996 * LHK) / LB)) / DG;
 // the swing: [u, grip angle from +y (deg), body angle (deg), thighL, kneeL, thighR, kneeR]
 const KSW = [[0, PHI0, 95, -15, 15, 60, 90], [3, PHI0 - 18, 125, 40, 70, 80, 90], [6, 110, 200, 100, 90, 110, 90], [9, 92, 262, 20, 15, 25, 15], [11, 84, 272, 5, 5, 8, 5]];
@@ -154,7 +154,7 @@ const kGrip = (phi: number): P2 => [WALL.tipY + LB * Math.cos(phi * DG), LB * Ma
 const kSwing = (u: number) => { const v = cr(KSW, u), G = kGrip(v[1]), d = dirA(v[2] * DG); return { v, G, hip: [G[0] - LHK * d[0], G[1] - LHK * d[1]] as P2 }; };
 const K11 = kSwing(11).hip;
 // over the wall and down: [u, hip y, hip z, body angle, thigh, knee]
-const KOV = [[11, K11[0], K11[1], 272, 5, 5], [13, 100.15, K11[1] + 0.08, 225, 45, 10], [15, 100.55, K11[1] - 0.2, 185, 80, 30], [17, 100.85, 1.15, 140, 60, 40], [19.5, 101.05, ZK + 0.1, 100, 20, 30], [21, 101.1, ZK, 92, 0, 0]];
+const KOV = [[11, K11[0], K11[1], 272, 5, 5], [13, 100.15, K11[1] + 0.08, 225, 45, 10], [15, 100.6, K11[1] - 0.15, 185, 80, 30], [17, 100.85, 1.15, 140, 60, 40], [19.5, 101.05, ZK + 0.1, 100, 20, 30], [21, 101.1, ZK, 92, 0, 0]];
 export type KidV = { tip: P2; grip: P2; hip: P2; th: number; hands: [P2, P2]; facing: 1 | -1; legs?: "run"; phase?: number; legA?: [number, number, number, number]; expr: Expr };
 const raisedK = (hip: P2, th: number, fc: number, L: number, ang = 35): [P2, P2] => {
   const d = dirA(th), r: P2 = [Math.sin(th), -Math.cos(th)], bk: P2 = [-fc * r[0], -fc * r[1]], N: P2 = [hip[0] + L * 0.8 * d[0], hip[1] + L * 0.8 * d[1]];
@@ -174,7 +174,7 @@ export const kidVault = (f: number, t0: number): KidV => {
   }
   if (u < 11) { const S = kSwing(u), v = S.v, low: P2 = [lerp(S.G[0], WALL.tipY, 0.22), lerp(S.G[1], 0, 0.22)];
     return { tip: [WALL.tipY, 0], grip: S.G, hip: S.hip, th: v[2] * DG, hands: [S.G, low], facing: 1, expr: "laugh", legA: [v[3], v[4], v[5], v[6]] }; }
-  const phi = lerp(84, 79, smooth(ramp(u, 11, 16))), grip = kGrip(phi), tip: P2 = [WALL.tipY, 0];
+  const phi = lerp(84, 80, smooth(ramp(u, 11, 16))), grip = kGrip(phi), tip: P2 = [WALL.tipY, 0];
   const v = cr(KOV, Math.min(u, 21)), hip: P2 = [v[1], v[2]], th = v[3] * DG, w = smooth(ramp(u, 11, 13));
   const rs = raisedK(hip, th, -1, LHK * 0.6), G0 = kGrip(84);
   const hands: [P2, P2] = [[lerp(G0[0], rs[0][0], w), lerp(G0[1], rs[0][1], w)], [lerp(G0[0], rs[1][0], w), lerp(G0[1], rs[1][1], w)]];
@@ -197,10 +197,10 @@ export const camAt = (id: number, f: number): Cam => {
     case 3: cam = path([{ f: 64, pos: [0.1, 197.0, 1.95], look: [0.1, 200.5, 1.85], fov: 50 }], f, 0.002); break;
     case 4: cam = path([{ f: 92, pos: [0, 197.35, 2.0], look: [0, 200.5, 1.98], fov: 48 }, { f: W.amigo + 1, d: 5, pos: [0, 197.6, 2.02], look: [0, 200.5, 2.0], fov: 47 }], f); break;
     // ---- the village
-    case 5: cam = path([{ f: 121, pos: [-1.6, -2.2, 1.0], look: [-1.2, 2, 0.85], fov: 50 }, { f: 154, d: 33, e: "s", pos: [1.2, -2.0, 1.0], look: [1.6, 2, 0.85], fov: 50 }], f); break;
-    case 6: cam = path([{ f: 156, pos: [2.6, -7.5, 7.2], look: [0, 3, 1.2], fov: 56 }, { f: 188, d: 32, e: "s", pos: [2.0, -6.0, 5.6], look: [0, 3, 1.4], fov: 54 }], f); break;
-    case 7: cam = path([{ f: 190, pos: [3.4, 96.6, 1.15], look: [0, 97.8, 0.85], fov: 50 }, { f: JUMP.kid + 2, d: 16, e: "s", pos: [3.5, 97.8, 1.45], look: [0, 99.9, 1.5], fov: 52 }], f); break;
-    case 8: cam = path([{ f: 245, pos: [-0.55, 201.3, 1.5], look: [-0.8, 203, 1.45], fov: 44 }, { f: W.abuela + 1, d: 5, pos: [0.3, 200.3, 1.42], look: [0.5, 202, 1.35], fov: 46 }], f); break;
+    case 5: cam = path([{ f: 121, pos: [1.9, -1.2, 1.1], look: [-2.0, 0.8, 1.0], fov: 52 }, { f: 154, d: 33, e: "s", pos: [1.9, 2.0, 1.1], look: [-2.0, 3.8, 1.0], fov: 52 }], f); break;
+    case 6: cam = path([{ f: 156, pos: [0, -14, 11], look: [0, 14, 0], fov: 55 }, { f: 188, d: 32, e: "s", pos: [0, -11, 8.6], look: [0, 14, 0.6], fov: 54 }], f); break;
+    case 7: cam = path([{ f: 190, pos: [3.6, 96.8, 1.25], look: [0, 97.9, 0.95], fov: 50 }, { f: JUMP.kid + 6, d: 18, e: "s", pos: [3.7, 97.7, 1.6], look: [0, 99.5, 1.65], fov: 56 }], f); break;
+    case 8: cam = path([{ f: 245, pos: [-0.8, 201.2, 1.05], look: [-0.8, 203, 0.95], fov: 60 }, { f: W.abuela + 1, d: 5, pos: [0.3, 199.2, 1.45], look: [0.4, 201.4, 1.38], fov: 48 }], f); break;
     // ---- twenty years later, the night stadium
     case 9: cam = path([{ f: 280, pos: [-3, 84, 8], look: [0, 100, 3], fov: 60 }, { f: 316, d: 36, e: "s", pos: [-1.2, 88.5, 4.2], look: [0, 100, 2.6], fov: 56 }], f); break;
     case 10: cam = path([{ f: 318, pos: [0.25, 91.7, 1.6], look: [-0.35, 94, 1.52], fov: 44 }], f, 0.002); break;
@@ -211,21 +211,21 @@ export const camAt = (id: number, f: number): Cam => {
     case 15: cam = path([{ f: 423, pos: [0.15, 94.1, 1.3], look: [0, 98, 2.35], fov: 56 }, { f: W.diez + 1, d: 5, pos: [0.12, 94.35, 1.32], look: [0, 98, 2.4], fov: 55 }], f); break;
     case 16: cam = vcam(f, JUMP.pacoF, true); break;
     case 17: cam = vcam(f, JUMP.toniF, true); break;
-    case 18: cam = path([{ f: 474, pos: [0.2, 97.6, 1.7], look: [0, 101, 1.55], fov: 46 }], f, 0.002); break;
+    case 18: cam = path([{ f: 474, pos: [0.1, 97.6, 1.7], look: [-0.1, 101, 1.55], fov: 46 }], f, 0.002); break;
     case 19: cam = path([{ f: 490, pos: [3.95, 94.4, 1.6], look: [4.3, 96.7, 1.6], fov: 44 }, { f: W.desempate + 1, d: 5, pos: [4.0, 94.65, 1.62], look: [4.3, 96.7, 1.62], fov: 44 }], f); break;
-    case 20: cam = path([{ f: 535, pos: [0.1, 92.5, 1.62], look: [0, 95.4, 1.6], fov: 46 }, { f: W.falle + 1, d: 5, pos: [0.08, 92.8, 1.62], look: [0, 95.4, 1.6], fov: 46 }], f); break;
+    case 20: cam = path([{ f: 535, pos: [0.04, 92.1, 1.62], look: [-0.06, 95.4, 1.6], fov: 46 }, { f: W.falle + 1, d: 5, pos: [0.02, 92.35, 1.62], look: [-0.06, 95.4, 1.6], fov: 46 }], f); break;
     case 21: cam = path([{ f: 577, pos: [3.05, 94.35, 1.6], look: [3.5, 96.55, 1.58], fov: 40 }], f, 0.002); break;
-    case 22: cam = path([{ f: 612, pos: [3.9, 93.6, 1.62], look: [3.9, 96.6, 1.62], fov: 46 }, { f: W.dos + 1, d: 5, pos: [3.9, 93.9, 1.64], look: [3.9, 96.6, 1.64], fov: 46 }], f); break;
+    case 22: cam = path([{ f: 612, pos: [3.86, 93.35, 1.62], look: [3.86, 96.6, 1.62], fov: 46 }, { f: W.dos + 1, d: 5, pos: [3.86, 93.6, 1.64], look: [3.86, 96.6, 1.64], fov: 46 }], f); break;
     case 23: cam = path([{ f: 655, pos: [4.2, 94.6, 1.65], look: [4.3, 96.7, 1.62], fov: 44 }, { f: 697, d: 40, e: "s", pos: [4.26, 95.2, 1.66], look: [4.3, 96.7, 1.64], fov: 42 }], f); break;
     case 24: cam = path([{ f: 698, pos: [4.15, 94.8, 1.5], look: [4.3, 96.3, 1.35], fov: 44 }], f, 0.002); break;
-    case 25: cam = path([{ f: 730, pos: [4.2, 95.2, 1.45], look: [4.3, 96.2, 1.3], fov: 44 }, { f: W.oro2 - 2, d: 5, pos: [4.22, 95.35, 1.45], look: [4.3, 96.2, 1.32], fov: 42 }], f); break;
-    case 26: cam = path([{ f: 770, pos: [0.1, 92.5, 1.62], look: [0, 95.4, 1.62], fov: 46 }, { f: W.dos2 + 1, d: 5, pos: [0.08, 92.8, 1.64], look: [0, 95.4, 1.64], fov: 46 }], f); break;
-    case 27: cam = path([{ f: 803, pos: [0, 93.3, 1.5], look: [0, 96.0, 1.45], fov: 46 }, { f: W.mano + 1, d: 5, pos: [0, 93.6, 1.45], look: [0, 96.0, 1.4], fov: 45 }], f); break;
+    case 25: cam = path([{ f: 730, pos: [4.2, 94.75, 1.45], look: [4.3, 96.2, 1.3], fov: 44 }, { f: W.oro2 - 2, d: 5, pos: [4.22, 94.9, 1.45], look: [4.3, 96.2, 1.32], fov: 43 }], f); break;
+    case 26: cam = path([{ f: 770, pos: [0.06, 92.1, 1.62], look: [-0.04, 95.4, 1.62], fov: 46 }, { f: W.dos2 + 1, d: 5, pos: [0.04, 92.35, 1.64], look: [-0.04, 95.4, 1.64], fov: 46 }], f); break;
+    case 27: cam = path([{ f: 803, pos: [-0.1, 92.9, 1.5], look: [-0.1, 96.0, 1.45], fov: 46 }, { f: W.mano + 1, d: 5, pos: [-0.1, 93.15, 1.45], look: [-0.1, 96.0, 1.4], fov: 45 }], f); break;
     case 28: cam = path([{ f: 834, pos: [0, 197.1, 1.98], look: [0, 200.5, 1.98], fov: 50 }, { f: W.oros + 1, d: 5, pos: [0, 197.4, 2.0], look: [0, 200.5, 2.0], fov: 50 }], f); break;
     // ---- back in the village
-    case 29: cam = path([{ f: 855, pos: [0.6, 198.6, 1.45], look: [0.7, 201.8, 1.2], fov: 52 }, { f: W.abuela2 + 1, d: 6, pos: [0.45, 199.2, 1.45], look: [0.5, 201.8, 1.25], fov: 50 }], f); break;
-    case 30: cam = path([{ f: 898, pos: [-0.15, 200.2, 1.45], look: [-0.35, 201.9, 1.35], fov: 44 }, { f: W.quien + 1, d: 5, pos: [-0.2, 200.5, 1.45], look: [-0.35, 201.9, 1.38], fov: 42 }], f); break;
-    default: cam = path([{ f: 945, pos: [0.25, 198.2, 1.6], look: [0.25, 201.8, 1.45], fov: 50 }, { f: W.escoba2 + 1, d: 5, pos: [0.2, 198.5, 1.6], look: [0.2, 201.8, 1.45], fov: 50 }], f); break;
+    case 29: cam = path([{ f: 855, pos: [-0.69, 197.3, 1.5], look: [0.31, 201.8, 1.2], fov: 54 }, { f: W.abuela2 + 1, d: 6, pos: [-0.59, 197.7, 1.5], look: [0.31, 201.8, 1.25], fov: 52 }], f); break;
+    case 30: cam = path([{ f: 898, pos: [-0.1, 199.2, 1.45], look: [-0.35, 201.4, 1.38], fov: 46 }, { f: W.quien + 1, d: 5, pos: [-0.15, 199.35, 1.45], look: [-0.3, 201.4, 1.4], fov: 46 }], f); break;
+    default: cam = path([{ f: 945, pos: [0.28, 197.2, 1.6], look: [0.28, 201.2, 1.45], fov: 50 }, { f: W.escoba2 + 1, d: 5, pos: [0.25, 197.5, 1.6], look: [0.25, 201.2, 1.45], fov: 50 }], f); break;
   }
   return { ...cam, fov: (360 / Math.PI) * Math.atan(Math.tan((cam.fov * Math.PI) / 360) * SAFE), roll: cam.roll + kick(f) };
 };

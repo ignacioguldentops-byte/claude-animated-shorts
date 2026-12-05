@@ -176,11 +176,11 @@ export const stage = (id: number, f: number): Frame => {
       break;
     }
     // ================================================= the village, twenty years earlier
-    case 5: {
-      const x = (f0: number, sp: number) => lerp(-2.6, 2.8, clamp01((f - f0) / sp));
-      G(PACOK, 11, [x(118, 34), 2.0, 0], { legs: "run", phase: f / 4.5, facing: 1, expr: "laugh", armL: "up", armR: "front" });
-      G(TONIK, 12, [x(124, 34) - 0.2, 2.4, 0], { legs: "run", phase: f / 4.5 + 0.4, facing: 1, expr: "grin", armL: "front", armR: "up" });
-      S.impact([x(118, 34), 1.95, 1.35], W.paco, 0.8, "#ffffff"); S.impact([x(124, 34) - 0.2, 2.35, 1.35], W.toni, 0.8, "#ffffff");
+    case 5: {   // the boys run up the street (along +y, the houses on both sides)
+      const y = (f0: number) => lerp(-0.5, 4.4, clamp01((f - f0) / 36));
+      G(PACOK, 11, [-1.25, y(119), 0], { legs: "run", phase: f / 4.5, facing: 1, expr: "laugh", armL: "up", armR: "front" });
+      G(TONIK, 12, [-1.7, y(121) - 0.4, 0], { legs: "run", phase: f / 4.5 + 0.4, facing: 1, expr: "grin", armL: "front", armR: "up" });
+      S.impact([-1.25, y(119), 1.45], W.paco, 0.6, "#ffffff"); S.impact([-1.7, y(121) - 0.4, 1.45], W.toni, 0.6, "#ffffff");
       break;
     }
     case 6: {
@@ -191,16 +191,16 @@ export const stage = (id: number, f: number): Frame => {
     }
     case 7: {
       const v = kidFig(JUMP.kid), u = f - JUMP.kid;
-      G(TONIK, 12, [-0.9, 97.6, 0], { expr: u > 9 ? "laugh" : "grin", armL: u > 9 ? "up" : "front", armR: u > 9 ? "up" : "front", look: 0.6 });
+      G(TONIK, 12, [-1.0, 97.1, 0], { expr: u > 9 ? "laugh" : "grin", armL: u > 9 ? "up" : "front", armR: u > 9 ? "up" : "front", look: 0.6 });
       if (u > 8 && u < 18) S.sparkle([0, v.hip[0], v.hip[1] + 0.2], 0.5, 4, 0.1);
-      if (u >= 20) S.puffs([0.2, 101.0, 0.15], JUMP.kid + 20, 0.8);
+      if (u >= 20) S.puffs([0.2, 101.0, 1.0], JUMP.kid + 20, 0.8);
       break;
     }
     case 8: {
       const mad = f >= W.abuela;
-      G(ABU, 21, [0.5, 202.0, 0], { expr: mad ? "stern" : "neutral", armL: "hip", armR: mad ? "hip" : "hang", look: mad ? 0 : -0.7, tilt: mad ? 0.03 * Math.sin(f / 2) : 0 });
-      S.q([-0.8, 202.9, 1.85], W.escoba, 0.34);
-      if (mad) { S.bang([0.85, 201.95, 1.95], W.abuela, 0.42); steam([0.5, 201.95, 1.95], W.abuela + 3); }
+      G(ABU, 21, [0.4, 201.4, 0], { expr: mad ? "stern" : "neutral", armL: "hip", armR: mad ? "hip" : "hang", look: mad ? 0 : -0.7, tilt: mad ? 0.03 * Math.sin(f / 2) : 0 });
+      S.q([-0.62, 202.8, 1.5], W.escoba, 0.3);
+      if (mad) { S.bang([0.78, 201.35, 1.85], W.abuela, 0.34); steam([0.4, 201.35, 1.95], W.abuela + 3); }
       break;
     }
     // ================================================= the Olympic final, at night
@@ -253,9 +253,9 @@ export const stage = (id: number, f: number): Frame => {
     }
     case 18: {
       S.fx("pbar", 1400, 40, fxBar, [0, 100.55, 0.88], 4.6, 0.13, { mode: "flat", yaw: 0.05, emit: 0.85, lit: 0.3 });
-      G(PACO, 1, [-0.62, 101.0, 0.85], { legs: "sit", expr: "dazed", armL: "front", armR: "front", look: 0.4 });
-      G(TONI, 2, [0.62, 101.0, 0.85], { legs: "sit", expr: "dazed", armL: "front", armR: "front", look: -0.4 });
-      S.stars([-0.62, 100.95, 2.05], 474, 0.55, true); S.stars([0.62, 100.95, 2.05], 478, 0.55, true);
+      G(PACO, 1, [-0.5, 101.0, 0.85], { legs: "sit", expr: "dazed", armL: "front", armR: "front", look: 0.4 });
+      G(TONI, 2, [0.5, 101.0, 0.85], { legs: "sit", expr: "dazed", armL: "front", armR: "front", look: -0.4 });
+      S.stars([-0.5, 100.95, 2.05], 474, 0.5, true); S.stars([0.5, 100.95, 2.05], 478, 0.5, true);
       S.icon("eq", 300, 220, fxEq, cam, 0, 0.62, 0.38, W.empate, 1e9, 3.2);
       S.impact(hud(cam, 0, 0.62, 3.22), W.empate, 1.0, "#ffffff");
       break;
@@ -269,7 +269,7 @@ export const stage = (id: number, f: number): Frame => {
     }
     case 20: case 26: {
       const p26 = id === 26, sh = !p26 && f >= W.falle, joy = p26 && f >= W.oro2;
-      const P: V3 = [-0.42, 95.4, 0], T: V3 = [0.42, 95.4, 0];
+      const P: V3 = [-0.36, 95.3, 0], T: V3 = [0.36, 95.6, 0];
       const ex = p26 ? (joy ? "laugh" : "shock") : sh ? "shock" : "nervous";
       G(PACO, 1, P, { expr: ex, armL: joy ? "up" : "hang", armR: joy ? "up" : "hang", look: 0.4, sweat: p26 ? 0 : 2 });
       G(TONI, 2, T, { expr: ex, armL: joy ? "up" : "hang", armR: joy ? "up" : "hang", look: -0.4, sweat: p26 ? 0 : 2 });
@@ -302,7 +302,7 @@ export const stage = (id: number, f: number): Frame => {
     case 24: case 25: {
       const k = f < 704 ? 0 : f < W.desempate2 - 4 ? 1 : f < 760 ? 2 : 3, g = k === 3;
       G(JUEZ, 5, [4.3, 96.95, 0], { expr: g ? "grin" : k ? "neutral" : "shock", armL: "front", armR: "front", look: 0 });
-      const s = id === 25 ? 1 : pop(f, 698, 5), sw = f >= 704 && f < 707 ? 0.8 : 1;
+      const s = (id === 25 ? 1 : pop(f, 698, 5)) * 0.92, sw = f >= 704 && f < 707 ? 0.8 : 1;
       S.fx(`book|${k}`, 560, 400, (p) => fxBook(p, k), [4.3, 96.35, 1.3], 0.7 * s * sw, 0.5 * s, { emit: 1, shadow: true });
       S.impact([4.3, 96.3, 1.32], 704, 0.9, "#ffffff");
       S.impact([4.3, 96.3, 1.32], W.desempate2 - 4, 0.9, "#ffffff"); S.impact([4.3, 96.3, 1.32], 760, 1.1, "#ffffff");
@@ -332,27 +332,27 @@ export const stage = (id: number, f: number): Frame => {
     case 29: {
       const cel = f >= W.pueblo2;
       S.fx(`tv|${Math.floor(f / 3) % 8}`, 450, 340, (p) => fxTVTwo(p, (Math.floor(f / 3) % 8) / 8), [1.6, 202.19, 1.1], 0.45, 0.34, { mode: "wall", yaw: 0, emit: 1.3, lit: 0 });
-      G(VEC1, 31, [1.15, 201.0, cel ? bob(0, 0.12, 2.5) : 0], { expr: cel ? "laugh" : "smile", armL: cel ? "up" : "hang", armR: cel ? "up" : "hang", look: 0.5 });
-      G(VEC2, 32, [-0.35, 201.3, cel ? bob(1, 0.12, 2.5) : 0], { expr: cel ? "laugh" : "smile", armL: cel ? "up" : "hang", armR: cel ? "wave" : "hang", look: 0.5 });
-      G(ABU, 21, [0.35, 200.9, 0], { expr: f >= W.abuela2 ? "stern" : "neutral", armL: "hip", armR: "hip", look: 0 });
-      if (cel) confetti([0.4, 201.0, 0], W.pueblo2, 12, 2.4, 2.4);
+      G(VEC1, 31, [0.15, 201.5, cel ? bob(0, 0.12, 2.5) : 0], { expr: cel ? "laugh" : "smile", armL: cel ? "up" : "hang", armR: cel ? "up" : "hang", look: 0.5 });
+      G(VEC2, 32, [-0.45, 201.25, cel ? bob(1, 0.12, 2.5) : 0], { expr: cel ? "laugh" : "smile", armL: cel ? "up" : "hang", armR: cel ? "wave" : "hang", look: 0.5 });
+      G(ABU, 21, [0.62, 200.8, 0], { expr: f >= W.abuela2 ? "stern" : "neutral", armL: "hip", armR: "hip", look: -0.4 });
+      if (cel) confetti([0.1, 201.0, 0], W.pueblo2, 12, 2.4, 2.0);
       break;
     }
     case 30: {
       const pt = f >= W.devuelve;
-      G(ABU, 21, [-0.3, 201.9, 0], { expr: "stern", armL: "hip", armR: pt ? "point" : "hip", look: 0, tilt: 0.02 * Math.sin(f / 3) });
-      S.q([0.05, 201.85, 1.75], W.quien, 0.34);
-      steam([-0.3, 201.85, 1.78], W.cosa);
+      G(ABU, 21, [-0.3, 201.4, 0], { expr: "stern", armL: "hip", armR: pt ? "point" : "hip", look: 0, tilt: 0.02 * Math.sin(f / 3) });
+      S.q([-0.02, 201.35, 1.55], W.quien, 0.26);
+      steam([-0.3, 201.35, 1.78], W.cosa);
       break;
     }
     default: {
       const give = f >= W.escoba2, take = f >= 978;
-      G(ABU, 21, [-0.5, 201.9, 0], { expr: take ? "smile" : give ? "shock" : "stern", armL: "hip", armR: take ? "reach" : "hip", look: 0.6 });
-      G(PACO, 1, [0.32, 201.6, 0], { expr: "nervous", armL: "hang", armR: "chin", look: -0.6, sweat: 1 });
-      G(TONI, 2, [1.0, 201.7, 0], { expr: take ? "grin" : "nervous", armL: give ? "front" : "hang", armR: "hang", look: -0.8, sweat: take ? 0 : 1 });
-      medal([0.32, 201.6, 0], 0); medal([1.0, 201.7, 0], 0);
-      if (give) { const s = pop(f, W.escoba2, 6), x = take ? lerp(0.55, -0.2, smooth(ramp(f, 978, 986))) : 0.55;
-        broom([x, 201.55, 1.05], 1.35 * s, take ? 1.2 : 0.15, 1, {}); S.impact([0.55, 201.5, 1.05], W.escoba2, 0.9, "#ffffff"); if (f < W.escoba2 + 14) S.sparkle([0.55, 201.5, 1.1], 0.5, 4, 0.08); }
+      G(ABU, 21, [-0.4, 201.4, 0], { expr: take ? "smile" : give ? "shock" : "stern", armL: "hip", armR: take ? "reach" : "hip", look: 0.6 });
+      G(PACO, 1, [0.3, 201.1, 0], { expr: "nervous", armL: "hang", armR: "chin", look: -0.6, sweat: 1 });
+      G(TONI, 2, [0.95, 201.2, 0], { expr: take ? "grin" : "nervous", armL: give ? "front" : "hang", armR: "hang", look: -0.8, sweat: take ? 0 : 1 });
+      medal([0.3, 201.1, 0], 0); medal([0.95, 201.2, 0], 0);
+      if (give) { const s = pop(f, W.escoba2, 6), x = take ? lerp(0.72, -0.12, smooth(ramp(f, 978, 986))) : 0.72;
+        broom([x, 200.95, 1.0], 1.35 * s, take ? 1.35 : 1.2, 1, {}); S.impact([0.85, 200.9, 1.65], W.escoba2, 0.45, "#ffffff"); if (f < W.escoba2 + 14) S.sparkle([0.72, 200.9, 1.2], 0.5, 4, 0.08); }
       break;
     }
   }

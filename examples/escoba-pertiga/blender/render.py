@@ -20,7 +20,7 @@ for part in FR.split(","):
     else: frames.append(int(part))
 
 # camera
-cd = bpy.data.cameras.new("rcam"); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24.0; cd.clip_start = 0.05; cd.clip_end = 400
+cd = bpy.data.cameras.new("rcam"); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24.0; cd.clip_start = 0.05; cd.clip_end = 3000
 cam = bpy.data.objects.new("rcam", cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.dof.use_dof = True; cd.dof.aperture_fstop = 9.0
 
