@@ -1,6 +1,8 @@
 # La escoba (an invented pole vault story; the rule is real)
 
-(Numbers of the final encode are filled in at delivery.)
+`escoba_reel_es.mp4`: 33.5 s, 1080x1920, 30 fps, 31 shots, 1005 frames, 28.18 MB (2-pass x264 at 6600 kb/s, BT.709, light
+unsharp mask, +6 % saturation), -14.0 LUFS, peak -1.4 dBFS. `preview.jpg` is a frame of the hook taken from the encode.
+Checked on frames extracted from the encode; not watched in motion and not listened to.
 
 User's order (2026-12-05, dictated; "pérdida" = "pértiga"): the reels are too slow ("muy lentos, macho ... pesado de seguir");
 the hook must come at once and be about the gold ("si gano el oro, no sé qué pasa ... cómo podría mejorar el oro si tal");
@@ -28,3 +30,25 @@ are round numbers for the doodle bar (drawn at 4,90 m in the set).
 `fx9.ts` new gag cards) -> esbuild -> `blender/export.cjs` -> `blender/noche.py` (night stadium) and `blender/pueblo.py`
 (village) -> `render.py <set> <out> <frames> <pct> <spp>` -> `runq.py` -> `assemble_y.py`.
 Audio: `audio/mix_t.py` (the tarantella loop + SFX), two-pass `loudnorm` to -14 LUFS. Voice: `voice/` (Alvaro +12 %).
+
+## Shots (frames)
+
+| frames | set | what happens |
+| --- | --- | --- |
+| 0-120 | noche | hook: Paco alone on the top step with a gold medal; then Toni lands beside him, two golds, confetti |
+| 121-279 | pueblo | the village of three streets ("3" sign), the boys run to the orchard wall, the boy vaults it with the broom and his head pops up laughing; the broom hangs on its hook |
+| 280-394 | noche | "+20" over the empty pole vault pit; Paco and Toni close up; "6,00": both clear it |
+| 395-489 | noche | "6,10": both fail (the bar falls, red crosses), "=" between them, dizzy |
+| 490-654 | noche | the judge proposes a jump-off (a bubble: vaults to "∞"); Toni raises a hand: two golds and "?" |
+| 655-697 | noche | "Espera...": the judge frozen, sweating, question marks, no music |
+| 698-770 | noche | "Verás:" the rulebook opens: the jump-off crossed out, two golds |
+| 771-854 | noche | two medals pop over them; handshake; rainbow podium with both medals |
+| 855-944 | pueblo | the neighbours cheer in the patio; the grandmother, stern, steam, "?" |
+| 945-1004 | pueblo | Toni hands back the broom, bent like a pole; the grandmother takes it and smiles |
+
+## Delivery
+
+Render: 1005 frames at 1080x1920, 6 spp + denoise, CPU, about 25 s (stadium) to 33 s (village) a frame, four tracked
+batches of about 95 minutes. Fixed after the first render: the boy hidden behind the wall on landing (frames 225-244,
+re-rendered with his head over the coping) and the returned broom covering Paco's face (frames 955-1004, now held at
+chest height).
