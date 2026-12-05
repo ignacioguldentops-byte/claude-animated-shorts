@@ -351,8 +351,8 @@ export const stage = (id: number, f: number): Frame => {
       G(PACO, 1, [0.3, 201.1, 0], { expr: "nervous", armL: "hang", armR: "chin", look: -0.6, sweat: 1 });
       G(TONI, 2, [0.95, 201.2, 0], { expr: take ? "grin" : "nervous", armL: give ? "front" : "hang", armR: "hang", look: -0.8, sweat: take ? 0 : 1 });
       medal([0.3, 201.1, 0], 0); medal([0.95, 201.2, 0], 0);
-      if (give) { const s = pop(f, W.escoba2, 6), x = take ? lerp(0.72, -0.12, smooth(ramp(f, 978, 986))) : 0.72;
-        broom([x, 200.95, 1.0], 1.35 * s, take ? 1.35 : 1.2, 1, {}); S.impact([0.85, 200.9, 1.65], W.escoba2, 0.45, "#ffffff"); if (f < W.escoba2 + 14) S.sparkle([0.72, 200.9, 1.2], 0.5, 4, 0.08); }
+      if (give) { const s = pop(f, W.escoba2, 6), x = take ? lerp(0.72, -0.08, smooth(ramp(f, 978, 986))) : 0.72;
+        broom([x, 200.85, take ? 0.62 : 0.72], 1.25 * s, take ? 1.4 : 1.3, 1, {}); S.impact([0.85, 200.9, 1.65], W.escoba2, 0.45, "#ffffff"); if (f < W.escoba2 + 14) S.sparkle([0.72, 200.9, 1.2], 0.5, 4, 0.08); }
       break;
     }
   }
