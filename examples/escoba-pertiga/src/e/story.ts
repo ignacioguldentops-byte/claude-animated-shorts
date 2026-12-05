@@ -154,7 +154,7 @@ const kGrip = (phi: number): P2 => [WALL.tipY + LB * Math.cos(phi * DG), LB * Ma
 const kSwing = (u: number) => { const v = cr(KSW, u), G = kGrip(v[1]), d = dirA(v[2] * DG); return { v, G, hip: [G[0] - LHK * d[0], G[1] - LHK * d[1]] as P2 }; };
 const K11 = kSwing(11).hip;
 // over the wall and down: [u, hip y, hip z, body angle, thigh, knee]
-const KOV = [[11, K11[0], K11[1], 272, 5, 5], [13, 100.15, K11[1] + 0.08, 225, 45, 10], [15, 100.6, K11[1] - 0.15, 185, 80, 30], [17, 100.85, 1.15, 140, 60, 40], [19.5, 101.05, ZK + 0.1, 100, 20, 30], [21, 101.1, ZK, 92, 0, 0]];
+const KOV = [[11, K11[0], K11[1], 272, 5, 5], [13, 100.15, K11[1] + 0.08, 225, 45, 10], [15, 100.6, K11[1] - 0.15, 185, 80, 30], [17, 100.85, 1.35, 140, 60, 40], [19.5, 101.05, ZK + 1.25, 100, 20, 30], [21, 101.1, ZK + 1.1, 92, 0, 0]];   // he lands on a raised bed behind the wall: his head shows over it
 export type KidV = { tip: P2; grip: P2; hip: P2; th: number; hands: [P2, P2]; facing: 1 | -1; legs?: "run"; phase?: number; legA?: [number, number, number, number]; expr: Expr };
 const raisedK = (hip: P2, th: number, fc: number, L: number, ang = 35): [P2, P2] => {
   const d = dirA(th), r: P2 = [Math.sin(th), -Math.cos(th)], bk: P2 = [-fc * r[0], -fc * r[1]], N: P2 = [hip[0] + L * 0.8 * d[0], hip[1] + L * 0.8 * d[1]];
@@ -175,7 +175,7 @@ export const kidVault = (f: number, t0: number): KidV => {
   if (u < 11) { const S = kSwing(u), v = S.v, low: P2 = [lerp(S.G[0], WALL.tipY, 0.22), lerp(S.G[1], 0, 0.22)];
     return { tip: [WALL.tipY, 0], grip: S.G, hip: S.hip, th: v[2] * DG, hands: [S.G, low], facing: 1, expr: "laugh", legA: [v[3], v[4], v[5], v[6]] }; }
   const phi = lerp(84, 80, smooth(ramp(u, 11, 16))), grip = kGrip(phi), tip: P2 = [WALL.tipY, 0];
-  const v = cr(KOV, Math.min(u, 21)), hip: P2 = [v[1], v[2]], th = v[3] * DG, w = smooth(ramp(u, 11, 13));
+  const v = cr(KOV, Math.min(u, 21)), hip: P2 = [v[1], v[2] + (u > 21 ? 0.14 * Math.abs(Math.sin((u - 21) / 3)) : 0)], th = v[3] * DG, w = smooth(ramp(u, 11, 13));
   const rs = raisedK(hip, th, -1, LHK * 0.6), G0 = kGrip(84);
   const hands: [P2, P2] = [[lerp(G0[0], rs[0][0], w), lerp(G0[1], rs[0][1], w)], [lerp(G0[0], rs[1][0], w), lerp(G0[1], rs[1][1], w)]];
   return { tip, grip, hip, th, hands, facing: -1, expr: u < 19 ? "laugh" : "grin", legA: [v[4], v[5], v[4] + 6, v[5] + 4] };
@@ -199,7 +199,7 @@ export const camAt = (id: number, f: number): Cam => {
     // ---- the village
     case 5: cam = path([{ f: 121, pos: [1.9, -1.2, 1.1], look: [-2.0, 0.8, 1.0], fov: 52 }, { f: 154, d: 33, e: "s", pos: [1.9, 2.0, 1.1], look: [-2.0, 3.8, 1.0], fov: 52 }], f); break;
     case 6: cam = path([{ f: 156, pos: [0, -14, 11], look: [0, 14, 0], fov: 55 }, { f: 188, d: 32, e: "s", pos: [0, -11, 8.6], look: [0, 14, 0.6], fov: 54 }], f); break;
-    case 7: cam = path([{ f: 190, pos: [3.6, 96.8, 1.25], look: [0, 97.9, 0.95], fov: 50 }, { f: JUMP.kid + 6, d: 18, e: "s", pos: [3.7, 97.7, 1.6], look: [0, 99.5, 1.65], fov: 56 }], f); break;
+    case 7: cam = path([{ f: 190, pos: [3.6, 96.8, 1.25], look: [0, 97.9, 0.95], fov: 50 }, { f: JUMP.kid + 6, d: 18, e: "s", pos: [3.7, 97.7, 1.6], look: [0, 99.5, 1.65], fov: 56 }, { f: JUMP.kid + 22, d: 12, e: "s", pos: [3.7, 98.6, 1.6], look: [0, 100.6, 1.65], fov: 54 }], f); break;
     case 8: cam = path([{ f: 245, pos: [-0.8, 201.2, 1.05], look: [-0.8, 203, 0.95], fov: 60 }, { f: W.abuela + 1, d: 5, pos: [0.3, 199.2, 1.45], look: [0.4, 201.4, 1.38], fov: 48 }], f); break;
     // ---- twenty years later, the night stadium
     case 9: cam = path([{ f: 280, pos: [-3, 84, 8], look: [0, 100, 3], fov: 60 }, { f: 316, d: 36, e: "s", pos: [-1.2, 88.5, 4.2], look: [0, 100, 2.6], fov: 56 }], f); break;
