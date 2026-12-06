@@ -4,7 +4,8 @@
 import { TOTAL as T_ } from "./timing";
 import { carAt, CState, Y_DRS, Y_FIN, R } from "./race";
 export const FPS = 30;
-export const TOTAL = T_;
+export const TOTAL = 944;   // v2: frames of the first cut (the staging); the reel itself runs NEW_TOTAL frames (warp.ts)
+void T_;
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * u * (u * (u * 6 - 15) + 10); };
@@ -104,9 +105,10 @@ const KEYS: K[] = [
   { f: 750, pm: 1, lm: 0.6, az: -125, rel: "D", dist: 6.5, h: 3.2, lz: 0.8, fov: 48, d: 26 },
   // live again: "Leo frena más", the line from the grandstand side as Dani crosses it first
   { f: 784, pm: 0.4, az: -130, rel: "D", dist: 10, h: 1.8, lz: 0.85, fov: 46, d: 14 },
-  { f: 814, pm: 0.6, az: -120, rel: "D", dist: 10, h: 2.2, lz: 0.8, fov: 48, d: 22 },
-  // "Leo abre el alerón": behind him; "y gana": beside them at the line; "Frenando": wide, the grandstand
-  { f: 846, pm: 0, lm: 0.4, az: 10, rel: "L", dist: 5.5, h: 1.6, lz: 0.85, fov: 46, d: 22 },
+  // v2: "Leo pasa segundo, aprieta el botón": ahead of both, looking back up the straight (the line behind them, the 1 and the 2)
+  { f: 818, pm: 0.85, az: 162, rel: "D", dist: 8.5, h: 2.5, lz: 1.0, fov: 44, d: 22 },
+  { f: 850, pm: 0.6, az: 158, rel: "D", dist: 8, h: 2.3, lz: 1.0, fov: 44, d: 24 },
+  // "y gana": beside them at the line; "Frenando": wide, the grandstand
   { f: 874, pm: 0.3, az: -95, rel: "L", dist: 9, h: 1.5, lz: 0.9, fov: 46, d: 24 },
   { f: 930, pm: 0.3, az: 165, rel: "L", dist: 10, h: 2.6, lz: 1.1, fov: 48, d: 40 },
 ];
@@ -117,7 +119,7 @@ const angLerp = (a: number, b: number, t: number) => { const d = ((((b - a) % 36
 const SUBJ: [number, number, ("L" | "D")[], number][] = [
   [0, 50, ["L"], 0], [58, 100, ["L", "D"], 2.6], [124, 150, ["L"], 0], [160, 200, ["D"], 0], [262, 330, ["L"], 0],
   [340, 368, ["L", "D"], 0], [382, 425, ["L", "D"], 0], [440, 470, ["D"], 0], [476, 520, ["D", "L"], 0], [528, 600, ["L", "D"], 2.2],
-  [672, 700, ["L", "D"], 0], [740, 770, ["L", "D"], 2.2], [784, 840, ["L", "D"], 0], [846, 868, ["L", "D"], 0], [874, 944, ["L"], 2.8],
+  [672, 700, ["L", "D"], 0], [736, 770, ["L", "D"], 2.6], [784, 812, ["L", "D"], 0], [818, 868, ["L", "D"], 3.2], [874, 944, ["L"], 2.8],
 ];
 const subjPts = (f: number, ks: ("L" | "D")[], top: number): V3[] => {
   const out: V3[] = [];

@@ -80,3 +80,27 @@ export const fxCheq = (p: Pen, t: number) => {
   p.poly([...Array.from({ length: 9 }, (_, i) => wv(i, 0)), ...Array.from({ length: 9 }, (_, i) => wv(8 - i, 5))], W, 12);
   for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) p.poly([wv(i, j), wv(i + 1, j), wv(i + 1, j + 1), wv(i, j + 1)], INK, 0);
 };
+/** v2: the "speed button": a big red arcade button with a lightning bolt on a yellow/black housing, 360x400.
+ *  press 0..1 = a gloved finger comes down and pushes it; glow 0..1 = rays when it fires */
+export const fxButton = (p: Pen, press: number, glow: number, col = "#1f6bff") => {
+  const g = p.g;
+  if (glow > 0) { g.save(); g.globalAlpha = glow; for (let k = 0; k < 10; k++) { const a = (k * Math.PI) / 5 + glow * 0.3; p.stroke([[180 + 120 * Math.cos(a), 290 + 80 * Math.sin(a)], [180 + 172 * Math.cos(a), 290 + 118 * Math.sin(a)]], 14, "#ffd21a"); } g.restore(); }
+  p.poly(rrect(40, 290, 320, 384, 26), "#1a1a24", 12);                                    // housing
+  for (let k = 0; k < 6; k++) p.poly([[60 + k * 44, 300], [84 + k * 44, 300], [64 + k * 44, 374], [40 + k * 44, 374]].map(([x, y]) => [Math.max(52, Math.min(308, x)), y] as P2), "#ffd21a", 0);
+  p.poly(rrect(40, 290, 320, 384, 26), "rgba(0,0,0,0)", 12);
+  const dz = 34 * press;
+  p.poly(rrect(70, 236 + dz, 290, 300, 20), "#a8141e", 11);                              // dome side
+  p.ell(180, 236 + dz, 110, 40, "#ff2a2a", 11);                                           // dome top
+  p.poly([[192, 214 + dz], [160, 240 + dz], [182, 240 + dz], [166, 262 + dz], [204, 230 + dz], [182, 230 + dz]], W, 6);   // bolt
+  if (press > 0) {                                                                       // a white cartoon glove, index finger down
+    const y = -150 + 352 * Math.min(1, press * 1.25);
+    p.poly(rrect(166, y - 70, 200, y + 24, 16), W, 10);                                  // index finger
+    p.poly(rrect(112, y - 150, 246, y - 50, 40), W, 11);                                 // the fist
+    for (let k = 0; k < 3; k++) p.stroke([[136 + k * 30, y - 62], [136 + k * 30, y - 90]], 7);   // knuckle lines
+    p.poly(rrect(122, y - 196, 236, y - 146, 14), col, 10);                              // cuff, the driver's colour
+  }
+};
+/** a lightning bolt (speed), 160x260 */
+export const fxBolt = (p: Pen) => { p.poly([[110, 6], [24, 146], [80, 146], [44, 254], [140, 104], [84, 104], [124, 6]], "#ffe14a", 11); };
+/** a position badge: a coloured disc with a big digit, 260x260 */
+export const fxNum = (p: Pen, n: string, col: string) => { p.ell(130, 130, 118, 118, col, 13); p.ell(130, 130, 92, 92, W, 0); txt(p, n, 130, 142, 150, col, 14); };

@@ -1,7 +1,7 @@
 # python3 runq.py [minutes] : renders the missing full-resolution frames shot by shot (pieces of 40 frames) and stops
 # cleanly when the time budget is spent, so that it can run as one tracked command under the 2 h limit. Resume-safe.
 import json, os, subprocess, sys, time
-D = "/home/user/f1"; OUT = f"{D}/out/full"; BUD = float(sys.argv[1]) * 60 if len(sys.argv) > 1 else 6000
+D = "/home/user/f1"; OUT = f"{D}/out/full2"; BUD = float(sys.argv[1]) * 60 if len(sys.argv) > 1 else 6000
 os.makedirs(OUT, exist_ok=True); t0 = time.time(); N = len([x for x in os.listdir(f"{D}/frames") if x.endswith(".json")])
 sets = [json.load(open(f"{D}/frames/{f:04d}.json"))["set"] for f in range(N)]
 runs = []; a = 0

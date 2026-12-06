@@ -1,7 +1,12 @@
 # "La recta": the same tarantella theme as the Maradona-hair reel (A minor, 6/8, one catchy loop) + SFX, ducked under the voice.
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR = 48000; FR = 944; TOTAL = FR / 30; N = int(TOTAL * SR)   # cue frames are final frames
+import json, glob
+FJ = [json.load(open(fp)) for fp in sorted(glob.glob("/home/user/f1/frames/*.json"))]
+# v2: the staging plays through a time warp (src/r/warp.ts); the cue frames below are frames of the first cut ("old"),
+# mapped to the reel's frames with the warp stored in each frame (fo); G() takes a frame of the reel itself.
+FO = np.array([J.get("fo", i) for i, J in enumerate(FJ)], float)
+SR = 48000; FR = len(FJ); TOTAL = FR / 30; N = int(TOTAL * SR)
 rng = np.random.default_rng(7)
 import sys
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "/home/user/f1/voice/voice.wav"; TAG = sys.argv[2] if len(sys.argv) > 2 else ""
@@ -15,7 +20,8 @@ def env(n, a, d): t = np.arange(n) / SR; return np.minimum(1, t / max(a, 1e-4)) 
 def at(buf, sig, t, g=1.0):
     i = int(t * SR); j = min(N, i + len(sig))
     if 0 <= i < N: buf[i:j] += g * sig[:j - i]
-F = lambda f: f / 30
+F = lambda f: float(np.interp(f, FO, np.arange(FR))) / 30 if f <= FO[-1] else (FR - 1 + f - FO[-1]) / 30
+G = lambda f: f / 30
 tt = np.arange(N) / SR
 semi = lambda k: 220.0 * 2 ** (k / 12)
 # ---------- instruments ----------
@@ -157,10 +163,8 @@ def flap(d=0.6): n = int(d * SR); t = np.arange(n) / SR; return bp(rng.standard_
 def gust(d=0.9): n = int(d * SR); t = np.arange(n) / SR; return bp(rng.standard_normal(n), 250, 1600) * np.sin(np.pi * t / d) ** 2 * (0.7 + 0.3 * np.sin(2 * np.pi * 3 * t)) * 0.5
 def sweep(d, f0, f1): n = int(d * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * t / d) / SR) * np.minimum(1, t / 0.02) * np.minimum(1, (d - t) / 0.05) * 0.18 + bp(rng.standard_normal(n), 1500, 6000) * 0.08
 # ---------- engines: from the staged frames (car speed, distance to the camera, doppler) ----------
-import json, glob
-FJ = [json.load(open(fp)) for fp in sorted(glob.glob("/home/user/f1/frames/*.json"))]
 def engine(k, g):
-    v = np.array([J["props"].get(k + "v", 0) for J in FJ]); fr = np.array([J["props"].get("frozen", 0) for J in FJ])
+    v = np.array([J["props"].get(k + "v", 0) for J in FJ]) * np.clip(np.gradient(FO), 0.3, 1.6); fr = np.array([J["props"].get("frozen", 0) for J in FJ])
     cp = np.array([J["cam"]["pos"] for J in FJ]); P = np.array([[J["props"][k + "x"], J["props"][k + "y"], 0.6] for J in FJ])
     d = np.linalg.norm(P - cp, axis=1); dd = np.gradient(d) * 30
     tf = np.arange(len(FJ)) / 30
@@ -188,7 +192,11 @@ at(sfx, whoosh(0.35, 300, 3000), F(102) - 5 / 30, 0.9)
 # names; the lap board; the stopwatch; the DRS flaps; wings; the passes
 at(sfx, ding(1318), F(104), 0.6); at(sfx, pop(), F(128), 0.7); at(sfx, sparkle(), F(130), 0.5); at(sfx, pop(), F(166), 0.7); at(sfx, sparkle(), F(168), 0.5)
 for f in range(214, 262, 8): at(sfx, clink((3800, 5200), 0.02), F(f), 0.6)
-for f in (278, 449, 690, 849): at(sfx, thud(140, 0.12), F(f), 0.5); at(sfx, whoosh(0.4, 600, 3600), F(f), 0.6)
+# v2: the speed button: pops up, the glove presses it (click + rising zap); the 1 / 2 badges
+for f in (305, 474, 679, 938): at(sfx, pop(), G(f), 0.6)
+for f in (354, 487, 948): at(sfx, thud(180, 0.05), G(f), 0.8); at(sfx, clink((2200, 3300), 0.03), G(f), 0.7); at(sfx, sweep(0.45, 400, 2400), G(f) + 0.03, 0.9); at(sfx, whoosh(0.4, 600, 3600), G(f) + 0.1, 0.6)
+for f in range(449, 481, 8): at(sfx, clink((3800, 5200), 0.02), G(f), 0.6)
+for f, hz in ((741, 988), (883, 1318), (916, 988)): at(sfx, ding(hz), G(f), 0.7); at(sfx, pop(), G(f), 0.5)
 for f in (304, 445, 860): at(sfx, flap(0.6), F(f), 0.7)
 for f in (300, 312, 465, 476, 856): at(sfx, shift(), F(f), 0.8)
 at(sfx, whoosh(0.5, 300, 2600), F(349), 0.9); at(sfx, pop(), F(351), 0.6); at(sfx, whoosh(0.5, 300, 2600), F(478), 0.9); at(sfx, pop(), F(480), 0.6)
@@ -202,7 +210,7 @@ at(sfx, ding(1318), F(649), 0.8); at(sfx, sparkle(), F(651), 0.6); at(sfx, whoos
 at(sfx, boing(), F(729), 0.5); at(sfx, boing(), F(737), 0.4); at(sfx, pop(), F(759), 0.6)
 at(sfx, sweep(0.3, 300, 1500), F(773), 0.8)
 # the line: Leo brakes more, Dani crosses first
-at(sfx, screech(0.8), F(780), 0.8); at(sfx, ding(1046), F(811), 0.9); at(sfx, clink((3800, 5200), 0.02), F(822), 0.6); at(sfx, clink((3800, 5200), 0.02), F(830), 0.6)
+at(sfx, screech(0.8), F(780), 0.8); at(sfx, ding(1046), F(811), 0.9); 
 # the end: Leo flies past and wins, braking
 at(sfx, whoosh(0.6, 300, 2600), F(870), 0.9); at(sfx, cheer(2.4), F(876), 1.2); at(sfx, sparkle(), F(877), 0.8); at(sfx, pop(), F(878), 0.7)
 at(sfx, screech(0.7), F(888), 0.6); at(sfx, bone(170, 0.8, -0.3), F(895), 0.4)

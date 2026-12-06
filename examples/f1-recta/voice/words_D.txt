@@ -1,0 +1,12 @@
+0 por:4 qué:10 pasa:15 esto:21 los:31 dos:37 frenan:42 en:52 plena:56 recta:64 y:76 gana:79 el:85 que:89 más:94 frena:99
+1 última:110 vuelta:121 leo:136 coche:149 amarillo:158 dani:174 coche:189 morado:198
+2 regla:210 si:227 vas:231 a:236 menos:239 de:246 un:250 segundo:254 del:264 de:269 delante:273 te:286 dejan:290 usar:298 un:305 botón:309 de:317 velocidad:321 extra:333
+3 leo:343 lo:349 aprieta:354 acelera:370
+4 y:385 adelanta:389
+5 ahora:404 es:412 dani:416 el:422 que:426 va:431 detrás:435 a:448 menos:451 de:459 un:463 segundo:467
+6 aprieta:479 el:491 botón:496 y:509 adelanta:512 otra:525 vez:533
+7 y:541 en:544 la:548 última:553 recta:562 los:573 dos:580 frenan:586
+8 espera:600 frenar:620 en:636 una:641 carrera:646
+9 verás:661 el:676 botón:681 se:689 reparte:694 en:705 esta:709 raya:717 si:728 la:733 pasas:737 segundo:745 es:760 tuyo:764 hasta:770 la:777 meta:781 por:792 eso:797 nadie:802 quiere:810 pasarla:819 primero:829
+10 leo:842 frena:850 más:860 dani:871 pasa:879 la:886 raya:890 primero:898
+11 leo:911 pasa:918 segundo:926 aprieta:944 el:955 botón:960 y:972 gana:976 frenando:988
