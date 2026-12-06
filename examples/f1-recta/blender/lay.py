@@ -1,0 +1,65 @@
+# python3 lay.py <out.jpg> <frames comma list> : quick 2D layout preview (no Blender): the cards of each frame pasted at
+# their projected place, the basket as a wire box, and the safe zone (8 % sides, 7 % top, 12 % bottom) as a red frame.
+import json, sys, math
+import numpy as np
+from PIL import Image, ImageDraw
+D = "/home/user/f1"; out = sys.argv[1]; frames = [int(v) for v in sys.argv[2].split(",")]
+TW, TH = 324, 576
+def norm(v): return v / (np.linalg.norm(v) or 1)
+tiles = []
+for f in frames:
+    J = json.load(open(f"{D}/frames/{f:04d}.json")); c = J["cam"]
+    pos = np.array(c["pos"], float); fw = norm(np.array(c["look"], float) - pos); rt = norm(np.cross(fw, [0, 0, 1])); up = np.cross(rt, fw)
+    tv = math.tan(math.radians(c["fov"]) / 2); th = tv * 9 / 16
+    def proj(q):
+        d = np.array(q, float) - pos; zc = max(0.05, d @ fw); return ((d @ rt) / (zc * th) * 0.5 + 0.5) * TW, (0.5 - (d @ up) / (zc * tv) * 0.5) * TH, zc
+    im = Image.new("RGB", (TW, TH), {"bahia": (150, 200, 240)}.get(J["set"], (200, 80, 50)))
+    dr = ImageDraw.Draw(im)
+    items = []
+    for cd in J["cards"]:
+        if cd.get("mode", "bill") == "flat": continue
+        cx_, cy_, cz = cd["x"], cd["y"], cd["z"]
+        if cd["kind"] == "fig":   # render.py pivots a figure about its sole: the card centre is 0.475 h up the rolled card
+            r = cd.get("roll") or 0.0; yaw = math.atan2(pos[0] - cx_, -(pos[1] - cy_)); k = 0.475 * cd["h"]
+            cx_, cy_, cz = cx_ - k * math.sin(r) * math.cos(yaw), cy_ - k * math.sin(r) * math.sin(yaw), cz + k * math.cos(r)
+        x, y, zc = proj((cx_, cy_, cz)); items.append((zc, x, y, cd))
+    P = J.get("props", {})
+    hz = proj((pos[0] + fw[0] * 2000, pos[1] + fw[1] * 2000, 0))[1]; dr.rectangle([0, hz, TW, TH], fill=(70, 150, 60))
+    def strip(x0, x1, y0, y1, col, z=0.0):   # a ground rectangle split into slabs (crude near-plane handling)
+        for k in range(40):
+            ya, yb = y0 + (y1 - y0) * k / 40, y0 + (y1 - y0) * (k + 1) / 40
+            pts = [proj((x0, ya, z)), proj((x1, ya, z)), proj((x1, yb, z)), proj((x0, yb, z))]
+            if min(p_[2] for p_ in pts) > 0.3: items.append((max(p_[2] for p_ in pts) + 1e4, 0, 0, ("poly", pts, col)))
+    strip(-37, -23, -700, 0, (90, 90, 96)); strip(23, 37, -500, 0, (90, 90, 96))
+    for k in range(24):   # the turn
+        a0, a1 = math.pi * k / 24, math.pi * (k + 1) / 24
+        pts = [proj((-r * math.cos(a), r * math.sin(a), 0)) for r, a in ((23, a0), (37, a0), (37, a1), (23, a1))]
+        if min(p_[2] for p_ in pts) > 0.3: items.append((max(p_[2] for p_ in pts) + 1e4, 0, 0, ("poly", pts, (90, 90, 96))))
+    strip(23, 37, -250.4, -249.6, (255, 230, 40)); strip(23, 37, -331.6, -330.4, (250, 250, 250)); strip(-37, -23, -120.4, -119.6, (255, 230, 40))
+    for k, col in (("L", (250, 210, 30)), ("D", (140, 60, 240))):
+        if k + "x" not in P: continue
+        cs, sn = math.cos(P[k + "yaw"]), math.sin(P[k + "yaw"])
+        W_ = lambda lx, ly, z: (P[k + "x"] + lx * cs - ly * sn, P[k + "y"] + lx * sn + ly * cs, z)
+        body = [(-0.95, -2.6), (0.95, -2.6), (0.95, 1.0), (0.4, 2.9), (-0.4, 2.9), (-0.95, 1.0)]
+        for poly, c2 in (([W_(x, y, 0.15) for x, y in body], (40, 40, 40)), ([W_(x, y, 0.6) for x, y in body], col), ([W_(-0.75, -2.5, 0.95), W_(0.75, -2.5, 0.95), W_(0.75, -2.2, 0.95), W_(-0.75, -2.2, 0.95)], col)):
+            pts = [proj(q) for q in poly]; items.append((float(np.mean([p_[2] for p_ in pts])), 0, 0, ("poly", pts, c2)))
+    for zc, x, y, cd in sorted(items, key=lambda t: -t[0]):
+        if isinstance(cd, tuple):
+            if min(p_[2] for p_ in cd[1]) > 0.06: dr.polygon([(p_[0], p_[1]) for p_ in cd[1]], fill=cd[2], outline=(20, 20, 20))
+            continue
+        if isinstance(cd, list):
+            poly = [(p[0], p[1]) for p in cd]
+            for a, b in [(0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7)]: dr.line([poly[a], poly[b]], fill=(120, 70, 20), width=3)
+            continue
+        hpx = cd["h"] / (zc * 2 * tv) * TH; wpx = hpx * cd["w"] / cd["h"]
+        if hpx < 2 or wpx < 2 or hpx > 4000: continue
+        ci = Image.open(f"{D}/cards/k/{cd['file']}.png").convert("RGBA").resize((max(1, int(wpx)), max(1, int(hpx))))
+        if cd.get("mirror"): ci = ci.transpose(Image.FLIP_LEFT_RIGHT)
+        if cd.get("roll"): ci = ci.rotate(math.degrees(cd["roll"]), expand=True)
+        im.paste(ci, (int(x - ci.width / 2), int(y - ci.height / 2)), ci)
+    dr = ImageDraw.Draw(im); dr.rectangle([TW * 0.08, TH * 0.07, TW * 0.92, TH * 0.88], outline=(230, 30, 30), width=1)
+    dr.text((4, 2), f"{J['id']}:{f}", fill=(255, 255, 0)); tiles.append(im)
+n = len(tiles); cols = min(n, 10); rows = (n + cols - 1) // cols
+sheet = Image.new("RGB", (cols * TW, rows * TH))
+for i, t in enumerate(tiles): sheet.paste(t, ((i % cols) * TW, (i // cols) * TH))
+sheet.save(out, quality=88); print(out, sheet.size)
