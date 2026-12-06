@@ -82,3 +82,12 @@ games at Jeddah" (2023-03-15).
   - engines driven by each car's speed and distance to the camera, with doppler;
   - gear shifts, tyre screeches at the braking, the crowd, DRS flap whooshes;
   - the pause thud and the play sweep, the stopwatch ticks and the finish cheer.
+
+## Final numbers
+
+- `f1_reel_es.mp4`: 31.5 s, 1080x1920, 30 fps, 944 frames, 29.2 MB.
+- Encode: 2-pass x264 at 7300 kb/s, BT.709, light unsharp mask, +6 % saturation.
+- Loudness -14.0 LUFS. True peak -1.5 dBFS in the mix, -1.3 dBFS after the AAC encode.
+- Render: Cycles 6 spp + OIDN, about 16-20 s per full-resolution frame, written as JPEG q97.
+- `preview.jpg` is a frame of the hook taken from the encode.
+- Checked on contact sheets of the rendered frames and of the encode. Not watched in motion and not listened to.
