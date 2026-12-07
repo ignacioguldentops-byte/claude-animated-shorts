@@ -187,16 +187,16 @@ export const stage = (_id: number, f: number): Frame => {
     if (f < 740) S.fig(JUEZ, 31, MARK.judge, { expr: ex([[552, "stern"], [640, "shock"], [654, "stern"], [772, "grin"]], "stern"), armL: "front", holdL: "pad", armR: f >= 640 && f < 700 ? "point" : "hang" });
     // the skis upright by Timo's right hand; a dashed cut line at "te cortan"; cut short at "¡tijeretazo!"
     const len = f < 772 ? 1 : lerp(1, 0.55, ramp(f, 772, 776)), cutLine = f >= 654 && f < 772 ? 0.55 : -1;
-    S.fx(`skis|${q(len, 40)}|${cutLine}`, 260, 1300, (p) => fxSkisUp(p, len, "#1fb456", "#ffcf1a", cutLine), [P[0] + 0.55, P[1] - 0.06, P[2] + 1.404], 0.52, 2.6, { emit: 0.6, lit: 0.5, shadow: true });
-    if (f >= 772) { const t = f - 772, cz = P[2] + 0.02 + 2.6 * 0.55 + 0.6 - 0.02 * t * t + 0.15 * t; if (cz > P[2] - 1) S.fx("cutp", 260, 1300, (p) => fxSkisUp(p, 0.45, "#1fb456", "#ffcf1a"), [P[0] + 0.55 + 0.09 * t, P[1] - 0.06, cz], 0.52, 2.6, { emit: 0.6, roll: 0.25 * t }); }
+    S.fx(`skis|${q(len, 40)}|${cutLine}|T`, 260, 1300, (p) => fxSkisUp(p, len, "#1fb456", "#ffcf1a", cutLine), [P[0] + 0.55, P[1] - 0.06, P[2] + 1.404], 0.52, 2.6, { emit: 0.6, lit: 0.5, shadow: true });
+    if (f >= 772) { const t = f - 772, cz = P[2] + 0.02 + 2.6 * 0.55 + 0.6 - 0.02 * t * t + 0.15 * t; if (cz > P[2] - 1) S.fx("cutp|T", 260, 1300, (p) => fxSkisUp(p, 0.45, "#1fb456", "#ffcf1a"), [P[0] + 0.55 + 0.09 * t, P[1] - 0.06, cz], 0.52, 2.6, { emit: 0.6, roll: 0.25 * t }); }
     // the needle: Timo weighed at "te pesan" (598): into the red
     needle = needleTo(f, 598, -100);
     if (f >= 640) { S.icon("alarm", 260, 260, fxAlarm, 0.5, 0.9, 0.45, 640, 700); if (f < 700 && f % 8 < 4) S.lights.push({ p: [DIAL[0], DIAL[1] - 0.6, DIAL[2]], c: "#ff2a2a", e: 60 }); }
     // the scissors: hovering over the cut line (654-700), then the snip at 772
     const scX = P[0] + 0.55, scZ = P[2] + 2.6 * 0.55 + 0.02;
-    if (f >= 654 && f < 700) { const s = pop(f, 654), o = 0.5 + 0.5 * Math.sin(f * 0.7); S.fx(`sc|${q(o, 6)}`, 520, 360, (p) => fxScissors(p, o), [scX + 0.12, P[1] - 0.3, scZ], 0.6 * s, 0.415 * s, { emit: 0.95, roll: -0.1 }); }
-    if (f >= 762 && f < 783) { const o = f < 772 ? 1 : 0; const s = pop(f, 762); S.fx(`sc|${o}`, 520, 360, (p) => fxScissors(p, o), [scX + 0.12, P[1] - 0.3, scZ], 0.66 * s, 0.457 * s, { emit: 0.95, roll: -0.1 });
-      S.impact([scX, P[1] - 0.35, scZ], 772, 0.9); }
+    if (f >= 654 && f < 700) { const s = pop(f, 654), o = 0.5 + 0.5 * Math.sin(f * 0.7); S.fx(`sc|${q(o, 6)}`, 520, 360, (p) => fxScissors(p, o), [scX - 0.08, P[1] - 0.3, scZ], 0.8 * s, 0.553 * s, { emit: 0.95, roll: -0.1 }); }
+    if (f >= 762 && f < 783) { const o = f < 772 ? 1 : 0; const s = pop(f, 762); S.fx(`sc|${o}`, 520, 360, (p) => fxScissors(p, o), [scX - 0.08, P[1] - 0.3, scZ], 0.86 * s, 0.595 * s, { emit: 0.95, roll: -0.1 });
+      S.impact([scX + 0.05, P[1] - 0.35, scZ], 772, 0.4); }
     // "con esquís cortos ... no vuelas": the no-flight pictogram
     if (f >= 700 && f < 734) S.icon(`nofly|${f < 720 ? 0 : q(Math.min(2, (f - 720) / 4), 4)}`, 520, 320, (p) => fxNoFly(p, f < 720 ? 0 : Math.min(2, (f - 720) / 4)), 0.0, 1.0, 0.55, 700, 734);
     if (f >= 736 && f < 772) { S.fx("bone", 300, 120, fxBone, [P[0] - 0.35, P[1] - 0.4, P[2] + 2.05], 0.4, 0.16, { roll: 0.3 }); }
@@ -218,7 +218,7 @@ export const stage = (_id: number, f: number): Frame => {
     S.fig(JUEZ, 31, MARK.judge, { expr: f >= 878 ? "grin" : "stern", armL: "front", holdL: "pad", armR: f >= 878 ? "up" : "hang" });
     needle = needleTo(f, 870, -2);
     if (f >= 878) S.icon("tick", 260, 260, fxTick, 0.5, 0.9, 0.42, 880, 905);
-    if (f >= 858) { S.fx("skis|1|-1", 260, 1300, (p) => fxSkisUp(p, 1, "#ff7a14", "#183070"), [SCALE[0] + 0.55, SCALE[1] - 0.06, SCALE[2] + 1.404], 0.52, 2.6, { emit: 0.6, lit: 0.5, shadow: true });
+    if (f >= 858) { S.fx("skis|1|-1|E", 260, 1300, (p) => fxSkisUp(p, 1, "#ff7a14", "#183070"), [SCALE[0] + 0.55, SCALE[1] - 0.06, SCALE[2] + 1.404], 0.52, 2.6, { emit: 0.6, lit: 0.5, shadow: true });
       if (f >= 895) S.sparkle([SCALE[0] + 0.55, SCALE[1] - 0.2, SCALE[2] + 1.6], 0.6, 5, 0.2); }
     if (f < 858) S.fx(`bocaP|${f < 834 ? 0 : 9}`, 520, 220, (p) => fxBoca(p, 0), [PLATE[0], PLATE[1] - 0.05, PLATE[2] + 0.06], f < 834 ? 0.34 : 0.0001, 0.144, { emit: 0.7, lit: 0.4, shadow: true });
   }

@@ -66,7 +66,7 @@ export const jumpAt = (f: number, j: Jump): JState => {
     return { p: [XT + u, 0, z], pose, ph: "fly", u };
   }
   if (j.crash) {   // face-plant: slides a few metres, skis everywhere
-    const t = f - j.tL, u = uL + 9 * (1 - Math.exp(-t / 6)), z = land(u);
+    const t = f - j.tL, u = uL + 9 * (1 - Math.exp(-t / 6)), z = land(u) + 0.5 * Math.min(1, t / 4);
     return { p: [XT + u, 0, z], pose: { ...POSE.crash, len, ski: landSlope(u) + 30 * Math.exp(-t / 5) * Math.sin(t), flail: t * 0.7, R: 112 - 10 * Math.exp(-t / 4) }, ph: "crash", u };
   }
   const G = j.glide ?? 30, t = f - j.tL, u = uL + 1.1 * G * (1 - Math.exp(-t / G)), z = land(u), sl = landSlope(u);

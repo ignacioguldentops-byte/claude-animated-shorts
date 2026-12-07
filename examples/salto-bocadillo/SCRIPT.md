@@ -136,3 +136,15 @@ Sources:
   - the tick bell, the final cheer.
 
 ## Final numbers
+
+- `salto_reel_es.mp4`: 33.0 s, 1080x1920, 30 fps, 990 frames, 28.7 MB.
+- Encode: 2-pass x264 at 6800 kb/s, BT.709, light unsharp mask, +6 % saturation.
+- Loudness -14.0 LUFS. True peak -1.5 dBFS in the mix, -1.2 dBFS after the AAC encode.
+- Render: Cycles 4 spp + OIDN, about 23 s per full-resolution frame, written as JPEG q97.
+- `preview.jpg` is a frame of the hook taken from the encode.
+- Checked with `safe.py`, the camera/tree check and contact sheets of the test renders, the full render and the encode.
+  Not watched in motion and not listened to.
+- Known flaws:
+  - The skis on the jumper cards cross the frame edges in places.
+  - Faces leave the safe zone for a few frames during the whip pans and Erik's walk to the scale.
+  - The upright skis at the scale go partly out of frame in the close-up on Timo.
