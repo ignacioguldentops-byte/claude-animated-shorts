@@ -114,4 +114,12 @@ games at Jeddah" (2023-03-15).
 
 ## Final numbers (v2)
 
-FINAL_NUMBERS
+- `f1_reel_es.mp4`: 34.8 s, 1080x1920, 30 fps, 1044 frames, 28.9 MB.
+- Encode: 2-pass x264 at 6500 kb/s, BT.709, light unsharp mask, +6 % saturation.
+- Loudness -14.0 LUFS. True peak -1.5 dBFS in the mix, -1.3 dBFS after the AAC encode.
+- Render: Cycles 6 spp + OIDN, about 16-20 s per full-resolution frame, written as JPEG q97.
+- `preview.jpg` is a frame of the hook ("¿Por qué pasa esto?") taken from the encode.
+- Checked with `safe.py`, `tools/camclear.py` and contact sheets of the test renders, the full render and the encode.
+  Not watched in motion and not listened to.
+- Known flaw: to fit the longer lines, the cars run at about 60 % speed during the rule ("Regla: ...") and the line
+  crossing plays in slow motion (about 30 %).
