@@ -37,7 +37,7 @@ export const BAR_S = 0.7;                                   // where the skis si
 // ---------------------------------------------------------------- the jumps
 export type Jump = { t0: number; tE: number; tL: number; d: number; len?: number; crash?: boolean; glide?: number };
 export const J = {
-  hook: { t0: 30, tE: 42, tL: 100, d: 185, glide: 40 } as Jump,       // the hook = Lars in his father's suit (seen whole at the end)
+  hook: { t0: 18, tE: 30, tL: 100, d: 185, glide: 40 } as Jump,       // the hook: Lars in his father's suit; at the take-off it blows up like a balloon
   b1: { t0: 198, tE: 210, tL: 266, d: 125, glide: 30 } as Jump,        // Bruno, a bit loose: "hace de ala"
   b2: { t0: 316, tE: 328, tL: 343, d: 138, glide: 30 } as Jump,        // Bruno, suit made bigger
   l1: { t0: 410, tE: 422, tL: 448, d: 150, glide: 30 } as Jump,        // Lars in his father's suit
@@ -67,6 +67,19 @@ export const jumpAt = (f: number, j: Jump): JState => {
   const pose: JPose = t < 8 ? { ...POSE.land, ski: sl, len } : mixPose({ ...POSE.land, ski: sl, len }, { ...POSE.glide, ski: sl, len }, (t - 8) / 10);
   pose.flap = f * 0.5;
   return { p: [XT + u, 0, z], pose, ph: t < 8 ? "land" : "glide", u };
+};
+// ---------------------------------------------------------------- the hook: the father's suit blows up into a balloon and the boy rises
+export const B_T0 = 30;
+const outBk = (x: number) => { const u = clamp01(x); const c = 1.70158; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; };
+export const balloonAt = (f: number) => {
+  const p0 = jumpAt(B_T0, J.hook).p, t = Math.max(0, f - B_T0) / 30, k = 0.15 + 0.85 * outBk((f - B_T0) / 12);
+  const p: V3 = [p0[0] + 7.5 * t + 1.5 * t * t, p0[1], p0[2] + 0.3 * t + 2.2 * t * t];
+  const c: V3 = [p[0], p[1], p[2] + (130 + 0.93 * (300 + 520 * k)) * 0.00216];
+  return { p, k, c };
+};
+const balloonCam = (f: number): Cam => {
+  const { c } = balloonAt(f), w = smooth((f - B_T0) / 18), D = lerp(8.2, 9.2, w);
+  return { pos: [c[0] - lerp(1.0, 2.4, w), c[1] - D, c[2] + lerp(0.9, -1.9, w)], look: [c[0] + 0.3, c[1], c[2] + lerp(0.35, 0.45, w)], fov: 46, roll: 0 };
 };
 // ---------------------------------------------------------------- how big the suits are (0 fitted .. 1 the father's .. 1.6 a tent)
 export const bagL = (f: number) => f < 83 ? 1 : f < 394 ? 0 : f < 461 ? 1 : f < 519 ? 1 + 0.3 * ramp(f, 468, 474) + 0.3 * ramp(f, 496, 502) : 1.6;
@@ -109,7 +122,10 @@ const cabCam = (x: number, d: number, fov: number, up = 1.45, lookZ = 1.22, side
 };
 export const SEGS: Seg[] = [
   // 0 hook: Lars on the bar in his father's huge suit, pushes off, the suit fills like a sail
-  { a: 0, cam: (f) => { const c = jumpCam(f, J.hook, 0.7); if (f < 30) { const t = f / 30; c.pos = [c.pos[0] - 0.3 + 0.5 * t, c.pos[1] + 0.6 - 0.4 * t, c.pos[2] + 0.05]; c.fov = 40 + 2 * t; } return c; } },
+  { a: 0, cam: (f) => {
+    const hc = (g: number) => { const c = jumpCam(g, J.hook, 0.7); if (g < 18) { const t = g / 18; c.pos = [c.pos[0] - 0.3 + 0.5 * t, c.pos[1] + 0.6 - 0.4 * t, c.pos[2] + 0.05]; c.fov = 40 + 2 * t; } return c; };
+    if (f < B_T0) return hc(f);
+    return balloonCam(f); } },
   // 1 names: both on the deck
   { a: 83, whip: 1, cam: (f) => { const t = (f - 83) / 108;
       return { pos: [lerp(-2.7, -3.6, smooth(t)), lerp(-7.4, -6.9, t), ZG + 1.55], look: [-3.15, -2.2, ZG + 1.15], fov: lerp(48, 43, smooth(t)), roll: 0 }; } },

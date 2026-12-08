@@ -2,7 +2,7 @@
 # PAUSE = silence after each clip (s): almost none.
 R = "+12%"
 T = [
- "¿Qué pasaría si un saltador salta con el traje de su padre?",                              # 0 hook
+ "¿Qué pasaría si un chaval salta con el puto traje de su padre?",                           # 0 hook
  "Mundial de saltos. Lars, traje rojo. Bruno, traje amarillo.",                              # 1
  "Si el traje te queda grande, hace de ala...",                                              # 2
  "...y con alas, vuelas más.",                                                                # 3

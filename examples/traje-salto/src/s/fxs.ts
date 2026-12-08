@@ -19,7 +19,7 @@ export type JPose = {
 const rad = (d: number) => (d * Math.PI) / 180;
 const SKI_L = 1020; // full ski, units (about 2.5 m)
 /** one ski: binding at (0,0), along +x, tip curled up; colours: top, edge */
-const skiShape = (p: Pen, L: number, top: string, stripe: string, k = 1) => {
+export const skiShape = (p: Pen, L: number, top: string, stripe: string, k = 1) => {
   const t = -0.42 * L, h = 0.58 * L, th = 26, r = 46;
   const pts: P2[] = [[t, -th * 0.5], [h - r * 1.6, -th * 0.5]];
   for (let i = 0; i <= 8; i++) { const a = Math.PI / 2 - (i / 8) * (Math.PI * 0.62); pts.push([h - r * 1.6 + r * 1.7 * Math.cos(a) * 0.9, -th * 0.5 - r + r * Math.sin(a) + 2]); }

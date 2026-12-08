@@ -176,9 +176,11 @@ crowd(0, 934, 0.5)
 for k in range(0, 934, 25): at(sfx, gust(1.2), F(k), 0.12)                     # mountain wind
 for f in (83, 191, 293, 331, 352, 428, 461, 519, 710, 746, 781): wsh(f)
 # the hook: Lars on the bar in his father's suit, the "?", the push, the suit fills like a sail
-at(sfx, pop(), F(6), 0.6); at(sfx, boing(), F(20), 0.35)
-at(sfx, whoosh(0.3, 500, 2500), F(30), 0.6); at(sfx, hiss(0.5), F(30), 0.9); at(sfx, whoosh(0.5, 300, 2400), F(42), 0.9)
-at(sfx, inflate(), F(44), 0.8); at(sfx, flap(1.3), F(46), 0.9); at(sfx, gust(1.2), F(46), 0.6); at(sfx, sparkle(), F(52), 0.5)
+# (2026-12-08) the suit blows up into a balloon at the take-off and the boy floats up: 999 m
+at(sfx, pop(), F(4), 0.6); at(sfx, whoosh(0.3, 500, 2500), F(18), 0.6); at(sfx, hiss(0.45), F(18), 0.9)
+at(sfx, inflate(), F(29), 1.0); at(sfx, boing(), F(31), 0.6); at(sfx, pop(), F(40), 0.7); at(sfx, pop(), F(48), 0.6)
+at(sfx, sweep(1.4, 500, 1700), F(34), 0.9); at(sfx, gust(1.6), F(34), 0.6); at(sfx, flap(1.4), F(36), 0.5)
+at(sfx, sparkle(), F(44), 0.5); at(sfx, ding(1568), F(57), 0.7); at(sfx, sparkle(), F(60), 0.4)
 # names
 at(sfx, pop(), F(116), 0.7); at(sfx, sparkle(), F(118), 0.5); at(sfx, pop(), F(153), 0.7); at(sfx, sparkle(), F(155), 0.5)
 # Bruno's first jump: the loose suit is a wing

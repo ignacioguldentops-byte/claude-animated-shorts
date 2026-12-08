@@ -7,9 +7,10 @@ import { fxImpact } from "./fx3";
 import { fxRosette } from "./fx5";
 import { fxPuff, fxStars } from "./toon";
 import { jumper, JPose, JC, SU, fxDistBoard, fxWind, fxTick } from "./fxs";
+import { balloonJumper, BC, FOOT } from "./fxb";
 import { fxNeedle, fxTape, fxPinch, fxOut, fxWasher } from "./fxt";
 import { LARS, BRUNO, OTRO, PAPA, PAPA_VEST, ABUELA, JUEZ, traje } from "./cast";
-import { V3, lerp, ramp, smooth, clamp01, camAt, Cam, J, Jump, jumpAt, JState, bagL, bagB, MARK, outP, CAB, CX } from "./story";
+import { V3, lerp, ramp, smooth, clamp01, camAt, Cam, J, Jump, balloonAt, B_T0, jumpAt, JState, bagL, bagB, MARK, outP, CAB, CX } from "./story";
 
 export type Card = {
   key: string; draw: (p: Pen) => void; cw: number; ch: number; // canvas design size (units), drawn at k px per unit
@@ -55,6 +56,11 @@ export class Stager {
     this.cards.push({ key: `J|${ckey(ch)}|${fkey(pose)}|${blink}|${hold ?? ""}`, draw: (p) => jumper(p, ch, pose, seed, blink, hold), cw: JC, ch: JC, kind: "fx",
       x: st.p[0], y: st.p[1], z: st.p[2], w: JC * SU, h: JC * SU, mode: "wall", yaw: 0, emit: 0.55, lit: 0.62, shadow: true });
   }
+  balloon(ch: Char, seed: number, p: V3, k: number, expr: Expr) {
+    const f = this.f, blink = lidAt(f, seed);
+    this.cards.push({ key: `B2|${f}|${q(k, 60)}|${expr}|${blink}`, draw: (pn) => balloonJumper(pn, ch, k, f / 30, expr, seed, blink, 8 - 6 * Math.sin(f / 7)), cw: BC, ch: BC, kind: "fx",
+      x: p[0], y: p[1], z: p[2] + (FOOT[1] - BC / 2) * SU, w: BC * SU, h: BC * SU, mode: "wall", yaw: 0, emit: 0.55, lit: 0.62, shadow: true });
+  }
   fx(key: string, cw: number, ch: number, draw: (p: Pen) => void, pos: V3, w: number, h: number, o: Partial<Card> = {}) {
     this.cards.push({ key, draw, cw, ch, kind: "fx", x: pos[0], y: pos[1], z: pos[2], w, h, mode: "bill", emit: 1, shadow: false, ...o });
   }
@@ -76,7 +82,7 @@ export class Stager {
 }
 
 /** keep the gag cards inside the safe zone (8 % sides, 7 % top, 12 % bottom): slide a card across the view (same depth) and shrink it if needed */
-const SKIP = /^(G\||J\||conf|flash|puff|impact|stars|wind|needle|tape)/;
+const SKIP = /^(G\||J\||B\d*\||conf|flash|puff|impact|stars|wind|needle|tape)/;
 const fitCards = (cam: Cam, cards: Card[]) => {
   const fw = norm([cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]]);
   const rt = norm([fw[1], -fw[0], 0]); const up: V3 = [rt[1] * fw[2] - rt[2] * fw[1], rt[2] * fw[0] - rt[0] * fw[2], rt[0] * fw[1] - rt[1] * fw[0]];
@@ -122,10 +128,20 @@ export const stage = (_id: number, f: number): Frame => {
 
   // ================================================================ 0 hook (0-82): Lars on the bar in his father's suit, pushes off, flies like a kite
   if (seg(0, 83)) {
-    const ph = jumpAt(f, J.hook).ph;
-    const st = jumpCard(sL(1), 5, J.hook, ph === "bar" ? { hands: "front", expr: f < 18 ? "nervous" : "grin" } : ph === "fly" ? { expr: "laugh" } : {});
-    S.icon("q", 200, 260, fxQ, 0.35, 0.95, 0.42, 6, 30);
-    if (ph === "fly") { S.sparkle([st.p[0], st.p[1] - 0.4, st.p[2] + 0.9], 1.0, 4, 0.25); wind(st, 52, 83); }
+    if (f < B_T0) {
+      const ph = jumpAt(f, J.hook).ph;
+      jumpCard(sL(1.4), 5, J.hook, ph === "bar" ? { hands: "front", expr: f < 10 ? "nervous" : "grin" } : {});
+      S.icon("q", 200, 260, fxQ, 0.35, 0.95, 0.42, 4, B_T0 - 2);
+    } else {
+      const b = balloonAt(f);
+      S.balloon(LARS, 5, b.p, b.k, f < B_T0 + 14 ? "shock" : "laugh");
+      S.puffs([b.c[0] - 1.3, b.c[1] - 0.6, b.c[2] - 0.2], B_T0, 1.1); S.puffs([b.c[0] + 1.3, b.c[1] - 0.6, b.c[2] + 0.1], B_T0 + 2, 1.0);
+      S.impact([b.c[0] + 0.9, b.c[1] - 0.5, b.c[2] + 0.6], B_T0 + 10, 0.7);
+      S.impact([b.c[0] - 1.0, b.c[1] - 0.5, b.c[2] - 0.3], B_T0 + 18, 0.6, "#ffffff");
+      if (f >= B_T0 + 14) S.sparkle([b.c[0], b.c[1] - 0.6, b.c[2]], 1.8, 5, 0.35);
+      wind({ p: [b.p[0] - 0.4, b.p[1], b.p[2] - 0.2] } as JState, B_T0 + 4, 83);
+      distBoard("999", 56, 83);
+    }
   }
   // ================================================================ 1 names (83-190): both on the deck, fitted suits
   if (seg(83, 191)) {

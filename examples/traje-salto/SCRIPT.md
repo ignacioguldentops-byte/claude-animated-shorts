@@ -15,7 +15,7 @@ My reading, not the user's words:
 
 ## Narration (es-ES-AlvaroNeural, +12 %)
 
-0. ¿Qué pasaría si un saltador salta con el traje de su padre?
+0. ¿Qué pasaría si un chaval salta con el puto traje de su padre?
 1. Mundial de saltos. Lars, traje rojo. Bruno, traje amarillo.
 2. Si el traje te queda grande, hace de ala...
 3. ...y con alas, vuelas más.
@@ -28,14 +28,16 @@ My reading, not the user's words:
 10. Lars vuela como nunca... y al medirle: ¡fuera!
 11. Y gana Bruno... porque su abuela le lavó el traje con agua caliente. Y encogió.
 
-The hook is a flash-forward. Lars sits on the bar in his father's huge suit, pushes off, and the suit fills like a sail.
-His whole jump is seen at line 10.
+The hook (v2, the user's order of 2026-12-08: "¿qué pasaría si un chaval salta con el puto traje de su padre? ... dale más gancho
+... que sea aún más surrealista lo del traje"): Lars sits on the bar in his father's huge suit; at the take-off the suit blows up
+into a giant red-and-blue balloon with a "5" on it, only his head, gloves and boots sticking out, and he floats up over the
+trees, laughing, while a board shows "999 m". It is the absurd "what if"; the real answer (disqualified) comes at "Verás:".
 
 ## What is seen
 
 | Frames | What happens |
 |---|---|
-| 0-82 | The hook: Lars in the huge suit on the bar ("?"), the in-run, the flight with the suit full of air, wind swirls. |
+| 0-82 | The hook: Lars in the huge suit on the bar ("?"), the in-run; at the take-off the suit blows up into a balloon (puffs, stitches popping) and he floats up past the trees; "999 m". |
 | 83-190 | Both jumpers on the start deck in fitted suits, with sparkles at their names. |
 | 191-292 | Bruno's jump in a slightly loose suit: the cloth balloons and the wind swirls under it. 125 m. |
 | 293-330 | At the sewing table (a sewing machine, bolts of cloth, a dress form), Bruno stitches; puff, the suit is bigger. |
@@ -82,6 +84,7 @@ Sources:
   - `tight`, a shrunk suit: bare forearms and ankles, a belly band.
 - `fxs.ts`: the jumper card gains `sailBag`, a bag of cloth round the body that balloons on the back in flight.
   - Its size is the suit's bagginess times the pose's `sail` value; `flap` makes the edge flutter.
+- `fxb.ts`: the hook's balloon suit (a wobbling ball of suit cloth with seams, a patch and the bib number; the head drawn 1.7x on top).
 - `fxt.ts`: the new gags:
   - needle and thread;
   - tape measure;
