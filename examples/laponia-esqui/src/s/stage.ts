@@ -170,7 +170,8 @@ export const stage = (_id: number, f: number): Frame => {
   }
   // ================================================================ 5 "si vas a pie por la nieve, te hundes hasta las rodillas" (308-379)
   if (seg(308, 380)) {
-    const x = 231 + 0.05 * (f - 308) + 0.25, sink = 0.56 * ramp(f, 318, 370);
+    const x = 231 + 0.05 * (f - 308) + 0.25, sink = 0.8 * ramp(f, 316, 366);
+    if (sink > 0.04) S.fx("snow|ring", 300, 260, (p) => fxSnow(p, 0.3), [x - 0.02, -22.3, ZV + 0.02], 0.95, 0.95 * 260 / 300, { emit: 0.9, lit: 0.2 });
     wade(SOLD[3], 23, x, -22, sink, { legs: "walk", phase: (f - 308) / 30, facing: 1, expr: ex([[308, "stern"], [334, "nervous"], [366, "shock"]], "stern"), sweat: ramp(f, 340, 366), armL: "front", armR: f >= 366 ? "up" : "front" });
     for (let k = 0; k < 3; k++) { const a = f - ((f - 308) % 15) - 15 * k; if (a >= 308) S.puffs([231.25 + 0.05 * (a - 308) + 0.1, -22.3, ZV + 0.12], a, 0.5); }
     S.bang([x + 0.35, -22.3, ZV + 1.9 - sink], 368, 0.45);
