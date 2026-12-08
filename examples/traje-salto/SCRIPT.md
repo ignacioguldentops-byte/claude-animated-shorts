@@ -116,8 +116,9 @@ These are the changes to the bocadillo set:
 
 ## Final file
 
-- `traje_reel_es.mp4`: 28.2 MB, 934 frames (31.13 s), H.264 2-pass at 7100k, BT.709 tags, AAC; loudness −14.0 LUFS.
-- `preview.jpg`: the frame at 28 s (the grandmother, Bruno with the "1" rosette, the washing-machine card).
+- `traje_reel_es.mp4` (v2, balloon hook): 27.9 MB, 934 frames (31.13 s), H.264 2-pass at 7100k, BT.709 tags, AAC; loudness −14.0 LUFS.
+- `preview.jpg`: the frame at 1.6 s (the father's suit blown up into a balloon round Lars).
+- Only frames 0-82 (the hook), the first voice line and the hook's sounds changed; frames 83-933 are the v1 render.
 
 Known flaws (seen on stills and contact sheets; the reel was not watched in motion or listened to before delivery):
 - On whip-pan frames, skis and raised arms cross the safe-zone margins for a few frames.
