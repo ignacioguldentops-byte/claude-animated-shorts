@@ -133,7 +133,7 @@ export const SEGS: Seg[] = [
     return { pos: [lerp(235.6, 236.4, w), -2.8, ground(236, -2.8) + 1.6], look: [242, -2.4, ZV + 1.15], fov: 50, roll: 0 }; } },
   // 10 "y los finlandeses bajan de noche, vestidos de blanco": night, tracking the white skiers under the aurora
   { a: 610, set: "laponia_n", whip: 1, cam: (f) => { const x = 192 + 0.78 * (f - 610) - 3.0 + 0.06 * (f - 610), y = laneY(x), gz = ground(x, y - 6.0);
-    return { pos: [x, y - 6.0, gz + 1.0], look: [x + 0.4, y, ground(x, y) + 2.3], fov: 54, roll: 0 }; } },
+    return { pos: [x, y - 6.0, gz + 1.35], look: [x + 0.4, y, ground(x, y) + 1.25], fov: 56, roll: 0 }; } },
   // 11 "Ponen focos... y bajan tan rápido que ni los ven": night at the gate, the searchlight sweeping
   { a: 668, set: "laponia_n", whip: -1, cam: (f) => { const w = smooth((f - 668) / 67);
     return { pos: [lerp(233.6, 234.2, w), lerp(-10.4, -9.8, w), ground(234, -10) + 1.7], look: [240.2, -0.8, ZV + 2.5], fov: 54, roll: 0 }; } },

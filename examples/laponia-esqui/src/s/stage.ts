@@ -209,7 +209,7 @@ export const stage = (_id: number, f: number): Frame => {
   // ================================================================ 11 "Ponen focos... y bajan tan rápido que ni los ven" (668-737)
   if (seg(668, 738)) {
     const t = (f - 678) / 14; spot = f >= 678 ? 1 : 0;
-    const tgt: V3 = [243.5 + 7 * Math.sin(t * 0.8), -9.5 + 5 * Math.cos(t * 0.55), ZV];
+    const tgt: V3 = [239.4 + 3.2 * Math.sin(t * 0.8), -3.2 + 2.6 * Math.cos(t * 0.55), ZV];
     if (spot) { spx = tgt[0]; spy = tgt[1]; beam([SPOT_TOWER[0] - 0.1, SPOT_TOWER[1] - 0.9, SPOT_TOWER[2] + 0.1], tgt); }
     if (f >= 678 && f < 682) S.lights.push({ p: [SPOT_TOWER[0], SPOT_TOWER[1] - 2, SPOT_TOWER[2]], c: "#fff6d0", e: 4000 });
     const lk = (P: V3) => (tgt[0] > P[0] ? 1 : -1) as 1 | -1; void lk;
@@ -238,9 +238,9 @@ export const stage = (_id: number, f: number): Frame => {
   if (seg(852, 885)) {
     const s = fritz2(f);
     if (!s.hit) { if (f >= 855) { S.skier(FRITZ, 11, s); streak(s, 2.0); spray((g) => fritz2(g), 855, 3, 1.1, 4); } }
-    else { const sl = 0.9 * ramp(f, 876, 884);
+    else { const sl = 0.35 * ramp(f, 877, 884);
       S.fx("splat", 760, 980, (p) => fxSplat(p, FRITZ, 11), [TRUCK_X - 0.03, -2.0, ZV + 1.65 - sl], 1.35, 1.74, { mode: "wall", yaw: Math.PI / 2, emit: 0.55, lit: 0.62 });
-      S.impact([TRUCK_X - 0.3, -2.4, ZV + 1.7], FR2_HIT, 1.6); S.stars([TRUCK_X - 0.3, -2.3, ZV + 2.6 - sl], FR2_HIT + 2, 1.0, true); S.puffs([TRUCK_X - 0.6, -2.4, ZV + 1.0], FR2_HIT, 1.8); }
+      S.impact([TRUCK_X - 0.3, -3.4, ZV + 2.3], FR2_HIT, 1.0); S.stars([TRUCK_X - 0.3, -2.1, ZV + 2.75 - sl], FR2_HIT + 2, 1.0, true); S.puffs([TRUCK_X - 0.6, -3.0, ZV + 0.35], FR2_HIT, 1.0); }
     S.fig(SOLD[2], 22, [261.2, 0.6, ZV], { expr: f >= FR2_HIT ? "shock" : "neutral", facing: 1, armL: f >= FR2_HIT ? "up" : "hang", armR: f >= FR2_HIT ? "up" : "mouth" });
     S.bang([261.4, 0.3, ZV + 2.2], FR2_HIT + 2, 0.4);
   }
