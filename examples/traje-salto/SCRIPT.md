@@ -110,3 +110,13 @@ These are the changes to the bocadillo set:
   - cloth flaps, inflating suits, stitches, the tape pulled out, the alarm buzz;
   - the washing-machine hum and splash;
   - cheers and bells.
+
+## Final file
+
+- `traje_reel_es.mp4`: 28.2 MB, 934 frames (31.13 s), H.264 2-pass at 7100k, BT.709 tags, AAC; loudness −14.0 LUFS.
+- `preview.jpg`: the frame at 28 s (the grandmother, Bruno with the "1" rosette, the washing-machine card).
+
+Known flaws (seen on stills and contact sheets; the reel was not watched in motion or listened to before delivery):
+- On whip-pan frames, skis and raised arms cross the safe-zone margins for a few frames.
+- In the names, dad and measuring shots, a raised arm sits 5-7 % from the side edge (the rule asks for 8 %).
+- The father's vest shot and the cabin shots are well lit but flatter than the hill shots.
