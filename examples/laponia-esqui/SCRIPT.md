@@ -67,4 +67,4 @@ My reading, not the user's words:
   `blender/runq.py <minutes>` renders all frames in resumable chunks (2 samples by day, 4 by night, OIDN denoiser).
 - `blender/safe.py` checks the safe zone (8 % sides, 7 % top, 12 % bottom).
 - `audio/mix_l.py` makes the tarantella music and SFX, normalised in two loudnorm passes to -14 LUFS.
-- `blender/assemble_y.py audio/mix.wav out/laponia_reel_es.mp4 7100k` assembles the mp4 (BT.709 tags, light unsharp mask).
+- `blender/assemble_y.py audio/mix.wav out/laponia_reel_es.mp4 6500k` assembles the mp4 (BT.709 tags, light unsharp mask).
