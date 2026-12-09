@@ -1,6 +1,6 @@
 # El fenómeno Mariko Aoki (why bookshops make some people need the toilet; the story is real, the gags are invented)
 
-`libreria_reel_es.mp4`: 34.3 s, 1080x1920, 30 fps, 1029 frames. The whole reel uses one new set (`blender/libro.py`, set
+`libreria_reel_es.mp4`: 34.3 s, 1080x1920, 30 fps, 1029 frames, 28.8 MB, -14.0 LUFS. The whole reel uses one new set (`blender/libro.py`, set
 `libro`) with three places: a Japanese bookshop, its street, and a magazine office. The camera never cuts: it uses whip
 pans where time or place jumps and smooth blends otherwise.
 
