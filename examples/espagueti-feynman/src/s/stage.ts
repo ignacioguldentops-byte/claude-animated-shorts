@@ -303,10 +303,10 @@ export const stage = (_id: number, f: number): Frame => {
   }
   // ================================================================ 15 "¿Y tú... los partes?" (725-780)
   if (f >= 725) {
-    const NF: V3 = [-0.08, 1.0, 0], NB: V3 = [0.46, 2.85, 0], hx = NB[0] + 0.27, hz = 1.56 + 0.03 * Math.sin(f * 1.3) + 0.08 * ramp(f, 762, 768);
+    const NF: V3 = [-0.14, 1.0, 0], NB: V3 = [0.58, 2.85, 0], hx = NB[0] + 0.2, hz = 1.56 + 0.03 * Math.sin(f * 1.3) + 0.08 * ramp(f, 762, 768);
     S.fig(NONNA, 2, NB, { expr: "stern", armL: "hang", handR: cp(NB, hx, hz) }); spoon(hx, 2.82, hz, 0.5, 0.1 * Math.sin(f * 1.3));
     if (f >= 764) { const k = pop(f, 764) * (1 + 0.1 * Math.sin(f * 0.9)); S.fx("anger", 200, 200, fxAnger, [NB[0] - 0.27, 2.8, 1.84], 0.16 * k, 0.16 * k); }
-    if (f < 759) { S.fig(NICO, 1, NF, { expr: "smile", armL: "hip", armR: "chin" }); S.q([NF[0] + 0.42, 0.95, 1.8], 727, 0.34, 759); }
+    if (f < 759) { S.fig(NICO, 1, NF, { expr: "smile", armL: "hip", armR: "chin" }); S.q([NF[0], 0.95, 2.07], 727, 0.28, 759); }
     else { const h = bendSnap(NF, 764, 800, { th0: 0.04, th1: 1.0 }); S.fig(NICO, 1, NF, { expr: "lick", ...h }); }
   }
   void SHRUG_L; void SHRUG_R; void TOTAL; void fxDust; void fxBang; void fxMedal; void lerp; void fxItaly;

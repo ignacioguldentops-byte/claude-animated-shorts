@@ -208,7 +208,8 @@ def snap(g=1.0):                       # dry spaghetti breaking: a sharp crack
     x = hp(rng.standard_normal(n), 2500) * np.exp(-t / 0.006) * 1.5 + bp(rng.standard_normal(n), 900, 3500) * np.exp(-t / 0.02) * 0.8 + np.sin(2 * np.pi * 1900 * t) * np.exp(-t / 0.01) * 0.6
     return x * 0.7 * g
 def creak(d, g=1.0): n = int(d * SR); t = np.arange(n) / SR; f = 260 + 520 * (t / d) ** 2; return lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 31 * t))), 2200) * np.minimum(1, t / 0.05) * (0.3 + 0.7 * t / d) * 0.16 * g
-for f in (80, 131, 282, 434, 528, 639): wsh(f)
+for f in (80, 131, 282, 639): wsh(f)
+at(sfx, sweep(0.22, 300, 1500), F(528), 0.6)      # the cut to the lab
 # 0 hook: Nico bends one... crack, three pieces; the crossed "2"
 at(sfx, creak(1.0), F(8), 0.8); at(sfx, snap(), F(40), 1.0); at(sfx, pop(), F(41), 0.5); at(sfx, tick(), F(52), 0.8); at(sfx, pop(), F(59), 0.7); at(sfx, buzz(0.3), F(60), 0.6)
 # 1 the physicist in despair; the medal

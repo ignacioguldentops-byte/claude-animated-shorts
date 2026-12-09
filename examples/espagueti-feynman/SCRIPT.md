@@ -1,6 +1,6 @@
 # El espagueti (why dry spaghetti almost never breaks in two; the physics is real, Nico and his grandmother are invented)
 
-`espagueti_reel_es.mp4`: 26.0 s, 1080x1920, 30 fps, 781 frames, __SIZE__ MB, -14.0 LUFS. One new set file
+`espagueti_reel_es.mp4`: 26.0 s, 1080x1920, 30 fps, 781 frames, 28.0 MB, -14.0 LUFS. One new set file
 (`blender/spag.py`, set `spag`) holds three places: an Italian grandmother's kitchen, the physicist's kitchen at night
 and a lab with a machine that twists and bends a spaghetti. The spaghetti is a real 3D object: 28 short links that
 `render.py` places on every frame, so it bends, snaps and whips in the set's own light.
@@ -59,8 +59,8 @@ What I did with it (my choices):
 | 323-374 | Hours go by: he snaps one every nine frames, the clock spins, the heaps grow and the camera pulls back over a floor covered in pieces. |
 | 375-394 | He gives up: dazed, stars over his head, a white flag. |
 | 395-433 | He sleeps on his feet among the heaps; the pages of a calendar tear off and stop at "2005". |
-| 434-527 | The slow replay ("CÁMARA LENTA") in front of a blue backdrop: two fists bend the spaghetti; first crack; a red spark and a yellow arrow ride the bend that runs along the right piece towards the fist ("¡LATIGAZO!"); second crack; the camera pulls back on the three pieces, tagged 1, 2, 3. |
-| 528-545 | Whip pan to the lab: two students behind their machine, and a light bulb. |
+| 434-527 | Cut with a crash zoom to the slow replay ("CÁMARA LENTA") in front of a blue backdrop: two fists bend the spaghetti; first crack; a red spark and a yellow arrow ride the bend that runs along the right piece towards the fist ("¡LATIGAZO!"); second crack; the camera pulls back on the three pieces, tagged 1, 2, 3. |
+| 528-545 | Cut to the lab: two students behind their machine, and a light bulb. |
 | 546-638 | Close on the machine: the crank turns almost a full turn (a yellow arc card), then the pink clamp slides in and the spaghetti bows down. At frame 614 it snaps in exactly two: a green "2" with a tick, confetti, the students cheer. |
 | 639-694 | Nico, proud, holds his two halves. His grandmother slides in behind him; an Italian flag pops over her; Nico starts to sweat. |
 | 695-724 | Crash zoom on the grandmother: a wooden spoon in her raised hand and a red anger mark. |

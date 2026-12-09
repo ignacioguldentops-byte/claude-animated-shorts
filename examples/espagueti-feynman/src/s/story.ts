@@ -39,9 +39,9 @@ const SEGS: Seg[] = [
   // 9 "La respuesta tardó años": he sleeps, the calendar flies
   { a: 395, cut: true, cam: (f) => { const w = ramp(f, 395, 433); return at(GXO, lerp(-0.4, -0.1, w), 1.5, GXO + 0.05, 2.9, 1.08, 44); } },
   // 10 "al partirse, el espagueti da un latigazo... y se vuelve a romper": the slow replay, close on the right half
-  { a: 434, whip: -1, cam: (f) => { const w = ramp(f, 444, 458) * (1 - ramp(f, 498, 512)); return shake(shake(at(lerp(0, 0.14, w), -1.25, 1.3, lerp(0, 0.14, w), 1.0, 1.22, lerp(37, 27, w)), f, 441, 6, 0.02), f, 500, 6, 0.02); } },
+  { a: 434, cut: true, cam: (f) => { const w = ramp(f, 444, 458) * (1 - ramp(f, 498, 512)), z = ramp(f, 434, 441); return shake(shake(at(lerp(0, 0.14, w), -1.25, 1.3, lerp(0, 0.14, w), 1.0, 1.22, lerp(lerp(48, 37, z), 27, w)), f, 441, 6, 0.02), f, 500, 6, 0.02); } },
   // 11 "¿El truco?": the lab, two students and their machine
-  { a: 528, whip: 1, cam: (f) => { const w = ramp(f, 528, 545); return at(LXO, lerp(-0.7, -0.4, w), 1.8, LXO, 2.6, 1.55, 46); } },
+  { a: 528, cut: true, cam: (f) => { const w = ramp(f, 528, 545); return at(LXO, lerp(-0.7, -0.4, w), 1.8, LXO, 2.6, 1.55, 46); } },
   // 12 "Retuércelo casi una vuelta y dóblalo despacio: se parte en dos": close on the machine
   { a: 546, cam: (f) => { const w = ramp(f, 614, 630); return shake(at(LXO + 0.05, -0.1, 1.85, LXO + 0.05, MY, 1.5, lerp(42, 44, w)), f, 614, 8, 0.04); } },
   // 13 "Aunque la abuela de Nico, italiana": Nico with his two halves, the grandmother behind him
