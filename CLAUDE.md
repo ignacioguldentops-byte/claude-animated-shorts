@@ -60,6 +60,18 @@ funcione". The user did not say what failed.
 `examples/tostada-mantequilla/` shorter (31 s), about something everybody has lived, with a real and surprising answer
 and one clear visual idea. I told the user this guess; the user has not confirmed it and has not yet judged the toast reel.)
 
+**Video last (user's order 2026-12-09):** "por xierto esto quiero que siempre me des el último vídeo no le des un eyecto lo
+último q me des quiero q sea el vídeo".
+(My reading, not the user's words: every time I deliver a reel, the video file is the last thing in my reply - any text
+goes first, then the mp4, and nothing after it. I do not know what "eyecto" means (perhaps "texto" or "proyecto"). I told
+the user this reading; the user has not confirmed it.)
+
+**Free topic after a market look (user's message 2026-12-09):** "Hazme uno de lo q quieras analiza el mercado y míralo".
+(My reading, not the user's words: a reel on a topic of my choice, chosen after looking at what works for short videos now.
+I made `examples/espagueti-feynman/`: 26 s, a hook the viewer can test at home, an ending that loops into the first shot
+and a closing question to invite comments. The market figures I used come from tool vendors' blogs, so they are rough. The
+user has not yet judged this reel.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.

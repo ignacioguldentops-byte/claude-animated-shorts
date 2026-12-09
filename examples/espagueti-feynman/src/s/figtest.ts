@@ -1,0 +1,26 @@
+import { Pen, figure } from "./toon";
+import { NICO, NONNA, GENIO, ANA, RAJ } from "./cast";
+import { fxArm, fxNum, fxNo2, fxYes2, fxMedal, thinkMedal, fxClock, fxFlag, fxWave, fxLabel, fxItaly, fxSteam, fxBulb, fxYear, fxAnger, fxSpoon, fxBoing, fxZzz } from "./fxp";
+import { fxThink } from "./props";
+import { fxTally } from "./fxk";
+import { fxName, fxArc } from "./fxo";
+(window as any).sheet = () => {
+  const cv = document.createElement("canvas"); cv.width = 2800; cv.height = 2000;
+  const g = cv.getContext("2d")!; g.fillStyle = "#6fa8c8"; g.fillRect(0, 0, cv.width, cv.height);
+  const F = (c: any, q: any, i: number, j: number) => { g.setTransform(0.6, 0, 0, 0.6, i * 330, j * 600); figure(new Pen(g), c, q); };
+  F(NICO, { expr: "lick", handL: [160, 512], handR: [440, 512], seed: 1 }, 0, 0); F(NICO, { expr: "shock", handL: [140, 500], handR: [460, 500], seed: 1 }, 1, 0);
+  F(NICO, { expr: "neutral", armL: "hang", armR: "chin", seed: 1 }, 2, 0); F(NICO, { expr: "stern", armL: "hip", handR: [480, 280], seed: 1 }, 3, 0);
+  F(NICO, { expr: "grin", handL: [190, 500], handR: [410, 500], seed: 1 }, 4, 0); F(NICO, { expr: "nervous", armL: "hip", armR: "chin", sweat: 1, seed: 1 }, 5, 0);
+  F(NONNA, { expr: "stern", armL: "hip", armR: "up", seed: 2 }, 6, 0); F(NONNA, { expr: "smile", armL: "hang", armR: "hang", seed: 2 }, 7, 0);
+  F(GENIO, { expr: "grin", handL: [160, 512], handR: [440, 512], seed: 3 }, 0, 1); F(GENIO, { expr: "pained", armL: [-150, -40, 30], armR: [150, -40, 30], seed: 3 }, 1, 1);
+  F(GENIO, { expr: "dazed", armL: "low", handR: [450, 300], seed: 3 }, 2, 1); F(GENIO, { expr: "relief", armL: "low", armR: "low", tilt: 0.2, headTilt: 0.3, seed: 3 }, 3, 1);
+  F(ANA, { expr: "grin", armL: "hang", armR: "point", seed: 4 }, 4, 1); F(RAJ, { expr: "laugh", armL: "up", armR: "up", seed: 5 }, 5, 1);
+  F(GENIO, { expr: "smile_closed", armL: "low", armR: "low", seed: 3 }, 6, 1); F(NONNA, { expr: "pained", armL: "hip", handR: [470, 330], seed: 2 }, 7, 1);
+  const X = (fn: (p: Pen) => void, x: number, y: number, s: number) => { g.setTransform(s, 0, 0, s, x, y); fn(new Pen(g)); };
+  X((p) => fxArm(p, NICO.skin, "#ff8a1a"), 20, 1210, 0.5); X((p) => fxNum(p, "1"), 200, 1220, 0.6); X((p) => fxNum(p, "3", "#e3262a"), 340, 1220, 0.6); X(fxNo2, 480, 1220, 0.6); X(fxYes2, 680, 1220, 0.6);
+  X(fxMedal, 880, 1210, 0.6); X((p) => fxThink(p, thinkMedal), 1080, 1210, 0.55); X((p) => fxClock(p, 3.3), 1440, 1220, 0.6); X((p) => fxFlag(p, 0.2), 1640, 1220, 0.6); X(fxWave, 1840, 1240, 0.6);
+  X((p) => fxLabel(p, "¡LATIGAZO!"), 2080, 1230, 0.6); X((p) => fxItaly(p, 0.2), 2520, 1230, 0.6);
+  X((p) => fxSteam(p, 0.2), 20, 1600, 0.6); X(fxBulb, 200, 1580, 0.6); X((p) => fxYear(p, "2005"), 380, 1560, 0.6); X((p) => fxYear(p, "", 0.6), 600, 1560, 0.6); X(fxAnger, 820, 1600, 0.6);
+  X(fxSpoon, 960, 1560, 0.6); X(fxBoing, 1080, 1600, 0.6); X((p) => fxZzz(p, 0.2), 1280, 1600, 0.6); X((p) => fxTally(p, 5), 1460, 1600, 0.6); X((p) => fxName(p, "NICO"), 1720, 1600, 0.6); X((p) => fxArc(p, 0.9, ""), 2020, 1560, 0.6);
+  return cv.toDataURL("image/png");
+};
