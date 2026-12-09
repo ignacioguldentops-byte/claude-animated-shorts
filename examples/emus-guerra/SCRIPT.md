@@ -1,6 +1,6 @@
 # La guerra de los emús (Australia, 1932: the army against the emus; the story is real, the gags are invented)
 
-`emus_reel_es.mp4`: 36.4 s, 1080x1920, 30 fps, 1093 frames. The whole reel uses one new set, a wheat farm in Western
+`emus_reel_es.mp4`: 36.4 s, 1080x1920, 30 fps, 1093 frames, 29.1 MB, -14.0 LUFS. The whole reel uses one new set, a wheat farm in Western
 Australia (`blender/emus.py`, set `emus`). The camera never cuts: it uses whip pans where time or place jumps and
 smooth blends otherwise.
 
@@ -96,6 +96,6 @@ Sources:
   - the army truck;
   - two trampled clearings (the lookout's and the hide behind the haystack).
 - `blender/render.py`, `blender/runq.py` (2 samples, OIDN denoiser), `blender/safe.py` (safe zone: 8 % sides, 7 % top,
-  12 % bottom) and `blender/assemble_y.py audio/mix.wav out/emus_reel_es.mp4 6500k`.
+  12 % bottom) and `blender/assemble_y.py audio/mix.wav out/emus_reel_es.mp4 6250k`.
 - `audio/mix_e.py`: the tarantella theme and the SFX (gun bursts, jam clank, phone bell, truck engine, emu honks and
   booming, a sad trombone), normalised in two loudnorm passes to -14 LUFS.
