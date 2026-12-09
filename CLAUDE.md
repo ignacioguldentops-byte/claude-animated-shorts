@@ -54,6 +54,12 @@ Detail "ha vuelto a bajar": "mucho más nivel de detalle, mayor calidad en los p
 35-40 s in all; realistic textured sets packed with props like the bar of the cochinillo reel, not plain coloured boxes;
 characters framed closer so faces and expressions read. I do not know whether "invented" is allowed beyond that reel.)
 
+**"Otro que funcione" (user's message 2026-12-09, after the bookshop reel `examples/libreria-mariko/`):** "Hazme otro q
+funcione". The user did not say what failed.
+(My reading, not the user's words: the bookshop reel ended on "nadie sabe por qué", so the viewer got no answer. I made
+`examples/tostada-mantequilla/` shorter (31 s), about something everybody has lived, with a real and surprising answer
+and one clear visual idea. I told the user this guess; the user has not confirmed it and has not yet judged the toast reel.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.

@@ -1,0 +1,23 @@
+import { Pen, figure } from "./toon";
+import { PACO, FISICO, K1, K2, K3 } from "./cast";
+import { fxCat, fxToastI, fxSplat, fxStamp, fxName, fxWeek, fxButterFace, fxStorm, fxArc, fxHeight, fxCount, fxRatio, thinkTable } from "./fxo";
+import { fxThink } from "./props";
+(window as any).sheet = () => {
+  const cv = document.createElement("canvas"); cv.width = 2800; cv.height = 2000;
+  const g = cv.getContext("2d")!; g.fillStyle = "#c8a070"; g.fillRect(0, 0, cv.width, cv.height);
+  const F = (c: any, q: any, i: number, j: number) => { g.setTransform(0.6, 0, 0, 0.6, i * 330, j * 600); figure(new Pen(g), c, q); };
+  F(PACO, { expr: "grin", armL: "hang", armR: "up", holdR: "cup", seed: 1 }, 0, 0); F(PACO, { expr: "shock", armL: "up", armR: "up", seed: 1 }, 1, 0);
+  F(PACO, { expr: "stern", armL: "point", armR: "hip", seed: 1 }, 2, 0); F(PACO, { expr: "stern", armL: "hip", armR: "point", seed: 1 }, 3, 0);
+  F(PACO, { legs: "sit", expr: "dazed", armL: "low", armR: "low", seed: 1 }, 4, 0); F(PACO, { expr: "neutral", armL: "hang", armR: "chin", seed: 1 }, 5, 0);
+  F(PACO, { expr: "pained", armL: [-60, 20, 30], armR: [150, 110, 40], seed: 1 }, 6, 0); F(PACO, { expr: "laugh", armL: "up", armR: "up", seed: 1 }, 7, 0);
+  F(FISICO, { expr: "smile", facing: -1, armL: "point", armR: "hip", seed: 2 }, 0, 1); F(FISICO, { expr: "grin", armL: "hang", armR: "up", holdR: "cup", seed: 2 }, 1, 1);
+  F(K1, { expr: "grin", armL: "front", armR: "front", seed: 3 }, 2, 1); F(K2, { expr: "laugh", armL: "up", armR: "up", seed: 4 }, 3, 1); F(K3, { expr: "shock", armL: "low", armR: "low", seed: 5 }, 4, 1);
+  F(PACO, { expr: "shock", legs: "run", phase: 0.2, armL: "up", armR: "up", seed: 1 }, 5, 1); F(PACO, { expr: "whistle", armL: "hang", armR: "mouth", seed: 1 }, 6, 1); F(PACO, { expr: "nervous", armL: [-150, -40, 30], armR: [150, -40, 30], seed: 1 }, 7, 1);
+  const X = (fn: (p: Pen) => void, x: number, y: number, s: number) => { g.setTransform(s, 0, 0, s, x, y); fn(new Pen(g)); };
+  for (let k = 0; k < 5; k++) X((p) => fxCat(p, k, 0.2, 0.5, 0), 20 + k * 270, 1220, 0.62);
+  X((p) => fxToastI(p, true), 1400, 1230, 0.8); X((p) => fxToastI(p, false), 1600, 1230, 0.8); X(fxSplat, 1800, 1230, 0.6); X((p) => fxStamp(p, "CULPABLE"), 2060, 1230, 0.6); X((p) => fxName(p, "PACO"), 2500, 1230, 0.6);
+  X((p) => fxWeek(p, 3), 20, 1540, 0.6); X((p) => fxButterFace(p), 500, 1540, 0.8); X((p) => fxStorm(p, true), 700, 1520, 0.6); X((p) => fxArc(p, 0.5, "½"), 980, 1520, 0.6); X((p) => fxArc(p, 1, "1"), 1250, 1520, 0.6);
+  X((p) => fxHeight(p, "75 cm"), 1520, 1520, 0.6); X((p) => fxHeight(p, "3 m"), 1720, 1520, 0.6); X((p) => fxCount(p, "TOSTADAS", "21.000"), 1920, 1520, 0.6); X((p) => fxCount(p, "NIÑOS", "1.000"), 2340, 1520, 0.6);
+  X((p) => fxRatio(p, 2), 20, 1760, 0.6); X((p) => fxRatio(p, 0), 520, 1760, 0.6); X((p) => fxThink(p, thinkTable), 1020, 1720, 0.55);
+  return cv.toDataURL("image/png");
+};
