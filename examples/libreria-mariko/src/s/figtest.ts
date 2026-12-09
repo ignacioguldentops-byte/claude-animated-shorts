@@ -1,0 +1,23 @@
+import { Pen, figure } from "./toon";
+import { MARIKO, LIBRERO, EDITOR, CIENT, Q1, Q2, Q3, Q4 } from "./cast";
+import { fxRumble, fxToilet, fxBookC, fxMag, fxPlaque, fxInk, fxWaft, fxTV, fxMeToo, fxTally, fxHeap, fxEnv, fxWhy, fxDown, fxBadge, fxHa } from "./fxk";
+(window as any).sheet = () => {
+  const cv = document.createElement("canvas"); cv.width = 2800; cv.height = 2000;
+  const g = cv.getContext("2d")!; g.fillStyle = "#c8a070"; g.fillRect(0, 0, cv.width, cv.height);
+  const F = (c: any, q: any, i: number, j: number) => { g.setTransform(0.6, 0, 0, 0.6, i * 330, j * 600); figure(new Pen(g), c, q); };
+  F(MARIKO, { expr: "smile", armL: "hang", armR: "wave", seed: 1 }, 0, 0); F(MARIKO, { expr: "shock", sweat: 1, armL: "low", armR: "low", seed: 1 }, 1, 0);
+  F(MARIKO, { expr: "relief", facing: -1, armL: "hang", armR: "mouth", holdR: "obook", seed: 1 }, 2, 0); F(MARIKO, { legs: "run", phase: 0.2, back: true, armL: "up", armR: "up", seed: 1 }, 3, 0);
+  F(MARIKO, { legs: "kneel", facing: -1, armL: "reach", armR: "hang", expr: "smile", seed: 1 }, 4, 0); F(MARIKO, { expr: "stern", facing: 1, armL: "front", armR: "front", holdL: "pad", holdR: "pen", seed: 1 }, 5, 0);
+  F(MARIKO, { expr: "nervous", armL: "mouth", armR: "mouth", sweat: 0.6, seed: 1 }, 6, 0); F(MARIKO, { expr: "grin", armL: "hip", armR: "point", seed: 1 }, 7, 0);
+  F(LIBRERO, { expr: "smile", armL: "hang", armR: "up", seed: 2 }, 0, 1); F(EDITOR, { expr: "laugh", armL: "hang", armR: "front", holdR: "letter", seed: 3 }, 1, 1);
+  F(EDITOR, { expr: "grin", armL: "hip", armR: "up", holdR: "mag", seed: 3 }, 2, 1); F(CIENT, { expr: "stern", armL: "front", armR: "front", holdL: "pad", holdR: "lens", seed: 4 }, 3, 1);
+  F(Q1, { expr: "pained", sweat: 1, seed: 5 }, 4, 1); F(Q2, { expr: "nervous", seed: 6 }, 5, 1); F(Q3, { expr: "shock", seed: 7 }, 6, 1); F(Q4, { expr: "pained", seed: 8 }, 7, 1);
+  F(MARIKO, { expr: "neutral", armL: "hang", armR: "chin", seed: 1 }, 0, 2); F(MARIKO, { legs: "run", phase: 0.1, facing: 1, expr: "shock", sweat: 1, armL: "front", armR: "low", seed: 1 }, 1, 2);
+  F(MARIKO, { legs: "walk", phase: 0.3, facing: -1, expr: "smile", holdR: "book", seed: 1 }, 2, 2);
+  const X = (fn: (p: Pen) => void, x: number, y: number, s: number) => { g.setTransform(s, 0, 0, s, x, y); fn(new Pen(g)); };
+  X((p) => fxRumble(p, 0.2), 1000, 1220, 0.6); X((p) => fxToilet(p), 1260, 1220, 0.6); X((p) => fxToilet(p, true), 1450, 1220, 0.6); X((p) => fxBookC(p), 1640, 1220, 0.6);
+  X((p) => fxMag(p, 0), 1790, 1220, 0.6); X((p) => fxMag(p, 1, 14, 0.4), 2110, 1220, 0.6); X((p) => fxInk(p), 2450, 1220, 0.6); X((p) => fxWaft(p, 0.3), 2600, 1220, 0.6);
+  X(fxPlaque, 1000, 1480, 0.5); X((p) => fxTV(p, CIENT, 0, 0.3), 1470, 1480, 0.5); X((p) => fxTV(p, CIENT, 1, 0.3), 1890, 1480, 0.5); X((p) => fxMeToo(p), 2310, 1480, 0.5); X((p) => fxMeToo(p, true, "#ffe6a8"), 2540, 1480, 0.5);
+  X((p) => fxTally(p, 3), 1000, 1780, 0.5); X(fxHeap, 1200, 1700, 0.4); X((p) => fxEnv(p, 1), 1580, 1860, 0.6); X(fxWhy, 2310, 1700, 0.5); X(fxDown, 1700, 1850, 0.4); X((p) => fxBadge(p, "29"), 1800, 1850, 0.45); X(fxHa, 1960, 1880, 0.5);
+  return cv.toDataURL("image/png");
+};
