@@ -1,6 +1,6 @@
 # La tostada y la mesa (why toast lands butter side down; the physics is real, Paco and his cat are invented)
 
-`tostada_reel_es.mp4`: 31.2 s, 1080x1920, 30 fps, 935 frames, size to be filled in after the render, -14.0 LUFS (audio). One new set file (`blender/tosta.py`,
+`tostada_reel_es.mp4`: 31.2 s, 1080x1920, 30 fps, 935 frames, 28.8 MB, -14.0 LUFS. One new set file (`blender/tosta.py`,
 set `tosta`) holds four places: Paco's kitchen, the physicist's study, a classroom and a garden with a three-metre table.
 The slice of toast is a real 3D object that `render.py` places on every frame, so it slides, tips, turns and lands in the
 set's own light.
