@@ -1,6 +1,6 @@
 # El folio (a deal parable: a million for folding a sheet of paper ten times; the arithmetic and the record are real, the deal is invented)
 
-`folio_reel_es.mp4`: 27.4 s, 1080x1920, 30 fps, 822 frames, -14 LUFS. The bar is the one of the cochinillo reel
+`folio_reel_es.mp4`: 27.4 s, 1080x1920, 30 fps, 822 frames, 29.19 MB (8300k video), -14.0 LUFS, BT.709; `preview.jpg`: eight frames. The bar is the one of the cochinillo reel
 (`examples/cochinillo-figo/`) with new loose props; three new sets (`blender/town.py`, `space.py`, `hall.py`) follow the
 paper tower out of the roof, into space and to the Moon, and show the school corridor of the record. The sheet, the paper
 tower, the briefcase, the tray and the giant toilet roll are real 3D objects that `render.py` places on every frame.
@@ -135,4 +135,4 @@ The scripts keep the paths of the working folder (`/home/user/folio`); change th
 5. Render: `blender/render.py <set> <outdir> "<frames>" 30 2` for tests, `blender/runq.py <minutes>` for the full frames.
    A loose prop is listed per frame as `[x, y, z, rx, ry, rz, sx, sy, sz, layers]`.
 6. Sound: `audio/mix_k.py` (the tarantella theme and the effects), then `loudnorm` to -14 LUFS.
-7. Assembly: `blender/assemble_y.py audio/mix.wav out/folio_reel_es.mp4 <bitrate>`.
+7. Assembly: `blender/assemble_y.py audio/mix.wav out/folio_reel_es.mp4 8300k` (29.19 MB).
