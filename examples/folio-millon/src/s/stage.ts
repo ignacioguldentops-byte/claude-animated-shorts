@@ -178,7 +178,7 @@ export const stage = (_id: number, f: number): Frame => {
     put("pa", c, [0, 0.35 + 0.05 * Math.sin(f * 0.5), 0], [0.3, 0.0015, 0.21], 1);
     S.fig(TONI, 1, P, { expr: "laugh", armR: "hip", handL: cp(P, c[0] - 0.02, c[2] - 0.02), tilt: 0.03 * Math.sin((f - 78) * 0.55) });
     ha([TONI_P[0], 1.9, 2.02], 98, 0.26);
-    S.icon("name", 460, 250, (p) => fxName(p, "TONI"), 0, 0.42, 0.17, 80, 133, 1.5);
+    S.icon("name", 460, 250, (p) => fxName(p, "TONI"), 0, 0.31, 0.125, 80, 133, 1.1);   // (nearer than the pendant lamp over the counter)
   }
   // ================================================================ 3 "una, dos, tres... y a la séptima" (133-183): he folds
   if (seg(133, 184)) {
@@ -296,7 +296,7 @@ export const stage = (_id: number, f: number): Frame => {
     const P: V3 = [TONI_P[0] + 0.17, TONI_P[1], TONI_P[2]];
     if (!sad) { S.fig(TONI, 1, P, { expr: f < 700 ? "grin" : "laugh", handL: cp(P, -0.12, 1.52), armR: "up" });
       S.sparkle([rc[0], rc[1] - 0.3, rc[2] + 0.05], 0.22, 5, 0.08);
-      S.icon("million", 760, 220, fxMillion, 0, 0.42, 0.11, 688, 713, 1.5); }
+      S.icon("million", 760, 220, fxMillion, 0, 0.31, 0.08, 688, 713, 1.1); }
     else S.fig(TONI, 1, P, { expr: f < 770 ? "shock" : "pained", armL: "hang", armR: "hang", tilt: 0.05, headTilt: 0.12, sweat: 1 });
   }
   // ================================================================ 17 "Pero el trato decía" (713-743)  /  18 "este folio" (744-762)
