@@ -72,6 +72,19 @@ I made `examples/espagueti-feynman/`: 26 s, a hook the viewer can test at home, 
 and a closing question to invite comments. The market figures I used come from tool vendors' blogs, so they are rough. The
 user has not yet judged this reel.)
 
+**"No está triunfando" (user's message 2026-12-10, after the spaghetti reel):** "Macho, este tipo no está triunfando ...
+Necesitamos que este vídeo que subamos a millones de visitas. Dale, haz lo que sea en la cuenta, como si puedes, no sé, lo
+que sea. Dale."
+(My reading, not the user's words: the recent reels are not getting views and the next one must be a hit. The user did not
+say which reels, which platform or how many views. I cannot act on the account: no connector for it exists in the session
+(only Gmail, Calendar and Drive), and I do not know its name. What I measured that day, from the public Shorts pages of the
+two channels of the user's reference shorts: "Un Minuto de Porqués" (invented parables with an impossible task or a deal:
+"Lo condenaron a...", "Le ofrecieron un millón por...") had 22 of its last 48 shorts over a million views, the best 4.9 M;
+on "Bookshelf" the hits were stories and riddles (5.6 M, 2.1 M, 1.8 M, 1 M) and the "why does this everyday thing happen"
+shorts were its weakest (3 K to 41 K) - the family of my toast and spaghetti reels. Two channels only, and I have not seen
+the user's own figures. So `examples/folio-millon/` is a deal parable in the bar of the cochinillo reel: "Si doblas este
+folio diez veces, te doy un millón". I told the user this; the user has not yet judged that reel.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
