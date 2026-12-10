@@ -164,12 +164,12 @@ export const stage = (_id: number, f: number): Frame => {
   }
   // ================================================================ 1 "te doy un millón" (55-77): the briefcase opens
   if (seg(55, 78)) {
-    const th = 2.6 * Math.min(1.04, outB((f - 56) / 7)) * (f < 56 ? 0 : 1);
+    const th = 2.85 * Math.min(1.03, outB((f - 56) / 7)) * (f < 56 ? 0 : 1);
     briefcase(th);
     S.fig(RICO, 2, RICO_P, { expr: "grin", armL: [-36, 10], armR: [36, 10] });
     S.impact([CASE[0], CASE[1], CASE[2] + 0.22], 58, 0.3);
     if (f >= 60) S.sparkle([CASE[0], CASE[1] + 0.1, CASE[2] + 0.2], 0.2, 5, 0.09);
-    S.icon("million", 760, 220, fxMillion, 0, 0.0, 0.15, 64, 78, 1.25);
+    S.icon("million", 760, 220, fxMillion, 0, -0.05, 0.15, 64, 78, 1.25);
   }
   // ================================================================ 2 "Toni, el camarero, se ríe" (78-132)
   if (seg(78, 133)) {
