@@ -141,7 +141,22 @@ the weights are not in the repository and must be fetched again in a new session
 reference: 0.77 for the converted lines, against 0.32 for the piggy-bank voice and 0.76 between the two halves of the
 reference itself - by the model's own encoder, and I cannot hear it. The permission is the user's statement; I have not seen
 it, and it has to cover the person whose voice it is. The ElevenLabs key saved on the environment is rejected as invalid and
-is not used. I do not know what "de ojo" means. The user has not yet judged this sketch.)
+is not used. I do not know what "de ojo" means. The user judged this sketch the same day: see the next note.)
+
+**Fourth test of the 2D sketch: film-like shots, another story, a closer voice (user's feedback 2026-12-11, on the alien
+sketch):** "La voz todavía no me encanta. Prueba con otra historia. Y los fondos son más, es decir, si te fijas en los
+planos, de repente ahí alumbra la cara ... está más grabado como una película en la que alumbra la cara, luego sube el plano
+y alumbra una mano. Va cambiando los planos ... prueba a cambiar los planos, está con otra historia. Y otra voz, la voz
+tampoco está muy clavada a la otra."
+(My reading, not the user's words: framing changes on every beat - close-ups, inserts, over-the-shoulder, low angle, wide -
+and light picks out one subject per shot (a face, then a hand as the shot moves up); backgrounds packed with colourful
+detail. `examples/espejo-lunes/` (a man, his reflection, a swap to escape Mondays) is made this way and is the folder to
+start the next sketch from: it adds `src/light.js` (a light map multiplied over each frame), a back view and a mirrored
+variant of the rig, and a busy bathroom set. Voice: the conversion reference is now only the clean speech stretches of the
+user's recording (the recording is a streamer's reaction clip of a dubbed cartoon, with laughter over it), no effect on any
+character, a few lines moved to the reference's register with Praat PSOLA; similarity 0.81 against 0.77 before, by the
+model's own encoder. The acting still comes from the stock voice; I cannot hear the result. The user has not yet judged
+this sketch.)
 
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
