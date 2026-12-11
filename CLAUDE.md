@@ -169,6 +169,16 @@ one-syllable line (which the model fails on) keeps a converted take. Start the n
 `examples/espejo-lunes/voice/` (`clone/tts_clone.py`, `clone/select_takes.py`, `post_tts.py`). I cannot hear the result;
 the user has not yet judged version 2. A longer clean sample of the same voice would probably help most.)
 
+**Scheduling and the next sketch (user's message 2026-12-11, after the mirror sketch v2):** "Programa este oara Malana
+Programar este que acabas de hacer para mañana en los 3 canales y haz otro nuevo. Dale, adelante."
+(My reading, not the user's words: schedule the mirror reel for tomorrow on the user's three channels - I assume YouTube,
+TikTok and Instagram; the user did not name them - and make a new sketch. I cannot schedule: the session has no connector
+for those platforms (only Gmail, Calendar and Drive). I showed the Buffer and Metricool connectors and wrote ready-to-paste
+titles, descriptions and hashtags in `examples/mando-pilas/PUBLICAR.md`. The new sketch is `examples/mando-pilas/` (a
+golden remote that pauses, rewinds and fast-forwards; the battery dies), made like the mirror sketch v2 and the folder to
+start the next one from: it adds the living-room set `src/salon.js`, the cat, the aged face and the beard in `man.js`,
+and `voice/old.py` for an older voice. The user has not yet judged it.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
