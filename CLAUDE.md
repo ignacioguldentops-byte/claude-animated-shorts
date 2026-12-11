@@ -119,8 +119,29 @@ track, tone stubble, hair cap with its line, arms with an elbow from the outline
 with shaded "realistic" props on a flat room (`src/set.js`); start new sketches from that folder. The voice was NOT
 cloned: it is a real actor's voice, I have no permission and no cloning tool here; I told the user and matched its measured
 pitch (median 222 Hz, range 157-296 Hz) with `es-ES-AlvaroNeural` raised to median 216 Hz. This departs from the "+12 %
-only" rule below for this style only. I cannot hear the result. The user has not yet judged the piggy-bank sketch, nor
-said whether matching instead of cloning is acceptable.)
+only" rule below for this style only. I cannot hear the result. The user judged this sketch the same day: see the next
+note - the character was liked, the story and the matched voice were not.)
+
+**Third test of the 2D sketch: a funny story with effects, the voice cloned (user's feedback 2026-12-11, on the piggy-bank
+sketch):** "esa historia es una mierda, pues tipo la de la mano. La de la mano es como una historia graciosa en la que pasa
+algo, en lo que luego la mano tiene como efectos especiales. El personaje está ya muy bien hecho, me encanta cómo se mueven
+los brazos, cómo hace todo, pero la historia debe ser más interesante. Por ejemplo, una historia de uno que va mirando al
+cielo y de repente le aparece un extraterrestre ... y la voz es una mierda, la voz no se parece en nada a la que te he
+pasado. Usa cualquier página, cualquier CapCut, lo que necesites para clonar la misma voz. Tenemos permiso del autor del
+vídeo, así que podemos clonar la voz." Asked about a paid cloning service: "No uso ninguna herramienta investígala tu con
+cual puedo hacerlo si. Q sea de ojo no quiero pagar".
+(My reading, not the user's words: the rig of `man.js` stays as it is; sketches of this kind tell a comic story in which
+something happens and an object does something spectacular, not a sentimental one; the reference voice is cloned with a
+free tool. `examples/regalo-ovni/` is made this way - a man, a visitor, a gift with a red button - and is the folder to
+start the next sketch from: it has the visitor variant of the rig, the night set, the props, and the voice pipeline. The
+clone is speech-to-speech conversion with Chatterbox's S3Gen (MIT, free, local, weights from Hugging Face; the user approved
+adding `huggingface.co` and `us.aws.cdn.hf.co` to the environment "Nuevo reel"): stock-voice takes give words and timing,
+`voice/clone/convert.py` puts the reference voice on them; the model's provenance watermark stays on; the reference clip and
+the weights are not in the repository and must be fetched again in a new session. Measured speaker similarity with the
+reference: 0.77 for the converted lines, against 0.32 for the piggy-bank voice and 0.76 between the two halves of the
+reference itself - by the model's own encoder, and I cannot hear it. The permission is the user's statement; I have not seen
+it, and it has to cover the person whose voice it is. The ElevenLabs key saved on the environment is rejected as invalid and
+is not used. I do not know what "de ojo" means. The user has not yet judged this sketch.)
 
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
