@@ -85,6 +85,24 @@ shorts were its weakest (3 K to 41 K) - the family of my toast and spaghetti ree
 the user's own figures. So `examples/folio-millon/` is a deal parable in the bar of the cochinillo reel: "Si doblas este
 folio diez veces, te doy un millón". I told the user this; the user has not yet judged that reel.)
 
+**"Una cosa nueva": 2D dialogue sketch (user's order 2026-12-11):** after sending the short
+https://youtube.com/shorts/kSFkuaSSfc0 and a screen recording of it ("analiza ... la parte de abajo del vídeo"), the user
+wrote: "Estamos probando una cosa nueva ... un vídeo acerca de una temática que analices ... que está triunfando en canales
+pequeños ... que tengan muchas visitas, pero que tengan pocos vídeos, y que la hagas con este nuevo estilo, y este nuevo
+estilo de voz, y este nuevo todo". On the first test stills the user said: "no se parece mucho a lo que te pasé ... necesito
+que analices dos frames concretos y repliques exactamente el estilo de animación. O sea, no que se parezca al personaje
+porque tenga barba ... sino ... mismo grosor de la cabeza, mismo grosor de los brazos, mismo estilo de los brazos, todo
+igual."
+(My reading, not the user's words: the style of the reference's cartoon is to be matched in its construction, not its
+character. Measured on two frames of the recording: black line of 4.5-5 % of the head width on head, body and limbs; arms
+and legs are plain black lines without sleeves or drawn hands; body about 75 % as wide as the head; no ears or nose; solid
+black eyes and mouth; thin brows; thin, softer lines in the background. "Nuevo estilo de voz" I took as acted character
+dialogue with several voices instead of the narrator. `examples/mosca-aeropuerto/` is made this way: a 2D canvas engine
+(`src/char.js`, `src/bg.js`, `src/show.js`), no Blender; start new sketches of this kind from it. The theme came from public
+YouTube pages that day: "Weird Little Facts", 55 videos, 19 of 47 listed Shorts over a million views, all of the family "did
+something absurd on purpose... and was right". I do not know whether this style replaces the 3D look for every reel or is a
+test beside it; the user has not yet judged the finished reel, and I could not listen to the voices.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
