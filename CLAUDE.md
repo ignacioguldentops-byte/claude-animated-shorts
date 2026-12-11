@@ -155,8 +155,19 @@ start the next sketch from: it adds `src/light.js` (a light map multiplied over 
 variant of the rig, and a busy bathroom set. Voice: the conversion reference is now only the clean speech stretches of the
 user's recording (the recording is a streamer's reaction clip of a dubbed cartoon, with laughter over it), no effect on any
 character, a few lines moved to the reference's register with Praat PSOLA; similarity 0.81 against 0.77 before, by the
-model's own encoder. The acting still comes from the stock voice; I cannot hear the result. The user has not yet judged
-this sketch.)
+model's own encoder. The acting still comes from the stock voice; I cannot hear the result. The user judged the voice the
+same day: see the next note.)
+
+**The voice, again (user's message 2026-12-11, on the mirror sketch):** "La vo mo es igual!" (the voice is still not the
+same).
+(My reading, not the user's words: converting a stock voice copies the timbre but keeps the stock acting, and that is what
+is heard as "not the same"; the encoder's similarity number (0.81) did not catch it. In `examples/espejo-lunes/` version 2
+the lines are spoken directly in the reference voice by Chatterbox Multilingual zero-shot text-to-speech (MIT, local,
+Spanish; weights from Hugging Face, not in the repository), so rhythm and intonation come from the reference too; several
+takes per line, Whisper small checks that each says the script, the model's junk tails are cut, and a scream or a
+one-syllable line (which the model fails on) keeps a converted take. Start the next sketch's voice from
+`examples/espejo-lunes/voice/` (`clone/tts_clone.py`, `clone/select_takes.py`, `post_tts.py`). I cannot hear the result;
+the user has not yet judged version 2. A longer clean sample of the same voice would probably help most.)
 
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
