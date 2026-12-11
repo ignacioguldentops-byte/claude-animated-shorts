@@ -103,6 +103,25 @@ YouTube pages that day: "Weird Little Facts", 55 videos, 19 of 47 listed Shorts 
 something absurd on purpose... and was right". I do not know whether this style replaces the 3D look for every reel or is a
 test beside it; the user has not yet judged the finished reel, and I could not listen to the voices.)
 
+**Second test of the 2D sketch: big head, no music, a character's story (user's feedback 2026-12-11, on the fly reel):**
+"si te fijas no lleva música por detrás. Analiza la voz que tiene el vídeo que te pasé. Cópiala igual ... clónala igual ...
+es menos fluida ... un hombre muy cabezón. Los nuestros son bastante poco cabezones ... Los ojos circulares negros. La boca
+que se mueva, pero circular negra. La barbita ... como otro cambio de color [no puntos]. El pelo ... bien pegado a la
+cabeza ... La ropa ... bien incrustada al cuerpo ... [los brazos] solo suben o bajan ... Quiero que se muevan de manera
+realista ... salir en la unión de la cabeza y el cuerpo ... por el contorno ... el mismo grosor del cuerpo y de la cabeza
+... las cejas ... muy finitas ... cambia de expresión, pero no por frame, sino que va cambiando a nivel real ... llora y le
+sale azul de los ojos ... un objeto que sea bastante realista ... ya no debes estar buscando datos curiosos, debes hacerme
+una historia buena ... una historia del personajillo este, pues su historia ... Igual que el vídeo."
+(My reading, not the user's words: for sketches of this kind there is no music at all (voice and effects only); the story
+is an invented, original one about the character, not a curious fact; the character is the big-headed rig of
+`examples/cerdito-hucha/src/man.js` (pure black line of one weight, round black eyes, black mouth driven by the voice
+track, tone stubble, hair cap with its line, arms with an elbow from the outline, every face value on an eased track),
+with shaded "realistic" props on a flat room (`src/set.js`); start new sketches from that folder. The voice was NOT
+cloned: it is a real actor's voice, I have no permission and no cloning tool here; I told the user and matched its measured
+pitch (median 222 Hz, range 157-296 Hz) with `es-ES-AlvaroNeural` raised to median 216 Hz. This departs from the "+12 %
+only" rule below for this style only. I cannot hear the result. The user has not yet judged the piggy-bank sketch, nor
+said whether matching instead of cloning is acceptable.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
