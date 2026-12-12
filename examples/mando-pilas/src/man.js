@@ -111,13 +111,23 @@ export const figure = (c, q = {}) => {
   // old age (the fast-forward gag): forehead lines and a long beard drawn on purpose - a clean shape with its line and a few strands
   if (q.old) { ctx.globalAlpha = clamp(q.old * 2); const f2 = face * 26; [[-44, -60], [-36, -44]].forEach(([dx, yy], i) => { ctx.beginPath(); ctx.moveTo(f2 + dx, yy); ctx.quadraticCurveTo(f2, yy - 7, f2 - dx, yy); stroke(K, 3.2); });
     [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(f2 + sd * 64, 18); ctx.quadraticCurveTo(f2 + sd * 76, 30, f2 + sd * 70, 44); stroke(alpha(K, 0.55), 3); }); ctx.globalAlpha = 1; }
-  if (q.beard) { const L = q.beard * 150, f2 = face * 24, sw = Math.sin((q.tt ?? 0) * 2.2) * 4 * q.beard;
-    // a pointed beard that starts under the cheekbones, leaves the mouth free and ends in a soft wavy tip
-    const bp = [[-100 + f2 * 0.4, 34], [-98 + f2 * 0.5, 84], [-78 + f2 * 0.8, 96 + L * 0.35], [-52 + f2 + sw * 0.4, 110 + L * 0.7], [-22 + f2 + sw * 0.8, 118 + L * 0.9], [f2 * 1.1 + sw, 128 + L], [22 + f2 + sw * 0.8, 118 + L * 0.9], [52 + f2 + sw * 0.4, 110 + L * 0.7], [78 + f2 * 0.8, 96 + L * 0.35], [98 + f2 * 0.5, 84], [100 + f2 * 0.4, 34],
-      [74 + f2, 52], [44 + f2, 88], [f2, 98], [-44 + f2, 88], [-74 + f2, 52]];
-    ctx.globalAlpha = clamp(q.beard * 4); S(bp, true, 0.42); ctx.fillStyle = (() => { const g = ctx.createLinearGradient(-110, 0, 110, 0); g.addColorStop(0, "#dcdcea"); g.addColorStop(0.45, "#ffffff"); g.addColorStop(1, "#c9c9dc"); return g; })(); ctx.fill();
-    clipTo(() => S(bp, true, 0.42), () => { [-60, -30, 0, 30, 60].forEach((x0) => { ctx.beginPath(); ctx.moveTo(f2 + x0 * 1.1, 96 + Math.abs(x0) * -0.3); ctx.quadraticCurveTo(f2 + x0 * 0.8 + sw, 104 + L * 0.5, f2 + x0 * 0.35 + sw, 116 + L * (0.92 - Math.abs(x0) / 400)); stroke(alpha("#9a9ab4", 0.8), 3); }); });
-    S(bp, true, 0.42); stroke(K, LW * 0.62); ctx.globalAlpha = 1; }
+  if (q.beard) { const L = q.beard * 125, f2 = face * 24, sw = Math.sin((q.tt ?? 0) * 2.2) * 4 * q.beard;
+    // a pointed beard drawn on purpose: it starts under the cheekbones, leaves the mouth free, narrows in soft tufts and
+    // ends in a curled tip; strands flow in S-curves of different lengths (CLAUDE.md: "La barba larga esta muy mal hecha")
+    const side = (sd) => { const o = []; for (let i = 0; i <= 10; i++) { const u = i / 10, w = 98 * Math.pow(1 - u, 0.8) * (1 + 0.12 * Math.sin(u * Math.PI)) + 8 * Math.abs(Math.sin(u * Math.PI * 4.5)) * (1 - u);
+      o.push([sd * w + f2 * (0.4 + 0.7 * u) + sw * u, 36 + (92 + L) * u]); } return o; };
+    const lt = side(-1), rt = side(1).reverse(), tip = [f2 * 1.1 + sw, 128 + L];
+    const bp = [...lt.slice(0, -1), [tip[0] - 8, tip[1] - 4], [tip[0] + 6, tip[1] + 6], [tip[0] + 20, tip[1] - 8], [tip[0] + 12, tip[1] - 22], ...rt.slice(1), [74 + f2, 52], [44 + f2, 88], [f2, 98], [-44 + f2, 88], [-74 + f2, 52]];
+    const shp = () => S(bp, true, 0.45);
+    ctx.globalAlpha = clamp(q.beard * 4); shp(); ctx.fillStyle = (() => { const g = ctx.createLinearGradient(0, 40, 0, 128 + L); g.addColorStop(0, "#ffffff"); g.addColorStop(0.6, "#f1f0fa"); g.addColorStop(1, "#cfd0e6"); return g; })(); ctx.fill();
+    clipTo(shp, () => {
+      ctx.fillStyle = (() => { const g = ctx.createLinearGradient(-110 + f2, 0, 110 + f2, 0); g.addColorStop(0, alpha("#9ea0c8", 0.35)); g.addColorStop(0.3, alpha("#ffffff", 0)); g.addColorStop(0.7, alpha("#ffffff", 0)); g.addColorStop(1, alpha("#9ea0c8", 0.4)); return g; })(); ctx.fillRect(-140 + f2, 30, 280, 140 + L);
+      ell(f2, 100, 60, 16); fill(alpha("#a9abd0", 0.35));   // the shadow under the lip
+      [[-3, 0.62], [-2, 0.86], [-1, 0.7], [0, 0.95], [1, 0.74], [2, 0.82], [3, 0.58]].forEach(([k, len]) => { const x0 = f2 + k * 26, y0 = 104 + Math.abs(k) * 4, y1 = 104 + (L + 10) * len, x1 = f2 * (0.6 + 0.5 * len) + k * 10 + sw * len;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0 + 10 + k * 2, y0 + (y1 - y0) * 0.35, x1 - 12, y0 + (y1 - y0) * 0.65, x1, y1); stroke(alpha("#a2a4c8", 0.85), 3.2); });
+      for (let i = 0; i < 9; i++) { const u = 0.25 + i * 0.08, y = 36 + (92 + L) * u, w = 98 * Math.pow(1 - u, 0.8); [-1, 1].forEach((sd) => { const x = sd * (w - 10) + f2 * (0.4 + 0.7 * u) + sw * u; ctx.beginPath(); ctx.moveTo(x, y - 12); ctx.quadraticCurveTo(x - sd * 6, y, x - sd * 2, y + 12); stroke(alpha("#b8b9d8", 0.8), 2.6); }); }
+    });
+    shp(); stroke(K, LW * 0.62); ctx.globalAlpha = 1; }
   if (q.messy) [[-70, -100, -0.5], [-20, -112, -0.15], [34, -110, 0.25], [80, -94, 0.6]].forEach(([tx, ty, a]) => withT(tx + face * 20, ty, a, q.messy, q.messy, () => { P([[-20, 12], [0, -34], [20, 12]]); fill(c.hair); ctx.beginPath(); ctx.moveTo(-20, 8); ctx.lineTo(0, -34); ctx.lineTo(20, 8); stroke(K, LW * 0.62); }));
   // face
   const fx = face * 26, ey = 2 + (q.faceY ?? 0), e = q.eyes ?? {}, look = e.look ?? [0, 0], EK = c.eyeK ?? 1, R = 15.5 * (e.r ?? 1) * EK, gap = 41 + (EK - 1) * 26;

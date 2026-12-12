@@ -30,9 +30,10 @@ export const room = (o = {}) => {
     for (let i = 0; i < 18; i++) { const a = i * TAU / 18; ell(Math.cos(a) * 700, Math.sin(a) * 78, 22, 8); fill("#ffffff"); } ell(0, 0, 900, 120); stroke(alpha(SOFT, 0.5), 4); });
   ctx.fillStyle = vgrad(GY, GY + 100, [[0, alpha("#2a1440", 0.5)], [1, alpha("#2a1440", 0)]]); ctx.fillRect(-1800, GY, 3600, 100);
   line(-1800, GY, 1800, GY, alpha(SOFT, 0.7), 4);
-  window_(-680, 60, dy, t, o.night ?? 0);
-  frames(-300, -40); clock(200, -60, o.clock ?? 0, o.hour ?? 0);
-  shelf(-1150, 260, t); plant(1060, GY, t, o.grow ?? 0); floorLamp(720, GY, o.lampOn ?? 1);
+  const show = o.show ?? (() => true);
+  window_(WIN[0], WIN[1], dy, t, o.night ?? 0);
+  FR.forEach((fr, i) => { if (show("fr" + i)) frame1(...fr); }); if (show("clock")) clock(CLOCK[0], CLOCK[1], o.clock ?? 0, o.hour ?? 0);
+  if (show("shelf")) shelf(-1150, 260, t); plant(1060, GY, t, o.grow ?? 0); floorLamp(720, GY, o.lampOn ?? 1);
   if (o.web) cobweb(-1800 + 0, -500, o.web);
 };
 
@@ -51,24 +52,29 @@ export const window_ = (x, y, dn, t) => withT(x, y, 0, 1, 1, () => {
     ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(-w + 120, -h); ctx.lineTo(-w, -h + 160); ctx.closePath(); fill(alpha("#ffffff", 0.12));
   });
   line(0, -h, 0, h, "#fffaf0", 14); line(-w, 0, w, 0, "#fffaf0", 14); glass(); stroke(alpha(SOFT, 0.75), 5);
-  [-1, 1].forEach((sd) => { const cx = sd * (w + 34), shp = () => S([[cx - sd * 10, -h - 46], [cx + sd * 60, -h - 46], [cx + sd * 74, -40], [cx + sd * 40, 40], [cx + sd * 70, h + 70], [cx - sd * 30, h + 70], [cx - sd * 4, 40], [cx - sd * 26, -40]], true, 0.4);
+  [-1, 1].forEach((sd) => { const cx = sd * (w + 24), shp = () => S([[cx - sd * 10, -h - 46], [cx + sd * 42, -h - 46], [cx + sd * 52, -40], [cx + sd * 28, 40], [cx + sd * 50, h + 70], [cx - sd * 24, h + 70], [cx - sd * 4, 40], [cx - sd * 20, -40]], true, 0.4);
     shp(); ctx.fillStyle = vgrad(-h, h, [[0, "#ff9f1c"], [1, "#e85d04"]]); ctx.fill();
-    clipTo(shp, () => { for (let k = -h - 40; k < h + 70; k += 40) for (let q = -30; q < 90; q += 36) { ell(cx + sd * q, k + ((q / 36) & 1) * 20, 7, 7); fill(alpha("#fff3c4", 0.7)); } });
+    clipTo(shp, () => { for (let k = -h - 40; k < h + 70; k += 40) for (let q = -24; q < 60; q += 30) { ell(cx + sd * q, k + ((q / 36) & 1) * 20, 7, 7); fill(alpha("#fff3c4", 0.7)); } });
     shp(); stroke(alpha(SOFT, 0.7), 4); });
-  rr(-w - 110, -h - 60, w * 2 + 220, 14, 7); fill("#8a5a2b");
+  rr(-w - 80, -h - 60, w * 2 + 160, 14, 7); fill("#8a5a2b");
 });
 
 // ---------- picture frames, wall clock, shelf, plant, lamp ----------
-const frames = (x, y) => withT(x, y, 0, 1, 1, () => {
-  [[-110, -40, 150, 190, "#ffd23f", 0], [70, 10, 120, 120, "#ff4f8b", 1], [70, -130, 90, 80, "#3a86ff", 2]].forEach(([fx, fy, w, h, c, k]) => {
-    rr(fx - w / 2 - 14, fy - h / 2 - 14, w + 28, h + 28, 6); fill(c); rr(fx - w / 2 - 14, fy - h / 2 - 14, w + 28, h + 28, 6); stroke(alpha(SOFT, 0.7), 4);
-    rr(fx - w / 2, fy - h / 2, w, h, 3); ctx.fillStyle = vgrad(fy - h / 2, fy + h / 2, [[0, ["#7fd8ff", "#ffe08a", "#c8f7c5"][k]], [1, ["#2fa8ff", "#ff9f1c", "#3ddc84"][k]]]); ctx.fill();
-    if (k === 0) { P([[fx - w / 2, fy + h / 2], [fx - 30, fy - 10], [fx + 10, fy + 30], [fx + 40, fy - 30], [fx + w / 2, fy + h / 2]]); fill("#2a6f97"); ell(fx + 40, fy - 60, 20, 20); fill("#fff3a0"); }
-    if (k === 1) { ell(fx, fy + 10, 30, 36); fill("#ff6f61"); ell(fx, fy - 32, 22, 22); fill("#ffd6b0"); }
-    if (k === 2) for (let i = 0; i < 3; i++) { ell(fx - 25 + i * 25, fy + 10, 12, 12); fill(["#ff4f8b", "#ffd23f", "#9b5bff"][i]); }
-    rr(fx - w / 2, fy - h / 2, w, h, 3); stroke(alpha(SOFT, 0.6), 3);
+// [x, y, w, h, colour, picture]; two above the sofa where the medium shots see them whole, one on the right wall
+export const FR = [[-330, 30, 100, 130, "#ffd23f", 0], [-200, 45, 84, 84, "#3a86ff", 2], [330, 150, 120, 120, "#ff4f8b", 1]];
+export const WIN = [-760, 60];
+const frame1 = (fx, fy, w, h, c, k) => {
+  rr(fx - w / 2 - 14, fy - h / 2 - 14, w + 28, h + 28, 6); ctx.fillStyle = vgrad(fy - h / 2 - 14, fy + h / 2 + 14, [[0, mix(c, "#ffffff", 0.3)], [1, c]]); ctx.fill(); rr(fx - w / 2 - 14, fy - h / 2 - 14, w + 28, h + 28, 6); stroke(alpha(SOFT, 0.7), 4);
+  rr(fx - w / 2, fy - h / 2, w, h, 3); ctx.fillStyle = vgrad(fy - h / 2, fy + h / 2, [[0, ["#7fd8ff", "#ffe08a", "#c8f7c5"][k]], [1, ["#2fa8ff", "#ff9f1c", "#3ddc84"][k]]]); ctx.fill();
+  clipTo(() => rr(fx - w / 2, fy - h / 2, w, h, 3), () => {
+    if (k === 0) { P([[fx - w / 2, fy + h / 2], [fx - w * 0.2, fy - h * 0.05], [fx + w * 0.05, fy + h * 0.15], [fx + w * 0.27, fy - h * 0.15], [fx + w / 2, fy + h / 2]]); fill("#2a6f97"); ell(fx + w * 0.22, fy - h * 0.3, 14, 14); fill("#fff3a0"); }
+    if (k === 1) { ell(fx, fy + 22, 30, 36); fill("#ff6f61"); ell(fx, fy - 24, 22, 22); fill("#ffd6b0"); }
+    if (k === 2) for (let i = 0; i < 3; i++) { ell(fx - 22 + i * 22, fy + 6, 10, 10); fill(["#ff4f8b", "#ffd23f", "#9b5bff"][i]); }
   });
-});
+  rr(fx - w / 2, fy - h / 2, w, h, 3); stroke(alpha(SOFT, 0.6), 3);
+};
+// world boxes of the small things on the wall [x0, y0, x1, y1], so a shot can leave out one it would only show in part
+export const DECOR = Object.fromEntries([...FR.map(([x, y, w, h], i) => ["fr" + i, [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]]), ["clock", [200 - 98, -60 - 98, 200 + 98, -60 + 98]], ["bowl", [125, 860, 315, 960]], ["mags", [-365, 910, -150, 980]], ["shelf", [-1322, 120, -978, 284]]]);
 // the clock: a ticking minute hand, an hour hand; when time runs (FF) both spin
 export const CLOCK = [200, -60];
 const clock = (x, y, a, hr) => withT(x, y, 0, 1, 1, () => {
@@ -133,7 +139,7 @@ export const coffeeTable = (o = {}) => withT(0, TABLE.y, 0, 1, 1, () => {
   rr(-470, 60, 940, 30, 6); fill("#8a4a14"); rr(-470, 60, 940, 30, 6); stroke(alpha(SOFT, 0.7), 4);
   [-420, 420].forEach((lx) => { rr(lx - 16, 90, 32, 220, 8); fill("#7a3a14"); });
   // magazines
-  withT(-260, 20, -0.08, 1, 1, () => { rr(-90, -14, 180, 26, 4); fill("#3a86ff"); rr(-80, -26, 170, 18, 4); fill("#ffd23f"); rr(-80, -26, 170, 18, 4); stroke(alpha(SOFT, 0.6), 3); });
+  if (o.mags !== false) withT(-260, 20, -0.08, 1, 1, () => { rr(-90, -14, 180, 26, 4); fill("#3a86ff"); rr(-80, -26, 170, 18, 4); fill("#ffd23f"); rr(-80, -26, 170, 18, 4); stroke(alpha(SOFT, 0.6), 3); });
   if (o.bowl !== false) bowl(220, 14, o.t ?? 0, o.pop ?? 0);
 });
 const POP = (() => { const r = rng(9), o = []; for (let i = 0; i < 22; i++) o.push([r() * 150 - 75, -r() * 50 - 10, 9 + r() * 6, r() * TAU]); return o; })();

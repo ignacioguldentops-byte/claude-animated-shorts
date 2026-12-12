@@ -90,3 +90,27 @@ The voice weights (Chatterbox Multilingual, Whisper small) and the reference cli
 Measured with `measure2.py` (the conversion model's own speaker encoder), all nine lines joined, against the reference:
 0.76 with the raw clip and 0.71 with its clean speech; pitch 10th/50th/90th percentile 210/280/352 Hz. Lower than the
 mirror lines, probably because four lines are aged on purpose and several are shouted. A number, not a listening test.
+
+## Version 2 (2026-12-12): more colour, nothing cut by the frame, more polish
+
+The user, on version 1: "Esta bien Oero no esta muy pulido las cosas se cortan me falta mas color" (it's fine, but not very
+polished, things get cut, I need more colour).
+
+My reading (not the user's words) and what changed:
+- **Colour.** The light pass no longer lets the dark go muddy: the ambient is lifted 42 % towards white (`light.js`,
+  `LIFT`), and every finished frame gets a grade (saturation x1.3, contrast x1.05, brightness x1.03, `grade()`).
+- **Nothing cut.** Every shot of the man is framed from the top of his head to his feet, head in the upper third
+  (before, the frame cut him at the shins and sliced props). Small things are whole or absent: before each shot is drawn,
+  its first and last camera are probed, and a wall frame, the clock, the shelf, the popcorn bowl, the magazines or the cat
+  that one of them would cut in part is left out of that shot (`DECOR` in `salon.js`, `whole()` in `show.js`). The wall
+  was re-hung so two frames sit whole above the sofa; the window moved left with narrower curtains so the medium shots
+  never show a sliver of it. `qa.cjs` draws all 749 frames and lists any held prop or cat cut by the frame and any head
+  outside the safe zone: none in this version.
+- **Polish.** The frozen cat now hangs right above his head in every shot of the pause (before it was off-screen or cut
+  in half), so the landing on his head is set up; the beard was redrawn (it narrows in tufts to a curled tip, strands in
+  S-curves of different lengths, soft shading; before it read as a striped bib); mint slippers with pom-poms on his feet;
+  the mug hand closer to the body.
+- Unchanged: story, voice, sound, timing.
+
+Checks: 1080x1920, 24.97 s, 28.3 MB, -14.0 LUFS; `qa.cjs` 0 issues; contact sheets of the render and of the encoded mp4
+looked at. Not checked: the sound (I cannot hear it).

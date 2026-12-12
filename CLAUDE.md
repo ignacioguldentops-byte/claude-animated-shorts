@@ -179,6 +179,15 @@ golden remote that pauses, rewinds and fast-forwards; the battery dies), made li
 start the next one from: it adds the living-room set `src/salon.js`, the cat, the aged face and the beard in `man.js`,
 and `voice/old.py` for an older voice. The user has not yet judged it.)
 
+**Polish, cuts and colour (user's feedback 2026-12-12, on the remote sketch):** "Esta bien Oero no esta muy pulido las cosas
+se cortan me falta mas color".
+(My reading, not the user's words: the story was accepted; the picture needs more colour and finish, and nothing should be
+sliced by the frame. In `examples/mando-pilas/` version 2: the light pass lifts the dark 42 % towards white and a grade
+(saturation x1.3) goes over every frame; the man is framed whole, head to slippers, in every shot of him; each shot probes
+its first and last camera and leaves out any small item (wall frames, clock, cat, bowl) it would show only in part; and
+`qa.cjs` checks all frames for held props or the cat cut by the frame and heads outside the safe zone. Use both in the
+next sketch. The beard was redrawn (tufts, curled tip, S-strands). The user has not yet judged version 2.)
+
 Other standing rules: Spanish narration with the voice `es-ES-AlvaroNeural` at a flat +12 % ONLY (the Maradona-hair voice; user's order 2026-11-23, every reel; never slower), one catchy looping music theme as in the Maradona-hair reel, ~50 s,
 1080x1920, under 30 MB, -14 LUFS, no captions/logos/real likenesses, characters never clip into props or each other,
 reply to the user in Spanish.
